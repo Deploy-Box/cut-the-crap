@@ -3,6 +3,13 @@ export interface DurationMatch {
   seconds: number;
   start: number;
   end: number;
+  estimated?: boolean;
+}
+
+export interface InstructionPart {
+  text: string;
+  seconds?: number;
+  estimated?: boolean;
 }
 
 const DURATION_PATTERN =
@@ -13,6 +20,12 @@ export function parseDurationMatches(text: string): DurationMatch[] {
   let match: RegExpExecArray | null;
 
   while ((match = DURATION_PATTERN.exec(text)) !== null) {
+    const precedingText = text.slice(Math.max(0, match.index - 30), match.index);
+    const followingText = text.slice(match.index + match[0].length, match.index + match[0].length + 20);
+    const rangeMatch = precedingText.match(/(\d+(?:\.\d+)?)\s*(?:-|–)\s*$/);
+    const estimated = rangeMatch !== null
+      || /\b(?:about|approximately|roughly|around|or so|estimated|estimate|suggested)\b[\s:,-]*$/i.test(precedingText)
+      || /^\s*(?:\([^)]*(?:estimated|approximate|suggested)[^)]*\)|[-,]\s*(?:estimated|approximate|suggested))/i.test(followingText);
     const amount = Number.parseFloat(match[1]);
     const unit = match[2]?.toLowerCase();
     let seconds = 0;
@@ -22,14 +35,60 @@ export function parseDurationMatches(text: string): DurationMatch[] {
     else seconds = amount;
 
     matches.push({
-      text: match[0],
+      text: rangeMatch ? `${rangeMatch[1]}-${match[0]}` : match[0],
       seconds: Math.round(seconds),
-      start: match.index,
+      start: rangeMatch ? match.index - rangeMatch[0].length : match.index,
       end: match.index + match[0].length,
+      ...(estimated ? { estimated: true } : {}),
     });
   }
 
-  return matches;
+  const combined: DurationMatch[] = [];
+  matches.forEach((match, index) => {
+    const previous = combined[combined.length - 1];
+    if (previous) {
+      const separator = text.slice(previous.end, match.start);
+      if (/^\s*(?:and\s+)?$/i.test(separator) && !match.estimated && !previous.estimated) {
+        const combinedText = `${previous.text}${separator}${match.text}`;
+        combined[combined.length - 1] = {
+          text: combinedText,
+          seconds: previous.seconds + match.seconds,
+          start: previous.start,
+          end: match.end,
+        };
+        return;
+      }
+    }
+    combined.push(match);
+  });
+
+  return combined;
+}
+
+export function splitInstructionByDuration(text: string): InstructionPart[] {
+  const matches = parseDurationMatches(text);
+  if (matches.length === 0) return [{ text }];
+
+  const parts: InstructionPart[] = [];
+  let cursor = 0;
+
+  matches.forEach((match) => {
+    if (match.start > cursor) {
+      parts.push({ text: text.slice(cursor, match.start) });
+    }
+    if (match.estimated) {
+      parts.push({ text: `${match.text} (estimated)`, estimated: true });
+    } else {
+      parts.push({ text: match.text, seconds: match.seconds });
+    }
+    cursor = match.end;
+  });
+
+  if (cursor < text.length) {
+    parts.push({ text: text.slice(cursor) });
+  }
+
+  return parts;
 }
 
 export function formatDuration(totalSeconds: number): string {

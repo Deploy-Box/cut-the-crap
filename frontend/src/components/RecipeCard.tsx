@@ -4,7 +4,7 @@ import * as Linking from 'expo-linking';
 import { Recipe } from '@/types/recipe';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
-import { parseDurationMatches } from '@/utils/duration';
+import { splitInstructionByDuration } from '@/utils/duration';
 import { useTimerStore } from '@/store/timerStore';
 import { scheduleTimerNotification } from '@/utils/notifications';
 
@@ -66,32 +66,28 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
   };
 
   const renderInstruction = (instruction: string, stepIndex: number) => {
-    const matches = parseDurationMatches(instruction);
-    if (matches.length === 0) return <Text style={s.stepText}>{instruction}</Text>;
-
-    const parts: React.ReactNode[] = [];
-    let cursor = 0;
-    matches.forEach((match, matchIndex) => {
-      if (match.start > cursor) {
-        parts.push(<Text key={`text-${matchIndex}`}>{instruction.slice(cursor, match.start)}</Text>);
-      }
-      parts.push(
-        <Text
-          key={`duration-${matchIndex}`}
-          style={s.durationChip}
-          onPress={() => handleStartTimer(match.seconds, match.text, stepIndex)}
-          accessibilityRole="button"
-          accessibilityLabel={`Start ${match.text} timer`}
-        >
-          {match.text}
-        </Text>
-      );
-      cursor = match.end;
-    });
-    if (cursor < instruction.length) {
-      parts.push(<Text key="text-end">{instruction.slice(cursor)}</Text>);
-    }
-    return <Text style={s.stepText}>{parts}</Text>;
+    const parts = splitInstructionByDuration(instruction);
+    return (
+      <Text style={s.stepText}>
+        {parts.map((part, index) => {
+          if (part.seconds === undefined) {
+            return <Text key={`text-${index}`}>{part.text}</Text>;
+          }
+          const seconds = part.seconds;
+          return (
+            <Text
+              key={`duration-${index}`}
+              style={s.durationChip}
+              onPress={() => handleStartTimer(seconds, part.text, stepIndex)}
+              accessibilityRole="button"
+              accessibilityLabel={`Start ${part.text} timer`}
+            >
+              {part.text}
+            </Text>
+          );
+        })}
+      </Text>
+    );
   };
 
   const hasMeta =
