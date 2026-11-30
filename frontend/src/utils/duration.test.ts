@@ -25,18 +25,26 @@ describe('splitInstructionByDuration', () => {
     ]);
   });
 
-  it('labels estimated durations and does not make them tappable', () => {
+  it('makes an approximate recipe duration tappable without altering the wording', () => {
     expect(splitInstructionByDuration('Cook for about 10 minutes or until browned.')).toEqual([
       { text: 'Cook for about ' },
-      { text: '10 minutes (estimated)', estimated: true },
+      { text: '10 minutes', seconds: 600, estimated: true },
       { text: ' or until browned.' },
     ]);
   });
 
-  it('labels duration ranges as estimates instead of starting an exact timer', () => {
-    expect(splitInstructionByDuration('Bake for 10-12 minutes.')).toEqual([
+  it('starts a range at its lower bound and preserves the original text', () => {
+    expect(splitInstructionByDuration('Bake for 10–12 minutes.')).toEqual([
       { text: 'Bake for ' },
-      { text: '10-12 minutes (estimated)', estimated: true },
+      { text: '10–12 minutes', seconds: 600, estimated: true, range: true },
+      { text: '.' },
+    ]);
+  });
+
+  it('detects ranges written with "to"', () => {
+    expect(splitInstructionByDuration('Rest for 1 to 2 hours.')).toEqual([
+      { text: 'Rest for ' },
+      { text: '1 to 2 hours', seconds: 3600, estimated: true, range: true },
       { text: '.' },
     ]);
   });

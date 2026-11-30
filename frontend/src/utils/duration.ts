@@ -4,12 +4,14 @@ export interface DurationMatch {
   start: number;
   end: number;
   estimated?: boolean;
+  range?: boolean;
 }
 
 export interface InstructionPart {
   text: string;
   seconds?: number;
   estimated?: boolean;
+  range?: boolean;
 }
 
 const DURATION_PATTERN =
@@ -22,11 +24,11 @@ export function parseDurationMatches(text: string): DurationMatch[] {
   while ((match = DURATION_PATTERN.exec(text)) !== null) {
     const precedingText = text.slice(Math.max(0, match.index - 30), match.index);
     const followingText = text.slice(match.index + match[0].length, match.index + match[0].length + 20);
-    const rangeMatch = precedingText.match(/(\d+(?:\.\d+)?)\s*(?:-|–)\s*$/);
+    const rangeMatch = precedingText.match(/(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*$/i);
     const estimated = rangeMatch !== null
       || /\b(?:about|approximately|roughly|around|or so|estimated|estimate|suggested)\b[\s:,-]*$/i.test(precedingText)
       || /^\s*(?:\([^)]*(?:estimated|approximate|suggested)[^)]*\)|[-,]\s*(?:estimated|approximate|suggested))/i.test(followingText);
-    const amount = Number.parseFloat(match[1]);
+    const amount = Number.parseFloat(rangeMatch?.[1] ?? match[1]);
     const unit = match[2]?.toLowerCase();
     let seconds = 0;
 
@@ -35,16 +37,17 @@ export function parseDurationMatches(text: string): DurationMatch[] {
     else seconds = amount;
 
     matches.push({
-      text: rangeMatch ? `${rangeMatch[1]}-${match[0]}` : match[0],
+      text: rangeMatch ? `${rangeMatch[0]}${match[0]}` : match[0],
       seconds: Math.round(seconds),
       start: rangeMatch ? match.index - rangeMatch[0].length : match.index,
       end: match.index + match[0].length,
       ...(estimated ? { estimated: true } : {}),
+      ...(rangeMatch ? { range: true } : {}),
     });
   }
 
   const combined: DurationMatch[] = [];
-  matches.forEach((match, index) => {
+  matches.forEach((match) => {
     const previous = combined[combined.length - 1];
     if (previous) {
       const separator = text.slice(previous.end, match.start);
@@ -76,11 +79,12 @@ export function splitInstructionByDuration(text: string): InstructionPart[] {
     if (match.start > cursor) {
       parts.push({ text: text.slice(cursor, match.start) });
     }
-    if (match.estimated) {
-      parts.push({ text: `${match.text} (estimated)`, estimated: true });
-    } else {
-      parts.push({ text: match.text, seconds: match.seconds });
-    }
+    parts.push({
+      text: match.text,
+      seconds: match.seconds,
+      ...(match.estimated ? { estimated: true } : {}),
+      ...(match.range ? { range: true } : {}),
+    });
     cursor = match.end;
   });
 

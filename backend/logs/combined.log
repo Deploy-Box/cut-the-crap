@@ -4375,3 +4375,53 @@ Traceback (most recent call last):
 Exception: email service down
 {"time": "2026-11-26 23:09:03", "level": "INFO", "message": "PostgreSQL connection pool closed"}
 {"time": "2026-11-26 23:09:03", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-11-26 23:09:11", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-26 23:09:11", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-26 23:09:12", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-26 23:09:13", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:09:14", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:09:14", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-26 23:09:19", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (6145ms)"}
+{"time": "2026-11-26 23:09:26", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:09:26", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:09:26", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-26 23:09:31", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4767ms)"}
+{"time": "2026-11-26 23:14:04", "level": "INFO", "message": "PostgreSQL connection pool closed"}
+{"time": "2026-11-26 23:14:04", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-11-26 23:14:15", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-26 23:14:15", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-26 23:14:16", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-26 23:21:33", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (1ms)"}
+{"time": "2026-11-26 23:21:33", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:21:37", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:21:37", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-26 23:21:42", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (9096ms)"}
+{"time": "2026-11-26 23:22:00", "level": "INFO", "message": "GET /api/health — 200 (904ms)"}
+{"time": "2026-11-26 23:22:00", "level": "INFO", "message": "GET /api/health — 200 (750ms)"}
+{"time": "2026-11-26 23:29:21", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (1ms)"}
+{"time": "2026-11-26 23:29:21", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:29:22", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:29:22", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-26 23:29:26", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4554ms)"}
+{"time": "2026-11-26 23:29:51", "level": "INFO", "message": "chatgpt/parse-url – url=https://www.gordonramsay.com/gr/recipes/beef-wellington/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:29:52", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:29:52", "level": "INFO", "message": "Using structured data as ChatGPT input for https://www.gordonramsay.com/gr/recipes/beef-wellington/"}
+{"time": "2026-11-26 23:29:55", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4228ms)"}
+{"time": "2026-11-26 23:30:21", "level": "INFO", "message": "chatgpt/parse-url – url=https://www.gordonramsay.com/gr/recipes/beef-wellington/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:30:23", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:30:23", "level": "INFO", "message": "Using structured data as ChatGPT input for https://www.gordonramsay.com/gr/recipes/beef-wellington/"}
+{"time": "2026-11-26 23:30:26", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4768ms)"}
+{"time": "2026-11-26 23:30:34", "level": "INFO", "message": "chatgpt/parse-url – url=https://www.foodnetwork.com/recipes/tyler-florence/the-ultimate-beef-wellington-recipe2-1952280, model=gpt-6-luna"}
+{"time": "2026-11-26 23:30:34", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:30:34", "level": "INFO", "message": "Using structured data as ChatGPT input for https://www.foodnetwork.com/recipes/tyler-florence/the-ultimate-beef-wellington-recipe2-1952280"}
+{"time": "2026-11-26 23:30:48", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (14347ms)"}
+{"time": "2026-11-26 23:34:31", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (0ms)"}
+{"time": "2026-11-26 23:34:31", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-26 23:34:32", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-26 23:34:32", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-26 23:34:35", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4197ms)"}
+{"time": "2026-11-28 12:35:45", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (2ms)"}
+{"time": "2026-11-28 12:35:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/, model=gpt-6-luna"}
+{"time": "2026-11-28 12:35:47", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-28 12:35:47", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
+{"time": "2026-11-28 12:35:52", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (6227ms)"}
