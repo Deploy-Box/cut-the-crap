@@ -1,439 +1,261 @@
-name: CD
+name: Deploy website and Functions API
 
 on:
   push:
-    branches: ['test', 'main']
+    branches: [main, dev]
+    paths:
+      - 'web/**'
+      - 'backend/**'
+      - 'terraform/**'
+      - '.github/workflows/cd.yml'
+  workflow_dispatch:
 
 permissions:
-  id-token: write
   contents: read
+  id-token: write
 
-env:
-  KEY_VAULT: "kv-kalebwbishop-apps"
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Required GitHub configuration (per environment: test / main)
-#
-# Variables (vars.*):
-#   AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
-#     — OIDC service principal for Azure Login (needed before KV access)
-#
-# App secrets are fetched from the app Key Vault once CTC_APP_KEY_VAULT_READY
-# is true for main. Shared VM secrets remain in kv-kalebwbishop-apps.
-#
-# Infrastructure (VM, networking, DNS) is managed by kalebwbishop-apps-core.
-#
-# The dev environment is deployed by web-deploy.yml to its Azure resource group.
-# The legacy VM remains available for rollback but is no longer updated on dev pushes.
-#
-# Environment mapping:
-#   test → ctc-test.deploy-box.com         (compose: cutthecrap-test)
-#   main → cutthecrap.deploy-box.com       (compose: cutthecrap)
-# ─────────────────────────────────────────────────────────────────────────────
+concurrency:
+  group: cut-the-crap-web-deploy-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
-  # ── Step 1: Build images and push to ACR ───────────────────────────────
-  build-and-push:
-    if: github.ref_name != 'main'
+  backend-quality:
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      FUNCTIONS_WORKER_RUNTIME: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt pytest==9.2.0 pytest-asyncio==1.5.0
+      - run: python -m pytest
+
+  quality:
+    if: github.ref_name == 'main' || github.ref_name == 'dev'
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name }}
-    env:
-      APP_KEY_VAULT: ${{ github.ref_name == 'main' && vars.CTC_APP_KEY_VAULT_READY == 'true' && 'kv-cutthecrap-prod' || 'kv-kalebwbishop-apps' }}
-    permissions:
-      id-token: write
-      contents: read
-
+    defaults:
+      run:
+        working-directory: web
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Compute environment config
-        id: env
-        run: |
-          case "${{ github.ref_name }}" in
-            dev)
-              echo "COMPOSE_PROJECT=cutthecrap-dev"      >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-dev-backend"       >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-dev-frontend"     >> $GITHUB_OUTPUT
-              echo "LATEST_TAG=dev-latest"               >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=ctc-dev.deploy-box.com"  >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_dev"              >> $GITHUB_OUTPUT
-              ;;
-            test)
-              echo "COMPOSE_PROJECT=cutthecrap-test"     >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-test-backend"      >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-test-frontend"    >> $GITHUB_OUTPUT
-              echo "LATEST_TAG=test-latest"              >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=ctc-test.deploy-box.com" >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_test"             >> $GITHUB_OUTPUT
-              ;;
-            main)
-              echo "COMPOSE_PROJECT=cutthecrap"          >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-backend"           >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-frontend"         >> $GITHUB_OUTPUT
-              echo "LATEST_TAG=latest"                   >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=cutthecrap.deploy-box.com" >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_prod"             >> $GITHUB_OUTPUT
-              ;;
-          esac
-
-      - name: Azure Login with OIDC
-        uses: azure/login@v2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Fetch ACR secrets from Key Vault
-        id: kv
-        run: |
-          NO_MASK="ctc-acr-login-server ctc-domain-name"
-          for secret in ctc-acr-login-server ctc-acr-username ctc-acr-password ctc-domain-name; do
-            key=$(echo "$secret" | sed 's/^ctc-//' | tr '-' '_' | tr '[:lower:]' '[:upper:]')
-            value=$(az keyvault secret show --vault-name "$APP_KEY_VAULT" --name "$secret" --query value -o tsv)
-            if ! echo "$NO_MASK" | grep -qw "$secret"; then
-              echo "::add-mask::$value"
-            fi
-            echo "$key=$value" >> $GITHUB_OUTPUT
-          done
-
-      - name: Log in to ACR
-        uses: docker/login-action@v3
-        with:
-          registry: ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}
-          username: ${{ steps.kv.outputs.ACR_USERNAME }}
-          password: ${{ steps.kv.outputs.ACR_PASSWORD }}
-
-      - name: Build and push backend
-        run: |
-          docker build -t ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-backend:${{ github.sha }} \
-                        -t ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-backend:${{ steps.env.outputs.LATEST_TAG }} \
-                        ./backend
-          docker push ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-backend:${{ github.sha }}
-          docker push ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-backend:${{ steps.env.outputs.LATEST_TAG }}
-
-      - name: Build and push frontend
-        run: |
-          docker build -t ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-frontend:${{ github.sha }} \
-                        -t ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-frontend:${{ steps.env.outputs.LATEST_TAG }} \
-                        --build-arg EXPO_PUBLIC_API_BASE="https://${{ steps.env.outputs.FULL_DOMAIN }}" \
-                        ./frontend
-          docker push ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-frontend:${{ github.sha }}
-          docker push ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}/cutthecrap-frontend:${{ steps.env.outputs.LATEST_TAG }}
-
-  # ── Step 2: Deploy application code to the VM ─────────────────────────
-  deploy-application:
-    runs-on: ubuntu-latest
-    environment: ${{ github.ref_name }}
-    env:
-      APP_KEY_VAULT: ${{ github.ref_name == 'main' && vars.CTC_APP_KEY_VAULT_READY == 'true' && 'kv-cutthecrap-prod' || 'kv-kalebwbishop-apps' }}
-    needs: [build-and-push]
-    concurrency:
-      group: deploy-box-vm
-      cancel-in-progress: false
-    permissions:
-      id-token: write
-      contents: read
-
-    steps:
-      - name: Compute environment config
-        id: env
-        run: |
-          case "${{ github.ref_name }}" in
-            dev)
-              echo "COMPOSE_PROJECT=cutthecrap-dev"      >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-dev-backend"       >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-dev-frontend"     >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=ctc-dev.deploy-box.com"  >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_dev"              >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap-dev"     >> $GITHUB_OUTPUT
-              ;;
-            test)
-              echo "COMPOSE_PROJECT=cutthecrap-test"     >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-test-backend"      >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-test-frontend"    >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=ctc-test.deploy-box.com" >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_test"             >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap-test"    >> $GITHUB_OUTPUT
-              ;;
-            main)
-              echo "COMPOSE_PROJECT=cutthecrap"          >> $GITHUB_OUTPUT
-              echo "BACKEND_ALIAS=ctc-backend"           >> $GITHUB_OUTPUT
-              echo "FRONTEND_ALIAS=ctc-frontend"         >> $GITHUB_OUTPUT
-              echo "FULL_DOMAIN=cutthecrap.deploy-box.com" >> $GITHUB_OUTPUT
-              echo "DB_NAME=cutthecrap_prod"             >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap"         >> $GITHUB_OUTPUT
-              ;;
-          esac
-
-      - name: Azure Login with OIDC
-        uses: azure/login@v2
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Fetch secrets from Key Vault
-        id: kv
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: Verify static build
         env:
-          BRANCH: ${{ github.ref_name }}
+          STATIC_EXPORT: "true"
+          NEXT_PUBLIC_API_BASE: ${{ github.ref_name == 'main' && 'https://cutthecrap.deploy-box.com' || 'https://func-cutthecrap-api-dev.azurewebsites.net' }}
+          NEXT_PUBLIC_STRIPE_PRICE_MONTHLY: price_BUILDVALIDATION
+          NEXT_PUBLIC_STRIPE_PRICE_YEARLY: price_BUILDVALIDATION
+        run: npm run build
+      - name: Verify target subscription
+        env:
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
         run: |
-          NO_MASK="core-vm-hostname ctc-acr-login-server ctc-domain-name"
-          BASE64_SECRETS="core-vm-ssh-private-key ctc-tls-fullchain ctc-tls-privkey"
-
-          secrets="core-vm-hostname core-vm-ssh-private-key \
-                         ctc-tls-fullchain ctc-tls-privkey \
-                         ctc-acr-login-server ctc-acr-username ctc-acr-password \
-                         ctc-domain-name ctc-workos-api-key ctc-workos-client-id \
-                         ctc-deploy-box-client-id ctc-deploy-box-client-secret ctc-chatgpt-api-base \
-                         ctc-postgres-host ctc-postgres-user ctc-postgres-password"
-          if [ "$BRANCH" = "main" ]; then
-            secrets="$secrets ctc-prod-stripe-secret-key ctc-prod-stripe-webhook-secret ctc-prod-stripe-price-pro-monthly ctc-prod-stripe-price-pro-yearly"
+          if [ "$AZURE_SUBSCRIPTION_ID" != "3d5d1ab2-b17f-4c99-9bf1-db4fe0ad882e" ]; then
+            echo "AZURE_SUBSCRIPTION_ID must match the approved application subscription." >&2
+            exit 1
           fi
-          for secret in $secrets; do
-            key=$(echo "$secret" | sed 's/^core-//' | sed 's/^ctc-//' | tr '-' '_' | tr '[:lower:]' '[:upper:]')
-            vault="$APP_KEY_VAULT"
-            if [[ "$secret" == core-* ]]; then
-              vault="$KEY_VAULT"
-            fi
-            raw=$(az keyvault secret show --vault-name "$vault" --name "$secret" --query value -o tsv)
 
-            if echo "$BASE64_SECRETS" | grep -qw "$secret"; then
-              value=$(echo "$raw" | base64 -d)
-            else
-              value="$raw"
-            fi
+  infrastructure:
+    needs: [quality, backend-quality]
+    uses: Deploy-Box/deploy-box-platform/.github/workflows/terraform-deploy.yml@b360734ba2c250c06b3a81e29f6a865fab248d24
+    with:
+      terraform_dir: ./terraform
+      terraform_version: "1.16.x"
+      use_plan_file: true
+      environment: ${{ github.ref_name }}
+      terraform_outputs: '["api_url","static_web_app_url"]'
+    secrets: inherit
 
-            if ! echo "$NO_MASK" | grep -qw "$secret"; then
-              echo "::add-mask::$value"
-            fi
-            echo "$key<<KVEOF" >> $GITHUB_OUTPUT
-            echo "$value" >> $GITHUB_OUTPUT
-            echo "KVEOF" >> $GITHUB_OUTPUT
-          done
-
-      - name: Set up SSH
-        env:
-          VM_HOSTNAME: ${{ steps.kv.outputs.VM_HOSTNAME }}
+  deploy-api:
+    needs: infrastructure
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    env:
+      API_URL: ${{ fromJSON(needs.infrastructure.outputs.tf_outputs).api_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Set deployment target
+        id: target
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ steps.kv.outputs.VM_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-
-          for i in $(seq 1 10); do
-            if ssh-keyscan -H "$VM_HOSTNAME" >> ~/.ssh/known_hosts 2>/dev/null; then
-              echo "SSH host key added"
-              break
-            fi
-            echo "Waiting for VM SSH to be ready... (attempt $i/10)"
-            sleep 15
-          done
-
-      - name: Write backend environment file
-        env:
-          BRANCH: ${{ github.ref_name }}
-          STRIPE_SECRET_KEY: ${{ steps.kv.outputs.PROD_STRIPE_SECRET_KEY }}
-          STRIPE_WEBHOOK_SECRET: ${{ steps.kv.outputs.PROD_STRIPE_WEBHOOK_SECRET }}
-          STRIPE_PRICE_PRO_MONTHLY: ${{ steps.kv.outputs.PROD_STRIPE_PRICE_PRO_MONTHLY }}
-          STRIPE_PRICE_PRO_YEARLY: ${{ steps.kv.outputs.PROD_STRIPE_PRICE_PRO_YEARLY }}
+          case "${{ github.ref_name }}" in
+            main)
+              echo "function_app_name=func-cutthecrap-api-prod" >> "$GITHUB_OUTPUT"
+              echo "resource_group_name=rg-cutthecrap-prod" >> "$GITHUB_OUTPUT"
+              ;;
+            dev)
+              echo "function_app_name=func-cutthecrap-api-dev" >> "$GITHUB_OUTPUT"
+              echo "resource_group_name=rg-cutthecrap-dev" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Unsupported deployment branch: ${{ github.ref_name }}" >&2
+              exit 1
+              ;;
+          esac
+      - name: Deploy Function App
+        uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ steps.target.outputs.function_app_name }}
+          package: backend
+          respect-funcignore: true
+          remote-build: true
+      - name: Refresh dev Key Vault references
+        if: github.ref_name == 'dev'
         run: |
-          FULL_DOMAIN="${{ steps.env.outputs.FULL_DOMAIN }}"
-          DB_NAME="${{ steps.env.outputs.DB_NAME }}"
-          PG_HOST="${{ steps.kv.outputs.POSTGRES_HOST }}"
-          PG_USER="${{ steps.kv.outputs.POSTGRES_USER }}"
-          PG_PASS="${{ steps.kv.outputs.POSTGRES_PASSWORD }}"
-          cat > /tmp/backend.env << ENVEOF
-          POSTGRES_CONNECTION_STRING=postgresql://${PG_USER}:${PG_PASS}@${PG_HOST}:5432/${DB_NAME}?sslmode=require
-          WORKOS_API_KEY=${{ steps.kv.outputs.WORKOS_API_KEY }}
-          WORKOS_CLIENT_ID=${{ steps.kv.outputs.WORKOS_CLIENT_ID }}
-          WORKOS_REDIRECT_URI=https://${FULL_DOMAIN}/api/v1/auth/callback
-          DEPLOY_BOX_CLIENT_ID=${{ steps.kv.outputs.DEPLOY_BOX_CLIENT_ID }}
-          DEPLOY_BOX_CLIENT_SECRET=${{ steps.kv.outputs.DEPLOY_BOX_CLIENT_SECRET }}
-          CHATGPT_API_BASE=${{ steps.kv.outputs.CHATGPT_API_BASE }}
-          CORS_ORIGIN=https://${FULL_DOMAIN}
-          FRONTEND_URL=https://${FULL_DOMAIN}
-          ENVEOF
-          if [ "$BRANCH" = "main" ]; then
-            if [ -z "$STRIPE_SECRET_KEY" ] || [ -z "$STRIPE_WEBHOOK_SECRET" ] || [ -z "$STRIPE_PRICE_PRO_MONTHLY" ] || [ -z "$STRIPE_PRICE_PRO_YEARLY" ]; then
-              echo "Missing required production Stripe configuration in Key Vault." >&2
+          function_id="$(az functionapp show \
+            --name "${{ steps.target.outputs.function_app_name }}" \
+            --resource-group "${{ steps.target.outputs.resource_group_name }}" \
+            --query id --output tsv)"
+          az rest --method post \
+            --url "https://management.azure.com${function_id}/config/configreferences/appsettings/refresh?api-version=2022-03-01" \
+            --output none
+          az functionapp restart \
+            --name "${{ steps.target.outputs.function_app_name }}" \
+            --resource-group "${{ steps.target.outputs.resource_group_name }}"
+      - name: Verify API readiness and authentication
+        run: |
+          if [ -z "$API_URL" ]; then
+            echo "Terraform did not return the API URL." >&2
+            exit 1
+          fi
+          for attempt in $(seq 1 36); do
+            if curl --silent --show-error --fail --max-time 20 "$API_URL/api/health" > /dev/null; then
+              status="$(curl --silent --show-error --max-time 20 --output /dev/null \
+                --write-out '%{http_code}' "$API_URL/api/v1/recipes")"
+              if [ "$status" = "401" ]; then
+                echo "Function App is healthy and protected routes require authentication."
+                exit 0
+              fi
+              echo "Protected route did not require authentication (HTTP $status)." >&2
               exit 1
             fi
-            cat >> /tmp/backend.env << ENVEOF
-          STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-          STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
-          STRIPE_PRICE_PRO_MONTHLY=${STRIPE_PRICE_PRO_MONTHLY}
-          STRIPE_PRICE_PRO_YEARLY=${STRIPE_PRICE_PRO_YEARLY}
-          ENVEOF
-          fi
+            echo "Waiting for Function App readiness ($attempt/36)..."
+            sleep 10
+          done
+          echo "Function App did not become healthy." >&2
+          exit 1
 
-      - name: Pull images and start containers
-        env:
-          VM_HOSTNAME: ${{ steps.kv.outputs.VM_HOSTNAME }}
-          BRANCH: ${{ github.ref_name }}
-          ACR_LOGIN_SERVER: ${{ steps.kv.outputs.ACR_LOGIN_SERVER }}
-          ACR_USERNAME: ${{ steps.kv.outputs.ACR_USERNAME }}
-          ACR_PASSWORD: ${{ steps.kv.outputs.ACR_PASSWORD }}
-          IMAGE_TAG: ${{ github.sha }}
-          TLS_FULLCHAIN: ${{ steps.kv.outputs.TLS_FULLCHAIN }}
-          TLS_PRIVKEY: ${{ steps.kv.outputs.TLS_PRIVKEY }}
-          DEPLOY_PATH: ${{ steps.env.outputs.DEPLOY_PATH }}
-          COMPOSE_PROJECT: ${{ steps.env.outputs.COMPOSE_PROJECT }}
-          BACKEND_ALIAS: ${{ steps.env.outputs.BACKEND_ALIAS }}
-          FRONTEND_ALIAS: ${{ steps.env.outputs.FRONTEND_ALIAS }}
-          POSTGRES_HOST: ${{ steps.kv.outputs.POSTGRES_HOST }}
-          POSTGRES_USER: ${{ steps.kv.outputs.POSTGRES_USER }}
-          POSTGRES_PASSWORD: ${{ steps.kv.outputs.POSTGRES_PASSWORD }}
-          DB_NAME: ${{ steps.env.outputs.DB_NAME }}
-          FULL_DOMAIN: ${{ steps.env.outputs.FULL_DOMAIN }}
-        run: |
-          CTC_CORS_ORIGIN="https://${FULL_DOMAIN}"
-          if [ "$BRANCH" = "main" ]; then
-            CTC_CORS_ORIGIN="${CTC_CORS_ORIGIN},https://ctc-web.deploy-box.com"
-          fi
-
-          ssh azureuser@$VM_HOSTNAME << DEPLOY
-          set -euo pipefail
-
-          # ── Ensure app directory exists ──────────────────────────────
-          sudo mkdir -p $DEPLOY_PATH
-          sudo chown -R azureuser:azureuser $DEPLOY_PATH
-
-          # ── Clone or update repository ───────────────────────────────
-          if [ ! -d $DEPLOY_PATH/repo/.git ]; then
-            echo "Cloning repository..."
-            rm -rf $DEPLOY_PATH/repo
-            git clone https://github.com/kalebwbishop/cutthecrap.git $DEPLOY_PATH/repo
-          fi
-
-          cd $DEPLOY_PATH/repo
-          git fetch origin
-          git checkout $BRANCH
-          git reset --hard origin/$BRANCH
-          DEPLOY
-
-          # Upload .env file
-          scp /tmp/backend.env azureuser@$VM_HOSTNAME:$DEPLOY_PATH/repo/backend/.env
-          rm -f /tmp/backend.env
-
-          # Upload TLS certs to shared location and copy static files
-          echo "$TLS_FULLCHAIN" | ssh azureuser@$VM_HOSTNAME "mkdir -p /opt/certs/cutthecrap && cat > /opt/certs/cutthecrap/fullchain.pem"
-          echo "$TLS_PRIVKEY"   | ssh azureuser@$VM_HOSTNAME "cat > /opt/certs/cutthecrap/privkey.pem"
-
-          ssh azureuser@$VM_HOSTNAME << DEPLOY2
-          set -euo pipefail
-          cd $DEPLOY_PATH/repo
-
-          # Copy static files for shared nginx
-          mkdir -p /opt/static/cutthecrap
-          cp frontend/assets/privacy-policy.html /opt/static/cutthecrap/privacy-policy.html
-
-          # Stop only this environment's containers (safe for shared VM)
-          sg docker -c "docker compose -p $COMPOSE_PROJECT down" </dev/null 2>/dev/null || true
-
-          # Log in to ACR to pull pre-built images
-          sg docker -c "echo '$ACR_PASSWORD' | docker login $ACR_LOGIN_SERVER -u $ACR_USERNAME --password-stdin" </dev/null
-
-          # Pull and start containers using pre-built ACR images (no local db — using Azure PostgreSQL)
-          sg docker -c "ACR_REGISTRY=${ACR_LOGIN_SERVER}/ IMAGE_TAG=${IMAGE_TAG} \
-            CTC_BACKEND_ALIAS=$BACKEND_ALIAS CTC_FRONTEND_ALIAS=$FRONTEND_ALIAS \
-            CTC_DOMAIN=$FULL_DOMAIN \
-            CTC_CORS_ORIGIN='$CTC_CORS_ORIGIN' \
-            POSTGRES_CONNECTION_STRING='postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:5432/${DB_NAME}?sslmode=require' \
-            docker compose -p $COMPOSE_PROJECT up -d --pull always --no-build --no-deps backend frontend" </dev/null
-
-          # Reload shared nginx to pick up any config changes
-          sg docker -c "docker exec proxy-nginx nginx -s reload" </dev/null 2>/dev/null || true
-
-          echo "✅ Application deployed successfully ($COMPOSE_PROJECT)"
-          DEPLOY2
-
-  # ── Step 3: Run database migrations ────────────────────────────────────
-  migrations:
+  build:
+    needs: infrastructure
     runs-on: ubuntu-latest
     environment: ${{ github.ref_name }}
-    needs: [deploy-application]
-    concurrency:
-      group: deploy-box-vm
-      cancel-in-progress: false
-    permissions:
-      id-token: write
-      contents: read
-
+    defaults:
+      run:
+        working-directory: web
     steps:
-      - name: Compute environment config
-        id: env
-        run: |
-          case "${{ github.ref_name }}" in
-            dev)
-              echo "COMPOSE_PROJECT=cutthecrap-dev"  >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap-dev" >> $GITHUB_OUTPUT
-              ;;
-            test)
-              echo "COMPOSE_PROJECT=cutthecrap-test"  >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap-test" >> $GITHUB_OUTPUT
-              ;;
-            main)
-              echo "COMPOSE_PROJECT=cutthecrap"  >> $GITHUB_OUTPUT
-              echo "DEPLOY_PATH=/opt/cutthecrap" >> $GITHUB_OUTPUT
-              ;;
-          esac
-
-      - name: Azure Login with OIDC
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Log in to Azure
+        if: github.ref_name == 'main'
         uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-
-      - name: Fetch secrets from Key Vault
-        id: kv
+      - name: Load public Stripe price IDs
+        if: github.ref_name == 'main'
+        env:
+          APP_KEY_VAULT: ${{ vars.CTC_APP_KEY_VAULT_READY == 'true' && 'kv-cutthecrap-prod' || 'kv-kalebwbishop-apps' }}
         run: |
-          BASE64_SECRETS="core-vm-ssh-private-key"
-
-          for secret in core-vm-hostname core-vm-ssh-private-key; do
-            key=$(echo "$secret" | sed 's/^core-//' | tr '-' '_' | tr '[:lower:]' '[:upper:]')
-            raw=$(az keyvault secret show --vault-name ${{ env.KEY_VAULT }} --name "$secret" --query value -o tsv)
-
-            if echo "$BASE64_SECRETS" | grep -qw "$secret"; then
-              value=$(echo "$raw" | base64 -d)
-            else
-              value="$raw"
+          for plan in monthly yearly; do
+            value="$(az keyvault secret show --vault-name "$APP_KEY_VAULT" \
+              --name "ctc-prod-stripe-price-pro-$plan" --query value -o tsv)"
+            if [[ ! "$value" =~ ^price_[[:alnum:]]+$ ]]; then
+              echo "Missing or invalid Stripe $plan price ID in $APP_KEY_VAULT." >&2
+              exit 1
             fi
-
-            echo "::add-mask::$value"
-            echo "$key<<KVEOF" >> $GITHUB_OUTPUT
-            echo "$value" >> $GITHUB_OUTPUT
-            echo "KVEOF" >> $GITHUB_OUTPUT
+            echo "NEXT_PUBLIC_STRIPE_PRICE_${plan^^}=$value" >> "$GITHUB_ENV"
           done
-
-      - name: Set up SSH
+      - name: Build static website
         env:
-          VM_HOSTNAME: ${{ steps.kv.outputs.VM_HOSTNAME }}
+          STATIC_EXPORT: "true"
+          NEXT_PUBLIC_API_BASE: ${{ fromJSON(needs.infrastructure.outputs.tf_outputs).api_url }}
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-website
+          path: web/out
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: [build, deploy-api]
+    runs-on: ubuntu-latest
+    environment: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: static-website
+          path: web/out
+      - name: Set deployment target
+        id: target
         run: |
-          mkdir -p ~/.ssh
-          echo "${{ steps.kv.outputs.VM_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H "$VM_HOSTNAME" >> ~/.ssh/known_hosts 2>/dev/null
-
-      - name: Run database migrations
-        env:
-          VM_HOSTNAME: ${{ steps.kv.outputs.VM_HOSTNAME }}
-          DEPLOY_PATH: ${{ steps.env.outputs.DEPLOY_PATH }}
+          case "${{ github.ref_name }}" in
+            main)
+              echo "static_web_app_name=swa-cutthecrap-web-prod" >> "$GITHUB_OUTPUT"
+              echo "resource_group_name=rg-cutthecrap-prod" >> "$GITHUB_OUTPUT"
+              ;;
+            dev)
+              echo "static_web_app_name=swa-cutthecrap-web-dev" >> "$GITHUB_OUTPUT"
+              echo "resource_group_name=rg-cutthecrap-dev" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "Unsupported deployment branch: ${{ github.ref_name }}" >&2
+              exit 1
+              ;;
+          esac
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Get Static Web App deployment token
+        id: token
         run: |
-          ssh azureuser@$VM_HOSTNAME << MIGRATE
-          set -euo pipefail
-          cd $DEPLOY_PATH/repo
-
-          # Ensure migrations directory exists for node-pg-migrate
-          mkdir -p database/migrations
-
-          # Run incremental migrations via node-pg-migrate in a temporary Node container
-          # Connection string in backend/.env points to Azure PostgreSQL
-          sg docker -c "docker run --rm \
-            -v \$(pwd)/database:/app/database \
-            -v \$(pwd)/backend/.env:/app/backend/.env \
-            -w /app/database \
-            node:20-alpine sh -c 'npm ci --omit=dev 2>/dev/null && npm run migrate'" </dev/null
-
-          echo "✅ Migrations completed successfully"
-          MIGRATE
+          token="$(az staticwebapp secrets list \
+            --name "${{ steps.target.outputs.static_web_app_name }}" \
+            --resource-group "${{ steps.target.outputs.resource_group_name }}" \
+            --query properties.apiKey --output tsv)"
+          if [ -z "$token" ]; then
+            echo "Azure Static Web Apps returned an empty deployment token." >&2
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "api_token=$token" >> "$GITHUB_OUTPUT"
+      - name: Deploy static website
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.token.outputs.api_token }}
+          action: upload
+          app_location: web/out
+          api_location: ""
+          output_location: ""
+          skip_app_build: true
+          skip_api_build: true
