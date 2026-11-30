@@ -1,9 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, Switch, StyleSheet } from 'react-native';
 import * as Linking from 'expo-linking';
-import { Recipe, RecipeStep } from '@/types/recipe';
+import { Recipe } from '@/types/recipe';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
+import { formatDuration, splitInstructionByDuration } from '@/utils/duration';
+import { useTimerStore } from '@/store/timerStore';
+import { scheduleTimerNotification } from '@/utils/notifications';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -37,6 +40,56 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
   const [showStepIngredients, setShowStepIngredients] = useState(false);
   const colors = useThemeColors();
   const s = useMemo(() => createStyles(colors), [colors]);
+  const startTimer = useTimerStore((state) => state.startTimer);
+  const setNotificationId = useTimerStore((state) => state.setNotificationId);
+
+  const handleStartTimer = async (
+    durationSeconds: number,
+    durationText: string,
+    stepIndex: number
+  ) => {
+    startTimer({
+      label: `Step ${stepIndex + 1} · ${durationText}`,
+      recipeTitle: recipe.title,
+      stepIndex,
+      durationSeconds,
+    });
+    const timers = useTimerStore.getState().timers;
+    const timer = timers[timers.length - 1];
+    if (timer) {
+      const notificationId = await scheduleTimerNotification(
+        `Step ${stepIndex + 1} · ${durationText}`,
+        durationSeconds
+      );
+      setNotificationId(timer.id, notificationId);
+    }
+  };
+
+  const renderInstruction = (instruction: string, stepIndex: number) => {
+    const parts = splitInstructionByDuration(instruction);
+    return (
+      <Text style={s.stepText}>
+        {parts.map((part, index) => {
+          if (part.seconds === undefined) {
+            return <Text key={`text-${index}`}>{part.text}</Text>;
+          }
+          const seconds = part.seconds;
+          const timerText = part.range ? `${part.text} (${formatDuration(seconds)} timer)` : part.text;
+          return (
+            <Text
+              key={`duration-${index}`}
+              style={s.durationChip}
+              onPress={() => handleStartTimer(seconds, timerText, stepIndex)}
+              accessibilityRole="button"
+              accessibilityLabel={`Start ${timerText} timer`}
+            >
+              {timerText}
+            </Text>
+          );
+        })}
+      </Text>
+    );
+  };
 
   const hasMeta =
     recipe.prep_time ||
@@ -150,7 +203,7 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
                   <View style={s.stepNumber}>
                     <Text style={s.stepNumberText}>{i + 1}</Text>
                   </View>
-                  <Text style={s.stepText}>{instruction}</Text>
+                  {renderInstruction(instruction, i)}
                 </View>
                 {showStepIngredients && stepIngredients.length > 0 && (
                   <View style={s.stepIngredients}>
@@ -330,6 +383,13 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.text,
       lineHeight: 25,
       paddingTop: 3,
+    },
+    durationChip: {
+      color: colors.success,
+      fontSize: fontSizes.lg,
+      fontWeight: '700',
+      backgroundColor: colors.bgSubtle,
+      textDecorationLine: 'underline',
     },
     stepIngredients: {
       marginLeft: 42,

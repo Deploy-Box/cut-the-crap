@@ -10,10 +10,3 @@ resource "azurerm_key_vault" "app" {
   purge_protection_enabled   = true
   soft_delete_retention_days = 90
 }
-
-resource "azurerm_role_assignment" "development_secret_writer" {
-  count                = var.environment == "dev" ? 1 : 0
-  scope                = azurerm_key_vault.app.id
-  role_definition_name = "Key Vault Secrets Officer"
-  principal_id         = data.azurerm_client_config.current.object_id
-}

@@ -355,7 +355,8 @@ class TestChatGPTParseText:
         )
         assert response.status_code == 200
         assert response.json()["success"] is True
-        assert mock_call.call_args.kwargs["model"] == "gpt-4o-mini"
+        from app.services.recipe_service import DEFAULT_CHAT_MODEL
+        assert mock_call.call_args.kwargs["model"] == DEFAULT_CHAT_MODEL
 
     @patch("app.routes.chatgpt.call_openai_chat")
     def test_explicit_model_is_preserved(self, mock_call):
@@ -382,6 +383,33 @@ class TestChatGPTParseText:
 
 
 class TestChatGPTParseUrl:
+    @patch("app.services.recipe_service.httpx.AsyncClient")
+    @patch("app.services.recipe_service.get_settings")
+    @patch("app.routes.chatgpt.fetch_and_extract")
+    def test_parse_url_uses_openai_response(self, mock_fetch, mock_settings, mock_client_cls):
+        mock_fetch.return_value = {"ok": True, "title": "Recipe", "text": "Mix stuff"}
+        mock_settings.return_value = MagicMock(openai_api_key="sk-test")
+        mock_response = MagicMock(status_code=200)
+        mock_response.json.return_value = {
+            "choices": [{
+                "finish_reason": "stop",
+                "message": {"content": '{"is_recipe":true,"title":"Mac &amp; Cheese"}'},
+            }],
+        }
+        client = AsyncMock()
+        client.post.return_value = mock_response
+        client.__aenter__.return_value = client
+        mock_client_cls.return_value = client
+
+        response = _get_test_client().post(
+            "/api/v1/chatgpt/parse-url", json={"url": "https://example.com/recipe"},
+        )
+        assert response.status_code == 200
+        assert response.json() == {
+            "success": True, "data": {"is_recipe": True, "title": "Mac & Cheese"},
+        }
+        assert client.post.call_args.args[0] == "https://api.openai.com/v1/chat/completions"
+
     @patch("app.routes.chatgpt.call_openai_chat")
     @patch("app.routes.chatgpt.fetch_and_extract")
     def test_parse_url_success(self, mock_fetch, mock_call):
@@ -394,7 +422,8 @@ class TestChatGPTParseUrl:
             json={"url": "https://example.com/recipe"},
         )
         assert response.status_code == 200
-        assert mock_call.call_args.kwargs["model"] == "gpt-4o-mini"
+        from app.services.recipe_service import DEFAULT_CHAT_MODEL
+        assert mock_call.call_args.kwargs["model"] == DEFAULT_CHAT_MODEL
 
     @patch("app.routes.chatgpt.fetch_and_extract")
     def test_fetch_failure_raises_http_exception(self, mock_fetch):
@@ -424,6 +453,97 @@ class TestChatGPTParseUrl:
 
         call_kwargs = mock_call.call_args.kwargs
         assert len(call_kwargs["text"]) == 12_000
+
+
+class TestChatGPTGenerateAndSave:
+    @patch("app.routes.chatgpt.call_openai_chat")
+    def test_generate_recipe(self, mock_call):
+        mock_call.return_value = {
+            "success": True,
+            "data": {"title": "Lemon Pasta", "ingredients": ["pasta", "lemon"]},
+        }
+        client = _get_test_client()
+        response = client.post(
+            "/api/v1/chatgpt/generate",
+            json={"text": "Create a simple lemon pasta recipe"},
+        )
+        assert response.status_code == 200
+        assert response.json()["data"]["title"] == "Lemon Pasta"
+        assert "source_url" not in response.json()
+
+    def test_save_requires_confirmation(self):
+        client = _get_test_client(override_auth=True)
+        response = client.post(
+            "/api/v1/chatgpt/save-recipe",
+            json={"title": "Cake", "ingredients": ["flour"]},
+        )
+        assert response.status_code == 422
+
+    def test_save_requires_authentication(self):
+        client = _get_test_client()
+        response = client.post(
+            "/api/v1/chatgpt/save-recipe",
+            json={"confirmed": True, "title": "Cake"},
+        )
+        assert response.status_code == 401
+
+    @patch("app.routes.chatgpt.svc.find_saved_recipe_duplicate")
+    def test_save_rejects_duplicate(self, mock_duplicate):
+        mock_duplicate.return_value = {
+            "id": "existing-1",
+            "title": "Cake",
+            "sourceUrl": None,
+        }
+        client = _get_test_client(override_auth=True)
+        response = client.post(
+            "/api/v1/chatgpt/save-recipe",
+            json={"confirmed": True, "title": "Cake", "ingredients": ["flour"]},
+        )
+        assert response.status_code == 409
+        assert response.json()["error"]["code"] == "DUPLICATE_RECIPE"
+
+    @patch("app.routes.chatgpt.svc.create_saved_recipe")
+    @patch("app.routes.chatgpt.svc.count_saved_recipes", new_callable=AsyncMock, return_value=0)
+    @patch("app.routes.chatgpt.is_entitled", new_callable=AsyncMock, return_value=True)
+    @patch("app.routes.chatgpt.svc.find_saved_recipe_duplicate")
+    def test_save_source_less_recipe(
+        self,
+        mock_duplicate,
+        _mock_entitled,
+        _mock_count,
+        mock_create,
+    ):
+        mock_duplicate.return_value = None
+        mock_create.return_value = {
+            "id": "new-1",
+            "title": "Cake",
+            "sourceUrl": None,
+        }
+        client = _get_test_client(override_auth=True)
+        response = client.post(
+            "/api/v1/chatgpt/save-recipe",
+            json={
+                "confirmed": True,
+                "title": "Cake",
+                "ingredients": ["flour", "sugar"],
+                "steps": [{"instruction": "Mix", "ingredients": ["flour", "sugar"]}],
+            },
+        )
+        assert response.status_code == 200
+        assert response.json()["success"] is True
+        assert mock_create.call_args.kwargs["source_url"] is None
+
+    def test_save_rejects_user_id_in_payload(self):
+        client = _get_test_client(override_auth=True)
+        response = client.post(
+            "/api/v1/chatgpt/save-recipe",
+            json={
+                "confirmed": True,
+                "title": "Cake",
+                "userId": "someone-else",
+            },
+        )
+        assert response.status_code == 422
 
 
 # ═════════════════════════════════════════════════════════════════════
