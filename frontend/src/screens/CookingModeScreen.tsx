@@ -5,7 +5,7 @@ import { useRouter } from 'expo-router';
 import TimersPanel from '@/components/TimersPanel';
 import { useRecipeStore } from '@/store/recipeStore';
 import { useTimerStore } from '@/store/timerStore';
-import { splitInstructionByDuration } from '@/utils/duration';
+import { formatDuration, splitInstructionByDuration } from '@/utils/duration';
 import { scheduleTimerNotification } from '@/utils/notifications';
 import { useThemeColors, fontSizes, spacing } from '@/theme';
 import type { ThemeColors } from '@/theme';
@@ -50,15 +50,16 @@ export default function CookingModeScreen() {
           return <Text key={`text-${index}`}>{part.text}</Text>;
         }
         const seconds = part.seconds;
+        const timerText = part.range ? `${part.text} (${formatDuration(seconds)} timer)` : part.text;
         return (
           <Text
             key={`duration-${index}`}
             style={s.durationChip}
-            onPress={() => handleStartTimer(seconds, part.text)}
+            onPress={() => handleStartTimer(seconds, timerText)}
             accessibilityRole="button"
-            accessibilityLabel={`Start ${part.text} timer`}
+            accessibilityLabel={`Start ${timerText} timer`}
           >
-            {part.text}
+            {timerText}
           </Text>
         );
       })}

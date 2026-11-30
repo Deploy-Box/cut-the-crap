@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Alert, Modal, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useTimerStore } from '@/store/timerStore';
 import { formatDuration } from '@/utils/duration';
@@ -155,14 +155,29 @@ export default function TimersPanel({ embedded = false }: TimersPanelProps) {
 
   if (embedded) return content;
 
+  const activeTimers = timers.filter((timer) => !timer.completed);
+  const nextTimer = activeTimers.filter((timer) => !timer.paused)
+    .reduce<typeof timers[number] | null>(
+      (next, timer) => !next || timer.remainingSeconds < next.remainingSeconds ? timer : next,
+      null
+    );
+
   return (
     <>
-      {timers.length > 0 ? (
-        <TouchableOpacity style={s.floatingButton} onPress={() => setVisible(true)} activeOpacity={0.8}>
-          <Text style={s.floatingCount}>{timers.filter((timer) => !timer.completed).length}</Text>
-          <Text style={s.floatingText}>Timers</Text>
-        </TouchableOpacity>
-      ) : null}
+      <TouchableOpacity
+        style={s.floatingButton}
+        onPress={() => setVisible(true)}
+        activeOpacity={0.8}
+        accessibilityRole="button"
+        accessibilityLabel={nextTimer
+          ? `Open timers, next timer ${formatDuration(nextTimer.remainingSeconds)} remaining`
+          : `Open timers, ${activeTimers.length} active`}
+      >
+        {activeTimers.length > 0 ? <Text style={s.floatingCount}>{activeTimers.length}</Text> : null}
+        <Text style={s.floatingText}>
+          {nextTimer ? `Timers · ${formatDuration(nextTimer.remainingSeconds)}` : 'Timers'}
+        </Text>
+      </TouchableOpacity>
       <Modal
         visible={visible}
         transparent
@@ -179,7 +194,7 @@ export default function TimersPanel({ embedded = false }: TimersPanelProps) {
             >
               <Text style={s.closeText}>Close</Text>
             </TouchableOpacity>
-            {content}
+            <ScrollView>{content}</ScrollView>
           </View>
         </View>
       </Modal>

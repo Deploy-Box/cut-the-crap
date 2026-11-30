@@ -4,7 +4,7 @@ import * as Linking from 'expo-linking';
 import { Recipe } from '@/types/recipe';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
-import { splitInstructionByDuration } from '@/utils/duration';
+import { formatDuration, splitInstructionByDuration } from '@/utils/duration';
 import { useTimerStore } from '@/store/timerStore';
 import { scheduleTimerNotification } from '@/utils/notifications';
 
@@ -74,15 +74,16 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
             return <Text key={`text-${index}`}>{part.text}</Text>;
           }
           const seconds = part.seconds;
+          const timerText = part.range ? `${part.text} (${formatDuration(seconds)} timer)` : part.text;
           return (
             <Text
               key={`duration-${index}`}
               style={s.durationChip}
-              onPress={() => handleStartTimer(seconds, part.text, stepIndex)}
+              onPress={() => handleStartTimer(seconds, timerText, stepIndex)}
               accessibilityRole="button"
-              accessibilityLabel={`Start ${part.text} timer`}
+              accessibilityLabel={`Start ${timerText} timer`}
             >
-              {part.text}
+              {timerText}
             </Text>
           );
         })}
