@@ -4425,3 +4425,98 @@ Exception: email service down
 {"time": "2026-11-28 12:35:47", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
 {"time": "2026-11-28 12:35:47", "level": "INFO", "message": "Using structured data as ChatGPT input for https://barefeetinthekitchen.com/classic-corn-pudding-made-from-scratch-recipe/"}
 {"time": "2026-11-28 12:35:52", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (6227ms)"}
+{"time": "2026-11-30 14:53:52", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-30 14:53:52", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-30 14:53:53", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-30 14:54:13", "level": "INFO", "message": "GET /api/health — 200 (120ms)"}
+{"time": "2026-11-30 14:55:20", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-30 14:55:20", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-30 14:55:21", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-30 14:55:43", "level": "INFO", "message": "GET /api/health — 200 (73ms)"}
+{"time": "2026-11-30 14:56:08", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-30 14:56:08", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-30 14:56:08", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-30 14:56:12", "level": "INFO", "message": "GET /api/health — 200 (233ms)"}
+{"time": "2026-11-30 15:57:21", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (937ms)"}
+{"time": "2026-11-30 15:59:31", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-30 15:59:31", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-30 15:59:32", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-30 15:59:46", "level": "INFO", "message": "GET /api/health — 200 (69ms)"}
+{"time": "2026-11-30 16:00:07", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (731ms)"}
+{"time": "2026-11-30 16:15:28", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-11-30 16:15:28", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-11-30 16:15:29", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-11-30 16:15:33", "level": "INFO", "message": "GET /api/health — 200 (102ms)"}
+{"time": "2026-11-30 16:20:37", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (989ms)"}
+{"time": "2026-11-30 16:21:00", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (1ms)"}
+{"time": "2026-11-30 16:21:38", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-11-30 16:21:38", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-11-30 16:21:38", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-11-30 16:21:40", "level": "INFO", "message": "OPTIONS /api/v1/auth/exchange — 200 (0ms)"}
+{"time": "2026-11-30 16:21:41", "level": "INFO", "message": "OAuth exchange successful for user: kalebwbishop@gmail.com"}
+{"time": "2026-11-30 16:21:41", "level": "INFO", "message": "POST /api/v1/auth/exchange — 200 (1026ms)"}
+{"time": "2026-11-30 16:21:44", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (0ms)"}
+{"time": "2026-11-30 16:21:44", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (1ms)"}
+{"time": "2026-11-30 16:21:44", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-11-30 16:21:44", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (1ms)"}
+{"time": "2026-11-30 16:21:44", "level": "INFO", "message": "GET /api/v1/recipes — 200 (488ms)"}
+{"time": "2026-11-30 16:21:45", "level": "INFO", "message": "GET /api/v1/recipes — 200 (123ms)"}
+{"time": "2026-11-30 16:21:45", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (704ms)"}
+{"time": "2026-11-30 16:21:45", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (119ms)"}
+{"time": "2026-11-30 16:22:50", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (0ms)"}
+{"time": "2026-11-30 16:22:50", "level": "INFO", "message": "chatgpt/parse-url – url=https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe, model=gpt-6-luna"}
+{"time": "2026-11-30 16:22:51", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-30 16:22:51", "level": "INFO", "message": "Using structured data as ChatGPT input for https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe"}
+{"time": "2026-11-30 16:22:57", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (6427ms)"}
+{"time": "2026-11-30 16:22:57", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (1ms)"}
+{"time": "2026-11-30 16:22:57", "level": "INFO", "message": "POST /api/v1/recipes/history — 200 (438ms)"}
+{"time": "2026-11-30 16:25:14", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (73ms)"}
+{"time": "2026-11-30 16:25:14", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-11-30 16:25:14", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (69ms)"}
+{"time": "2026-11-30 16:25:14", "level": "INFO", "message": "GET /api/v1/recipes — 200 (93ms)"}
+{"time": "2026-11-30 16:28:44", "level": "INFO", "message": "chatgpt/parse-url – url=https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe, model=gpt-6-luna"}
+{"time": "2026-11-30 16:28:45", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-30 16:28:45", "level": "INFO", "message": "Using structured data as ChatGPT input for https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe"}
+{"time": "2026-11-30 16:28:49", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (5272ms)"}
+{"time": "2026-11-30 16:28:49", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-11-30 16:28:50", "level": "INFO", "message": "POST /api/v1/recipes/history — 401 (166ms)"}
+{"time": "2026-11-30 16:28:50", "level": "INFO", "message": "OPTIONS /api/v1/auth/refresh — 200 (0ms)"}
+{"time": "2026-11-30 16:28:50", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-11-30 16:28:50", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (205ms)"}
+{"time": "2026-11-30 16:28:50", "level": "INFO", "message": "POST /api/v1/recipes/history — 200 (340ms)"}
+{"time": "2026-11-30 16:28:58", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (0ms)"}
+{"time": "2026-11-30 16:28:59", "level": "INFO", "message": "POST /api/v1/recipes — 200 (280ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (223ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (1ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (0ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (106ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (73ms)"}
+{"time": "2026-11-30 16:30:07", "level": "INFO", "message": "chatgpt/parse-url – url=https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe, model=gpt-6-luna"}
+{"time": "2026-11-30 16:30:08", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-30 16:30:08", "level": "INFO", "message": "Using structured data as ChatGPT input for https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe"}
+{"time": "2026-11-30 16:30:13", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (6498ms)"}
+{"time": "2026-11-30 16:30:14", "level": "INFO", "message": "POST /api/v1/recipes/history — 200 (110ms)"}
+{"time": "2026-11-30 16:30:46", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-11-30 16:30:46", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (248ms)"}
+{"time": "2026-11-30 16:30:46", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (96ms)"}
+{"time": "2026-11-30 16:30:46", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (96ms)"}
+{"time": "2026-11-30 16:30:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe, model=gpt-6-luna"}
+{"time": "2026-11-30 16:30:47", "level": "INFO", "message": "Structured data extraction succeeded via json-ld"}
+{"time": "2026-11-30 16:30:47", "level": "INFO", "message": "Using structured data as ChatGPT input for https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe"}
+{"time": "2026-11-30 16:30:51", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4962ms)"}
+{"time": "2026-11-30 16:30:52", "level": "INFO", "message": "POST /api/v1/recipes/history — 200 (144ms)"}

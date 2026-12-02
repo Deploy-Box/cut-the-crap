@@ -80,10 +80,10 @@ locals {
       CHATGPT_API_BASE           = "ctc-chatgpt-api-base"
     },
     var.function_enable_stripe ? {
-      STRIPE_SECRET_KEY        = "ctc-prod-stripe-secret-key"
-      STRIPE_WEBHOOK_SECRET    = "ctc-prod-stripe-webhook-secret"
-      STRIPE_PRICE_PRO_MONTHLY = "ctc-prod-stripe-price-pro-monthly"
-      STRIPE_PRICE_PRO_YEARLY  = "ctc-prod-stripe-price-pro-yearly"
+      STRIPE_SECRET_KEY        = "ctc-stripe-secret-key"
+      STRIPE_WEBHOOK_SECRET    = "ctc-stripe-webhook-secret"
+      STRIPE_PRICE_PRO_MONTHLY = "ctc-stripe-price-pro-monthly"
+      STRIPE_PRICE_PRO_YEARLY  = "ctc-stripe-price-pro-yearly"
     } : {}
   )
   function_settings = merge(
