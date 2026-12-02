@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
-import { RecipeView } from "@/components/recipe-view";
+import { RecipeReport, RecipeView } from "@/components/recipe-view";
 import { api, fromSavedRecipe, parseRecipe, post, recipePayload } from "@/lib/api";
 import { getFriendlyErrorMessage } from "@/lib/error-messages";
 import type { Recipe, SavedRecipeDetail } from "@/lib/types";
@@ -72,8 +72,11 @@ function ResultContent() {
 
   return <main className="page-shell">
     <div className="page-toolbar"><Link href="/" className="back-link">← Another recipe</Link>
-      {recipe && (user ? <button className="button button-small" disabled={saved || saving} onClick={save}>{saved ? "Saved ✓" : saving ? "Saving…" : "Save recipe"}</button> :
-        <button className="text-button" onClick={() => void login().catch(() => setError("Could not start sign in."))}>Log in to save</button>)}
+      {recipe && <div className="page-toolbar-actions">
+        <RecipeReport recipe={recipe} sourceUrl={sourceUrl} />
+        {user ? <button className="button button-small" disabled={saved || saving} onClick={save}>{saved ? "Saved ✓" : saving ? "Saving…" : "Save recipe"}</button> :
+          <button className="text-button" onClick={() => void login().catch(() => setError("Could not start sign in."))}>Log in to save</button>}
+      </div>}
     </div>
     {loading && <div className="empty-state" role="status"><h1>Finding the actual recipe…</h1><p>Skipping the life story and getting to the good part.</p></div>}
     {error && <p className="error" role="alert">{getFriendlyErrorMessage(error)} {error.includes("Free accounts") && <Link href="/upgrade">Upgrade to Pro</Link>}</p>}

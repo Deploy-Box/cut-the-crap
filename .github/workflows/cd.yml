@@ -185,7 +185,7 @@ jobs:
         run: |
           for plan in monthly yearly; do
             value="$(az keyvault secret show --vault-name "$APP_KEY_VAULT" \
-              --name "ctc-prod-stripe-price-pro-$plan" --query value -o tsv)"
+              --name "ctc-stripe-price-pro-$plan" --query value -o tsv)"
             if [[ ! "$value" =~ ^price_[[:alnum:]]+$ ]]; then
               echo "Missing or invalid Stripe $plan price ID in $APP_KEY_VAULT." >&2
               exit 1
