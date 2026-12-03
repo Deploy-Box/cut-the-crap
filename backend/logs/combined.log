@@ -4520,3 +4520,435 @@ jwt.exceptions.ExpiredSignatureError: Signature has expired
 {"time": "2026-11-30 16:30:47", "level": "INFO", "message": "Using structured data as ChatGPT input for https://cookingwithayeh.com/air-fryer-salmon-bites/#recipe"}
 {"time": "2026-11-30 16:30:51", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4962ms)"}
 {"time": "2026-11-30 16:30:52", "level": "INFO", "message": "POST /api/v1/recipes/history — 200 (144ms)"}
+{"time": "2026-12-03 11:44:57", "level": "INFO", "message": "GET /api/health — 200 (1ms)"}
+{"time": "2026-12-03 11:44:57", "level": "INFO", "message": "GET /api/health — 503 (0ms)"}
+{"time": "2026-12-03 11:44:57", "level": "INFO", "message": "GET /api/v1/status — 200 (1ms)"}
+{"time": "2026-12-03 11:45:02", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (0ms)"}
+{"time": "2026-12-03 11:45:09", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 405 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/recipes — 401 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 422 (4ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/status — 200 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/health — 200 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/nonexistent — 404 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (0ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:45:10", "level": "WARNING", "message": "Failed to decode state parameter, using default redirect"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\auth.py", line 130, in callback
+    payload = json.loads(base64.urlsafe_b64decode(padded))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 341, in loads
+    s = s.decode(detect_encoding(s), 'surrogatepass')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9e in position 0: invalid start byte
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (37ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=19"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (5ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse – model=custom-model, text length=4"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=4"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 422 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (3ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (3ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse-url – url=https://slow.example.com, model=gpt-6-luna"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 408 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/generate — 200 (2ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (7ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 401 (1ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 409 (5ms)"}
+{"time": "2026-12-03 11:45:10", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 200 (4ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (50ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "GET /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "GET /api/v1/recipes/count — 200 (2ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "GET /api/v1/recipes/r1 — 200 (2ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "GET /api/v1/recipes/nonexistent — 404 (3ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "POST /api/v1/recipes — 200 (6ms)"}
+{"time": "2026-12-03 11:45:11", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:45:12", "level": "INFO", "message": "POST /api/v1/recipes — 500 (1146ms)"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "OpenAI refused the request"}
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "OpenAI response was incomplete: length"}
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 262, in call_openai_chat
+    data = json.loads(content)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 271, in call_openai_chat
+    raise ValueError("expected JSON object")
+ValueError: expected JSON object
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 250, in call_openai_chat
+    choice = resp.json()["choices"][0]
+             ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "Could not fetch robots.txt from https://slow.example.com/robots.txt: timeout — allowing all"}
+{"time": "2026-12-03 11:45:12", "level": "WARNING", "message": "Could not fetch robots.txt from https://nonexistent.example.com/robots.txt: DNS failure — allowing all"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
+{"time": "2026-12-03 11:47:02", "level": "INFO", "message": "GET /api/health — 200 (0ms)"}
+{"time": "2026-12-03 11:47:02", "level": "INFO", "message": "GET /api/health — 503 (0ms)"}
+{"time": "2026-12-03 11:47:02", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 11:47:08", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (0ms)"}
+{"time": "2026-12-03 11:47:15", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 405 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/recipes — 401 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 422 (3ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/health — 200 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/nonexistent — 404 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (0ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:47:16", "level": "WARNING", "message": "Failed to decode state parameter, using default redirect"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\auth.py", line 130, in callback
+    payload = json.loads(base64.urlsafe_b64decode(padded))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 341, in loads
+    s = s.decode(detect_encoding(s), 'surrogatepass')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9e in position 0: invalid start byte
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (5ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=19"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (5ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse – model=custom-model, text length=4"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=4"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (3ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 422 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (3ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse-url – url=https://slow.example.com, model=gpt-6-luna"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 408 (3ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (4ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/generate — 200 (3ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (8ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 401 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 409 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 200 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/recipes — 200 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/recipes/count — 200 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/recipes/r1 — 200 (1ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "GET /api/v1/recipes/nonexistent — 404 (2ms)"}
+{"time": "2026-12-03 11:47:16", "level": "INFO", "message": "POST /api/v1/recipes — 200 (7ms)"}
+{"time": "2026-12-03 11:47:17", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:47:17", "level": "INFO", "message": "POST /api/v1/recipes — 500 (974ms)"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:47:17", "level": "WARNING", "message": "OpenAI refused the request"}
+{"time": "2026-12-03 11:47:17", "level": "WARNING", "message": "OpenAI response was incomplete: length"}
+{"time": "2026-12-03 11:47:17", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 262, in call_openai_chat
+    data = json.loads(content)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+{"time": "2026-12-03 11:47:17", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 271, in call_openai_chat
+    raise ValueError("expected JSON object")
+ValueError: expected JSON object
+{"time": "2026-12-03 11:47:17", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 250, in call_openai_chat
+    choice = resp.json()["choices"][0]
+             ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+{"time": "2026-12-03 11:47:18", "level": "WARNING", "message": "Could not fetch robots.txt from https://slow.example.com/robots.txt: timeout — allowing all"}
+{"time": "2026-12-03 11:47:18", "level": "WARNING", "message": "Could not fetch robots.txt from https://nonexistent.example.com/robots.txt: DNS failure — allowing all"}
+{"time": "2026-12-03 11:47:18", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
+{"time": "2026-12-03 11:48:33", "level": "INFO", "message": "GET /api/health — 200 (1ms)"}
+{"time": "2026-12-03 11:48:33", "level": "INFO", "message": "GET /api/health — 503 (0ms)"}
+{"time": "2026-12-03 11:48:33", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 11:48:39", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 200 (0ms)"}
+{"time": "2026-12-03 11:48:45", "level": "INFO", "message": "OPTIONS /api/v1/chatgpt/parse-url — 405 (0ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/status — 200 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/recipes — 401 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 422 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/status — 200 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/health — 200 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/nonexistent — 404 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (0ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (0ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/login — 400 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 400 (0ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=absent)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 11:48:46", "level": "WARNING", "message": "Failed to decode state parameter, using default redirect"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\auth.py", line 130, in callback
+    payload = json.loads(base64.urlsafe_b64decode(padded))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 341, in loads
+    s = s.decode(detect_encoding(s), 'surrogatepass')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x9e in position 0: invalid start byte
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (5ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=19"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (4ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse – model=custom-model, text length=4"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse – model=gpt-6-luna, text length=4"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse — 422 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://slow.example.com, model=gpt-6-luna"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 408 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "chatgpt/parse-url – url=https://example.com/recipe, model=gpt-6-luna"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/parse-url — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/generate — 200 (4ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (8ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 401 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 409 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/chatgpt/save-recipe — 422 (3ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/recipes — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/recipes/count — 200 (2ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/recipes/r1 — 200 (4ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "GET /api/v1/recipes/nonexistent — 404 (1ms)"}
+{"time": "2026-12-03 11:48:46", "level": "INFO", "message": "POST /api/v1/recipes — 200 (4ms)"}
+{"time": "2026-12-03 11:48:47", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 11:48:47", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:48:47", "level": "INFO", "message": "POST /api/v1/recipes — 500 (968ms)"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "OpenAI refused the request"}
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "OpenAI response was incomplete: length"}
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 262, in call_openai_chat
+    data = json.loads(content)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 271, in call_openai_chat
+    raise ValueError("expected JSON object")
+ValueError: expected JSON object
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "OpenAI returned an invalid response"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\services\recipe_service.py", line 250, in call_openai_chat
+    choice = resp.json()["choices"][0]
+             ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "Could not fetch robots.txt from https://slow.example.com/robots.txt: timeout — allowing all"}
+{"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "Could not fetch robots.txt from https://nonexistent.example.com/robots.txt: DNS failure — allowing all"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}

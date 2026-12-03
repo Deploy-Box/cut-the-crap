@@ -12,7 +12,6 @@ api_domain_name              = "cutthecrap.deploy-box.com"
 enable_custom_domains        = true
 application_environment      = "production"
 function_max_instance_count  = 40
-function_enable_stripe       = true
 log_retention_days           = 30
 dns_zone_name                = "deploy-box.com"
 dns_zone_resource_group_name = "deploy-box-rg-prod"
