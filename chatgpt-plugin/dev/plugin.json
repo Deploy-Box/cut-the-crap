@@ -14,10 +14,10 @@
         "displayName": "Cut The Crap Dev",
         "longDescription": "Turn pasted recipe text or links from authorized recipe sites into a concise recipe. Create recipes, read your saved recipes, and save recipes to your Cut The Crap account. URL extraction is limited to sites authorized by the service operator.",
         "shortDescription": "Recipes, without the clutter",
-        "websiteURL": "https://ctc-web.deploy-box.com",
-        "supportURL": "https://ctc-web.deploy-box.com/feedback",
-        "privacyPolicyURL": "https://ctc-web.deploy-box.com/privacy",
-        "termsOfServiceURL": "https://ctc-web.deploy-box.com/terms",
+        "websiteURL": "https://ctc.deploy-box.com",
+        "supportURL": "https://ctc.deploy-box.com/feedback",
+        "privacyPolicyURL": "https://ctc.deploy-box.com/privacy",
+        "termsOfServiceURL": "https://ctc.deploy-box.com/terms",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

@@ -109,6 +109,12 @@ variable "mcp_enabled" {
   default     = false
 }
 
+variable "openai_apps_challenge_token" {
+  description = "Public OpenAI Apps domain verification challenge response; empty disables the endpoint"
+  type        = string
+  default     = ""
+}
+
 variable "mcp_issuer_url" {
   description = "Exact WorkOS Connect OAuth issuer URL for the MCP server"
   type        = string

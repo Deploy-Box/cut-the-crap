@@ -93,6 +93,7 @@ locals {
       CORS_ORIGIN                               = join(",", local.cors_origins)
       WORKOS_REDIRECT_URI                       = "https://${local.api_hostname}/api/v1/auth/callback"
       MCP_ENABLED                               = tostring(var.mcp_enabled)
+      OPENAI_APPS_CHALLENGE_TOKEN               = var.openai_apps_challenge_token
       MCP_RESOURCE_URL                          = "https://${local.api_hostname}/mcp"
       MCP_ISSUER_URL                            = var.mcp_issuer_url
       MCP_ALLOWED_RECIPE_HOSTS                  = var.mcp_allowed_recipe_hosts

@@ -13,6 +13,7 @@ def test_azure_function_serves_authenticated_mcp_without_breaking_api():
         FUNCTIONS_PREVIEW_MODE="false",
         MCP_RESOURCE_URL="https://mcp.example.test/mcp",
         MCP_ISSUER_URL="https://auth.example.test",
+        OPENAI_APPS_CHALLENGE_TOKEN="test-verification-token",
     )
     script = r'''
 import asyncio
@@ -43,6 +44,10 @@ async def main():
          patch("app.main.close_pool", new_callable=AsyncMock), \
          patch("jwt.PyJWKClient.get_signing_key_from_jwt", return_value=MagicMock(key=key.public_key())):
         try:
+            response = await request("GET", "/.well-known/openai-apps-challenge")
+            assert response.status_code == 200
+            assert response.get_body() == b"test-verification-token"
+            assert response.headers["content-type"].startswith("text/plain")
             response = await request("GET", "/.well-known/oauth-protected-resource/mcp")
             assert response.status_code == 200, response.get_body()
             assert json.loads(response.get_body())["resource"] == "https://mcp.example.test/mcp"
@@ -80,6 +85,7 @@ def test_azure_function_respects_mcp_and_preview_flags(enabled, preview, expecte
         FUNCTIONS_PREVIEW_MODE=preview,
         MCP_RESOURCE_URL="https://mcp.example.test/mcp",
         MCP_ISSUER_URL="https://auth.example.test",
+        OPENAI_APPS_CHALLENGE_TOKEN="",
         EXPECTED_STATUS=str(expected_status),
     )
     script = r'''
@@ -102,6 +108,7 @@ async def main():
          patch("app.main.close_pool", new_callable=AsyncMock):
         try:
             expected = int(os.environ["EXPECTED_STATUS"])
+            assert (await request("GET", "/.well-known/openai-apps-challenge")).status_code == expected
             assert (await request("GET", "/.well-known/oauth-protected-resource/mcp")).status_code == expected
             assert (await request("POST", "/mcp")).status_code == expected
             assert (await request("GET", "/api/v1/status")).status_code == 200

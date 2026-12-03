@@ -1,9 +1,9 @@
 import time
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from starlette.routing import Route
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -141,6 +141,16 @@ async def health():
 
 
 # ── status ───────────────────────────────────────────────────────────
+
+
+@app.get("/.well-known/openai-apps-challenge", include_in_schema=False)
+async def openai_apps_challenge():
+    if not settings.openai_apps_challenge_token:
+        raise HTTPException(status_code=404)
+    return PlainTextResponse(
+        settings.openai_apps_challenge_token,
+        headers={"Cache-Control": "no-store"},
+    )
 
 
 @app.get("/api/v1/status")
