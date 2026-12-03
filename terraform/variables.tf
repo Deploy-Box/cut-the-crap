@@ -103,12 +103,6 @@ variable "function_max_instance_count" {
   }
 }
 
-variable "function_enable_stripe" {
-  description = "Whether this environment receives Stripe configuration"
-  type        = bool
-  default     = true
-}
-
 variable "log_retention_days" {
   description = "Log Analytics retention for this environment"
   type        = number

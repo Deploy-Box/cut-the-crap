@@ -1,0 +1,23 @@
+{
+  "skills": "./skills/",
+  "author": {
+    "name": "Kaleb Bishop"
+  },
+  "description": "Recipe-focused assistance for extracting recipes from links or text, creating practical recipes, and keeping results concise.",
+  "interface": {
+    "capabilities": [],
+    "category": "Other",
+    "defaultPrompt": "Use Cut The Crap to extract the recipe from a link or pasted text, or create a practical recipe from my request. Keep the result focused on the recipe.",
+    "developerName": "Cut The Crap Dev",
+    "displayName": "Cut The Crap Dev",
+    "longDescription": "Turn recipe links or pasted recipe text into a clean, concise recipe without the surrounding article, advertisements, or personal story. Create practical recipes when asked, clearly distinguishing generated recipes from extracted ones.",
+    "shortDescription": "Get the recipe without the story, ads, or clutter."
+  },
+  "keywords": [
+    "recipe",
+    "cooking",
+    "meal"
+  ],
+  "name": "cut-the-crap-dev",
+  "version": "1.0.0"
+}

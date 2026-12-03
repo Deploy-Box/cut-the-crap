@@ -12,7 +12,6 @@ enable_custom_domains        = false
 enable_website_custom_domain = true
 application_environment      = "staging"
 function_max_instance_count  = 2
-function_enable_stripe       = false
 log_retention_days           = 30
 dns_zone_name                = "deploy-box.com"
 dns_zone_resource_group_name = "deploy-box-rg-prod"

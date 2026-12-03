@@ -2093,3 +2093,42 @@ Traceback (most recent call last):
   File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
     raise ExpiredSignatureError("Signature has expired")
 jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:45:12", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:47:17", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:47:18", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
+{"time": "2026-12-03 11:48:47", "level": "ERROR", "message": "Failed to save recipe"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\recipes.py", line 150, in save_recipe
+    row = await svc.create_saved_recipe(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 2291, in _execute_mock_call
+    raise effect
+RuntimeError: DB insert failed
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OPENAI_API_KEY is not configured"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API request timed out"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API request error: connection refused"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "OpenAI API returned status 429"}
+{"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
