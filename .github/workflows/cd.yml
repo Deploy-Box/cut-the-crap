@@ -79,7 +79,7 @@ jobs:
       terraform_version: "1.16.x"
       use_plan_file: true
       environment: ${{ github.ref_name }}
-      terraform_outputs: '["api_url","static_web_app_url"]'
+      terraform_outputs: '["api_url","static_web_app_url", "key_vault_name"]'
     secrets: inherit
 
   deploy-api:
@@ -172,16 +172,16 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - name: Log in to Azure
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' || github.ref_name == 'dev'
         uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: Load public Stripe price IDs
-        if: github.ref_name == 'main'
+        if: github.ref_name == 'main' || github.ref_name == 'dev'
         env:
-          APP_KEY_VAULT: ${{ vars.CTC_APP_KEY_VAULT_READY == 'true' && 'kv-cutthecrap-prod' || 'kv-kalebwbishop-apps' }}
+          APP_KEY_VAULT: ${{ fromJSON(needs.infrastructure.outputs.tf_outputs).key_vault_name }}
         run: |
           for plan in monthly yearly; do
             value="$(az keyvault secret show --vault-name "$APP_KEY_VAULT" \
