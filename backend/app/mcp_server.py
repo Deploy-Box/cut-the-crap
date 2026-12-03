@@ -1,4 +1,4 @@
-"""Authenticated MCP server for Cut The Crap, served separately from the API."""
+"""Authenticated MCP server for Cut The Crap."""
 
 import asyncio
 import json

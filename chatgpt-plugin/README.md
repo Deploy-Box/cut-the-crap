@@ -9,11 +9,12 @@ without an app account must sign in to the app first.
 
 ## Configuration
 
-The MCP server is a separate process, not an endpoint automatically added to
-the existing API or Azure Function. It uses the backend's PostgreSQL and
-OpenAI configuration. Install `backend/requirements.txt` with Python 3.11 or
-newer, then set the backend environment variables and:
+The MCP server is mounted in the API and Azure Function when `MCP_ENABLED`
+is `true`. It uses the backend's PostgreSQL and OpenAI configuration. Install
+`backend/requirements.txt` with Python 3.11 or newer, then set the backend
+environment variables and:
 
+- `MCP_ENABLED`: set to `true` to mount the MCP server.
 - `MCP_RESOURCE_URL`: the exact public HTTPS endpoint ending in `/mcp`.
 - `MCP_ISSUER_URL`: the exact WorkOS AuthKit issuer (matching its OAuth
   discovery document, including any trailing slash).
@@ -22,23 +23,26 @@ newer, then set the backend environment variables and:
 - `MCP_ALLOWED_ORIGINS`: optional comma-separated exact browser origins.
   Requests without an Origin header are allowed.
 
-Run from the backend directory:
+Run the combined API and MCP server from the backend directory:
 
 ```powershell
-py -3.12 -m uvicorn app.mcp_server:create_app --factory --host 127.0.0.1 --port 8001
+py -3.12 -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-In WorkOS Connect, enable CIMD or dynamic client registration and register
-the exact MCP resource URL as a resource indicator. Configure the plugin in
-OpenAI's portal using OAuth discovery, with `openid` as a requested scope.
+In WorkOS Connect, enable CIMD or dynamic client registration, or register
+an OAuth client for ChatGPT, and register the exact MCP resource URL as a
+resource indicator. Configure the plugin in OpenAI's portal using OAuth
+discovery, with `openid` as a requested scope.
 The server validates the WorkOS Connect signature, issuer, audience, expiry,
 user consent ID, and `openid` scope on every MCP request. It rejects agent
 tokens and resolves the authenticated subject to the existing app account.
 The `openid` scope is a server-wide authorization: this integration does not
 provide separately selectable recipe read and write scopes.
 
-`dev/mcp.json` points to localhost for development only. Replace it with the
-actual public HTTPS endpoint before connecting or submitting the plugin.
+`dev/mcp.json` points to the development Function App. Terraform enables MCP
+in the development configuration; other environments remain disabled unless
+explicitly configured. Terraform changes and application code must be deployed
+before the endpoint becomes available.
 Register the resulting endpoint and client with OpenAI as described in the
 [plugin packaging guide](https://developers.openai.com/plugins/build/plugins);
 the package does not deploy or register a server.
@@ -56,6 +60,8 @@ the package does not deploy or register a server.
 - Configure and verify WorkOS Connect, PostgreSQL, OpenAI, the public domain,
   privacy policy, support information, and any required review account before
   deployment or directory submission. No live OAuth or production deployment
-  is performed by this package.
+  is performed by this package. Staging has CIMD enabled and the dev MCP URL
+  registered as its default resource indicator. Verify client registration
+  and the OAuth flow after deployment.
 - The server uses the existing recipe and entitlement services. It does not
   expose billing, account management, recipe deletion, or subscription flows.

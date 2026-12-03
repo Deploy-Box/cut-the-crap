@@ -103,6 +103,35 @@ variable "function_max_instance_count" {
   }
 }
 
+variable "mcp_enabled" {
+  description = "Enable the authenticated MCP endpoint on the Function App"
+  type        = bool
+  default     = false
+}
+
+variable "mcp_issuer_url" {
+  description = "Exact WorkOS Connect OAuth issuer URL for the MCP server"
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.mcp_issuer_url == "" || can(regex("^https://[^/?#]+/?$", var.mcp_issuer_url))
+    error_message = "mcp_issuer_url must be an HTTPS issuer URL without a path, query, or fragment."
+  }
+}
+
+variable "mcp_allowed_recipe_hosts" {
+  description = "Comma-separated recipe site hostnames explicitly authorized for MCP extraction"
+  type        = string
+  default     = ""
+}
+
+variable "mcp_allowed_origins" {
+  description = "Comma-separated exact browser origins permitted to access MCP"
+  type        = string
+  default     = ""
+}
+
 variable "log_retention_days" {
   description = "Log Analytics retention for this environment"
   type        = number

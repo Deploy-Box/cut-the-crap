@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.routing import Route
 from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
@@ -38,16 +39,25 @@ async def lifespan(app: FastAPI):
     # Eagerly create the DB pool so we fail fast if the DB is unreachable
     await get_pool()
 
-    yield
-
-    # Shutdown
-    await close_pool()
-    logger.info("Server shut down")
+    try:
+        if mcp_app is not None:
+            async with mcp_app.router.lifespan_context(mcp_app):
+                yield
+        else:
+            yield
+    finally:
+        await close_pool()
+        logger.info("Server shut down")
 
 
 # ── app factory ──────────────────────────────────────────────────────
 
 settings = get_settings()
+mcp_app = None
+if settings.mcp_enabled:
+    from app.mcp_server import create_app as create_mcp_app
+
+    mcp_app = create_mcp_app()
 
 limiter = Limiter(key_func=get_remote_address, default_limits=[])
 
@@ -152,6 +162,12 @@ app.include_router(feedback_router, prefix=API_PREFIX)
 app.include_router(folders_router, prefix=API_PREFIX)
 app.include_router(meal_plan_router, prefix=API_PREFIX)
 app.include_router(recipes_router, prefix=API_PREFIX)
+
+if mcp_app is not None:
+    app.router.routes.extend([
+        Route("/mcp", mcp_app, methods=["GET", "POST", "DELETE"]),
+        Route("/.well-known/oauth-protected-resource/mcp", mcp_app, methods=["GET"]),
+    ])
 
 
 # ── 404 catch-all ────────────────────────────────────────────────────
