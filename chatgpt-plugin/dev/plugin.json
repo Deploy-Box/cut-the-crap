@@ -7,12 +7,12 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "capabilities": [],
+        "capabilities": ["Read", "Write"],
         "category": "Other",
         "defaultPrompt": "Turn this pasted recipe into a concise list of ingredients and steps.",
         "developerName": "Cut The Crap Dev",
         "displayName": "Cut The Crap Dev",
-        "longDescription": "Turn pasted recipe text or links from authorized recipe sites into a concise recipe. Create practical recipes and save them to your Cut The Crap account. URL extraction is limited to sites authorized by the service operator.",
+        "longDescription": "Turn pasted recipe text or links from authorized recipe sites into a concise recipe. Create recipes, read your saved recipes, and save recipes to your Cut The Crap account. URL extraction is limited to sites authorized by the service operator.",
         "shortDescription": "Recipes, without the clutter",
         "websiteURL": "https://ctc-web.deploy-box.com",
         "supportURL": "https://ctc-web.deploy-box.com/feedback",
@@ -24,5 +24,5 @@
     }
   },
   "name": "cut-the-crap-dev",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

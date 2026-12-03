@@ -39,7 +39,9 @@ tokens and resolves the authenticated subject to the existing app account.
 The `openid` scope is a server-wide authorization: this integration does not
 provide separately selectable recipe read and write scopes.
 
-`dev/mcp.json` points to the development Function App. Terraform enables MCP
+`dev/mcp.json` points to the development Function App. Configure its
+connection for OAuth discovery and CIMD with the `openid` scope in ChatGPT;
+the portable MCP schema does not declare OAuth settings. Terraform enables MCP
 in the development configuration; other environments remain disabled unless
 explicitly configured. Terraform changes and application code must be deployed
 before the endpoint becomes available.

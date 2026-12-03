@@ -192,6 +192,9 @@ async def test_mcp_lists_and_calls_tools_with_signed_token(settings, signing_key
                     "list_saved_recipes", "get_saved_recipe", "save_recipe",
                 }
                 assert tools["save_recipe"]["annotations"]["readOnlyHint"] is False
+                assert "explicitly" in tools["save_recipe"]["description"]
+                assert "confirmed" in tools["save_recipe"]["description"]
+                assert "signed-in" in tools["list_saved_recipes"]["description"]
                 result = await client.post(
                     "/mcp",
                     json={"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {
@@ -231,3 +234,69 @@ async def test_mcp_save_uses_authenticated_subject_and_requires_confirmation(set
                 result = await call({"title": "Soup", "confirmed": True})
                 assert result["structuredContent"]["success"] is True
                 assert save.await_args.args[0] == "user_123"
+
+
+@pytest.mark.asyncio
+async def test_mcp_recipe_access_is_scoped_to_the_signed_in_account(settings, signing_key):
+    from app.middleware.auth import CurrentUser
+
+    recipe_id = "11111111-1111-4111-8111-111111111111"
+    users = {
+        "user_123": CurrentUser(id="account-1", workos_user_id="user_123", email="", name=""),
+        "user_456": CurrentUser(id="account-2", workos_user_id="user_456", email="", name=""),
+    }
+    recipes = {"account-1": [], "account-2": []}
+
+    async def create_recipe(**kwargs):
+        recipe = {"id": recipe_id, "title": kwargs["title"], "ingredients": kwargs["ingredients"],
+                  "steps": kwargs["steps"], "sourceUrl": kwargs["source_url"]}
+        recipes[kwargs["user_id"]].append(recipe)
+        return recipe
+
+    async def get_recipe(user_id, requested_id):
+        return next((r.copy() for r in recipes[user_id] if r["id"] == requested_id), None)
+
+    key = MagicMock(key=signing_key.public_key())
+    with patch("jwt.PyJWKClient.get_signing_key_from_jwt", return_value=key), \
+         patch("app.mcp_server.get_user_for_subject", AsyncMock(side_effect=lambda sub: users[sub])), \
+         patch("app.mcp_server.recipe_service.get_saved_recipes", AsyncMock(side_effect=lambda uid: recipes[uid])), \
+         patch("app.mcp_server.recipe_service.get_saved_recipe_by_id", AsyncMock(side_effect=get_recipe)), \
+         patch("app.routes.chatgpt.svc.find_saved_recipe_duplicate", AsyncMock(return_value=None)), \
+         patch("app.routes.chatgpt.svc.count_saved_recipes", AsyncMock(return_value=0)), \
+         patch("app.routes.chatgpt.is_entitled", AsyncMock(return_value=False)), \
+         patch("app.routes.chatgpt.svc.create_saved_recipe", AsyncMock(side_effect=create_recipe)):
+        app = create_app(settings)
+        async with app.router.lifespan_context(app):
+            async with AsyncClient(transport=ASGITransport(app=app), base_url="https://mcp.example.test") as client:
+                async def call(subject, name, arguments):
+                    response = await client.post(
+                        "/mcp",
+                        headers={"Authorization": f"Bearer {signed_token(signing_key, sub=subject)}",
+                                 "Accept": "application/json, text/event-stream"},
+                        json={"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                              "params": {"name": name, "arguments": arguments}},
+                    )
+                    return response.json()["result"]
+
+                payload = {"title": "Soup", "confirmed": True, "ingredients": ["water"],
+                           "steps": [{"instruction": "Boil", "ingredients": ["water"]}]}
+                assert (await call("user_123", "save_recipe", {"recipe": payload}))["structuredContent"]["success"]
+                assert (await call("user_123", "list_saved_recipes", {}))["structuredContent"]["recipes"][0]["id"] == recipe_id
+                assert (await call("user_123", "get_saved_recipe", {"recipe_id": recipe_id}))["structuredContent"]["recipe"]["ingredients"] == ["water"]
+                assert (await call("user_456", "list_saved_recipes", {}))["structuredContent"]["recipes"] == []
+                assert (await call("user_456", "get_saved_recipe", {"recipe_id": recipe_id}))["isError"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("code", ["DUPLICATE_RECIPE", "RECIPE_LIMIT_REACHED"])
+async def test_mcp_save_surfaces_account_errors(code):
+    from fastapi.responses import JSONResponse
+    from mcp.server.fastmcp.exceptions import ToolError
+    from app.mcp_server import save_recipe_for_user
+    from app.routes.chatgpt import SaveGeneratedRecipePayload
+
+    response = JSONResponse(status_code=403, content={"error": {"code": code}})
+    with patch("app.mcp_server.get_user_for_subject", AsyncMock(return_value=MagicMock())), \
+         patch("app.mcp_server.save_generated_recipe", AsyncMock(return_value=response)):
+        with pytest.raises(ToolError, match="already saved|limit"):
+            await save_recipe_for_user("user_123", SaveGeneratedRecipePayload(confirmed=True, title="Soup"))
