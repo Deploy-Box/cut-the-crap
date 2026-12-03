@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { getFriendlyErrorMessage } from "@/lib/error-messages";
 
-export function CheckoutStatus() {
+export function CheckoutStatus({ onProActivated }: { onProActivated: () => void }) {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -22,6 +22,7 @@ export function CheckoutStatus() {
           const result = await api<{ entitlements: Record<string, { status: string }> }>("/api/v1/me/entitlements");
           if (cancelled) return;
           if (result.entitlements.pro?.status === "active") {
+            onProActivated();
             setMessage("Your Pro subscription is active.");
             cleanUrl();
             return;
@@ -39,7 +40,7 @@ export function CheckoutStatus() {
     }
     void check();
     return () => { cancelled = true; };
-  }, []);
+  }, [onProActivated]);
 
   return message ? <p className="notice" role="status">{message}</p> : null;
 }
