@@ -11,6 +11,11 @@ import type { Recipe, SavedRecipeDetail } from "@/lib/types";
 
 function ResultContent() {
   const params = useSearchParams();
+  return <RecipeResult key={params.toString()} />;
+}
+
+function RecipeResult() {
+  const params = useSearchParams();
   const { user, ready, login } = useAuth();
   const source = params.get("url") ?? "";
   const savedId = params.get("savedRecipeId");

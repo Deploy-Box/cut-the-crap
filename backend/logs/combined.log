@@ -4952,3 +4952,718 @@ IndexError: list index out of range
 {"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "Could not fetch robots.txt from https://slow.example.com/robots.txt: timeout — allowing all"}
 {"time": "2026-12-03 11:48:48", "level": "WARNING", "message": "Could not fetch robots.txt from https://nonexistent.example.com/robots.txt: DNS failure — allowing all"}
 {"time": "2026-12-03 11:48:48", "level": "ERROR", "message": "HTTP fetch error for https://nonexistent.example.com: DNS failure"}
+{"time": "2026-12-03 16:32:13", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 16:32:13", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 16:32:14", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 16:32:14", "level": "INFO", "message": "GET /api/v1/status — 200 (0ms)"}
+{"time": "2026-12-03 16:32:41", "level": "INFO", "message": "OPTIONS /api/v1/auth/login — 200 (1ms)"}
+{"time": "2026-12-03 16:32:42", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (920ms)"}
+{"time": "2026-12-03 16:32:50", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 16:32:50", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 16:32:50", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 16:32:51", "level": "INFO", "message": "OPTIONS /api/v1/auth/refresh — 200 (0ms)"}
+{"time": "2026-12-03 16:32:51", "level": "ERROR", "message": "Token refresh failed: (message=No message, request_id=e0efccbd-ea4f-47c3-bf60-14e454aa8c47, error=invalid_grant, error_description=Session has already ended.)"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\routes\auth.py", line 229, in refresh
+    auth_response = workos.user_management.authenticate_with_refresh_token(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\workos\user_management.py", line 1375, in authenticate_with_refresh_token
+    return self._authenticate_with(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\workos\user_management.py", line 1208, in _authenticate_with
+    response = self._http_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\workos\utils\http_client.py", line 114, in request
+    return self._handle_response(response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\workos\utils\_base_http_client.py", line 195, in _handle_response
+    self._maybe_raise_error_by_status_code(response, response_json)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\workos\utils\_base_http_client.py", line 114, in _maybe_raise_error_by_status_code
+    raise BadRequestException(response, response_json)
+workos.exceptions.BadRequestException: (message=No message, request_id=e0efccbd-ea4f-47c3-bf60-14e454aa8c47, error=invalid_grant, error_description=Session has already ended.)
+{"time": "2026-12-03 16:32:51", "level": "INFO", "message": "POST /api/v1/auth/refresh — 401 (285ms)"}
+{"time": "2026-12-03 16:32:51", "level": "INFO", "message": "OPTIONS /api/v1/auth/exchange — 200 (1ms)"}
+{"time": "2026-12-03 16:32:52", "level": "INFO", "message": "OAuth exchange successful for user: kalebwbishop@gmail.com"}
+{"time": "2026-12-03 16:32:52", "level": "INFO", "message": "POST /api/v1/auth/exchange — 200 (309ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (0ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (0ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (0ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "GET /api/v1/recipes — 200 (384ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (204ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "GET /api/v1/recipes — 200 (80ms)"}
+{"time": "2026-12-03 16:32:54", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (103ms)"}
+{"time": "2026-12-03 16:38:10", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 16:38:10", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (265ms)"}
+{"time": "2026-12-03 16:38:10", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (1ms)"}
+{"time": "2026-12-03 16:38:10", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (1ms)"}
+{"time": "2026-12-03 16:38:11", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (851ms)"}
+{"time": "2026-12-03 16:38:11", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (124ms)"}
+{"time": "2026-12-03 16:38:11", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (1ms)"}
+{"time": "2026-12-03 16:38:12", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (190ms)"}
+{"time": "2026-12-03 16:38:12", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (201ms)"}
+{"time": "2026-12-03 16:38:12", "level": "INFO", "message": "GET /api/v1/recipes — 200 (572ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (227ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (107ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (71ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (107ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "GET /api/v1/recipes — 200 (114ms)"}
+{"time": "2026-12-03 16:41:27", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (108ms)"}
+{"time": "2026-12-03 16:41:53", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (93ms)"}
+{"time": "2026-12-03 16:41:53", "level": "INFO", "message": "GET /api/v1/recipes — 200 (93ms)"}
+{"time": "2026-12-03 16:41:53", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (94ms)"}
+{"time": "2026-12-03 16:41:53", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (95ms)"}
+{"time": "2026-12-03 16:41:53", "level": "INFO", "message": "GET /api/v1/recipes — 200 (99ms)"}
+{"time": "2026-12-03 16:41:54", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (789ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (103ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/recipes — 200 (120ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (148ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/recipes — 200 (118ms)"}
+{"time": "2026-12-03 16:42:07", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (102ms)"}
+{"time": "2026-12-03 16:47:33", "level": "INFO", "message": "PostgreSQL connection pool closed"}
+{"time": "2026-12-03 16:47:33", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-12-03 16:47:42", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 16:47:42", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 16:47:43", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (1ms)"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (2ms)"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (2ms)"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (2ms)"}
+{"time": "2026-12-03 16:48:42", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (2ms)"}
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (1252ms)"}
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes — 401 (9ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (9ms)"}
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (5ms)"}
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes — 401 (9ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "OPTIONS /api/v1/auth/refresh — 200 (9ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (5ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (214ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes — 200 (148ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (157ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/recipes — 200 (74ms)"}
+{"time": "2026-12-03 16:48:43", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (99ms)"}
+{"time": "2026-12-03 16:48:44", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (622ms)"}
+{"time": "2026-12-03 16:48:44", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (96ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (74ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (103ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/recipes — 200 (147ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (81ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (74ms)"}
+{"time": "2026-12-03 16:48:51", "level": "INFO", "message": "GET /api/v1/recipes — 200 (96ms)"}
+{"time": "2026-12-03 16:52:35", "level": "INFO", "message": "PostgreSQL connection pool closed"}
+{"time": "2026-12-03 16:52:35", "level": "INFO", "message": "Server shut down"}
+{"time": "2026-12-03 16:52:41", "level": "INFO", "message": "🚀 Server starting on port 8000"}
+{"time": "2026-12-03 16:52:41", "level": "INFO", "message": "📝 Environment: development"}
+{"time": "2026-12-03 16:52:42", "level": "INFO", "message": "✅ Connected to PostgreSQL database"}
+{"time": "2026-12-03 16:55:47", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:55:47", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes — 401 (1230ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (3ms)"}
+{"time": "2026-12-03 16:55:47", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:55:47", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes — 401 (5ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (3ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (219ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (145ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes — 200 (197ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (70ms)"}
+{"time": "2026-12-03 16:55:47", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:56:14", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (70ms)"}
+{"time": "2026-12-03 16:56:14", "level": "INFO", "message": "GET /api/v1/recipes — 200 (99ms)"}
+{"time": "2026-12-03 16:56:15", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (72ms)"}
+{"time": "2026-12-03 16:56:15", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:56:57", "level": "INFO", "message": "GET /api/v1/recipes — 200 (125ms)"}
+{"time": "2026-12-03 16:56:58", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (189ms)"}
+{"time": "2026-12-03 16:56:58", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (126ms)"}
+{"time": "2026-12-03 16:56:58", "level": "INFO", "message": "GET /api/v1/recipes — 200 (181ms)"}
+{"time": "2026-12-03 16:57:01", "level": "INFO", "message": "GET /api/v1/recipes — 200 (119ms)"}
+{"time": "2026-12-03 16:57:01", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (124ms)"}
+{"time": "2026-12-03 16:57:01", "level": "INFO", "message": "GET /api/v1/recipes — 200 (119ms)"}
+{"time": "2026-12-03 16:57:01", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (125ms)"}
+{"time": "2026-12-03 16:57:18", "level": "INFO", "message": "GET /api/v1/recipes — 200 (102ms)"}
+{"time": "2026-12-03 16:57:18", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 16:57:18", "level": "INFO", "message": "GET /api/v1/recipes — 200 (102ms)"}
+{"time": "2026-12-03 16:57:18", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (104ms)"}
+{"time": "2026-12-03 16:57:33", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (93ms)"}
+{"time": "2026-12-03 16:57:33", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 16:57:33", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 16:57:33", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:57:34", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 16:57:34", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (96ms)"}
+{"time": "2026-12-03 16:57:35", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (94ms)"}
+{"time": "2026-12-03 16:57:35", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:57:36", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (94ms)"}
+{"time": "2026-12-03 16:57:36", "level": "INFO", "message": "GET /api/v1/recipes — 200 (102ms)"}
+{"time": "2026-12-03 16:57:36", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (101ms)"}
+{"time": "2026-12-03 16:57:36", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:57:38", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 16:57:38", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (96ms)"}
+{"time": "2026-12-03 16:57:38", "level": "INFO", "message": "GET /api/v1/recipes — 200 (100ms)"}
+{"time": "2026-12-03 16:57:38", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (97ms)"}
+{"time": "2026-12-03 16:57:55", "level": "INFO", "message": "GET /api/v1/recipes — 200 (93ms)"}
+{"time": "2026-12-03 16:57:56", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (123ms)"}
+{"time": "2026-12-03 16:57:56", "level": "INFO", "message": "GET /api/v1/recipes — 200 (100ms)"}
+{"time": "2026-12-03 16:57:56", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (124ms)"}
+{"time": "2026-12-03 16:58:19", "level": "INFO", "message": "OPTIONS /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (0ms)"}
+{"time": "2026-12-03 16:58:20", "level": "INFO", "message": "GET /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (152ms)"}
+{"time": "2026-12-03 16:58:25", "level": "INFO", "message": "GET /api/v1/recipes — 200 (99ms)"}
+{"time": "2026-12-03 16:58:25", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 16:58:25", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 16:58:25", "level": "INFO", "message": "GET /api/v1/recipes — 200 (105ms)"}
+{"time": "2026-12-03 16:58:27", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 16:58:27", "level": "INFO", "message": "GET /api/v1/recipes — 200 (118ms)"}
+{"time": "2026-12-03 16:58:27", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (234ms)"}
+{"time": "2026-12-03 16:58:27", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (102ms)"}
+{"time": "2026-12-03 16:58:28", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (693ms)"}
+{"time": "2026-12-03 16:58:28", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (107ms)"}
+{"time": "2026-12-03 16:58:30", "level": "INFO", "message": "OPTIONS /api/v1/recipes/1d8dd415-256d-42c4-b601-b839b65efc3c — 200 (0ms)"}
+{"time": "2026-12-03 16:58:31", "level": "INFO", "message": "GET /api/v1/recipes/1d8dd415-256d-42c4-b601-b839b65efc3c — 200 (152ms)"}
+{"time": "2026-12-03 16:58:31", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 16:58:31", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 16:58:31", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 16:58:31", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (98ms)"}
+{"time": "2026-12-03 16:58:35", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (95ms)"}
+{"time": "2026-12-03 16:58:35", "level": "INFO", "message": "GET /api/v1/recipes — 200 (149ms)"}
+{"time": "2026-12-03 16:58:35", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (94ms)"}
+{"time": "2026-12-03 16:58:35", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:58:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (69ms)"}
+{"time": "2026-12-03 16:58:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 16:58:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (76ms)"}
+{"time": "2026-12-03 16:58:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (99ms)"}
+{"time": "2026-12-03 16:58:40", "level": "INFO", "message": "GET /api/v1/recipes/1d8dd415-256d-42c4-b601-b839b65efc3c — 200 (98ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (1ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (2ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (3ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "GET /api/v1/recipes — 200 (100ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (120ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 16:59:13", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (121ms)"}
+{"time": "2026-12-03 16:59:24", "level": "INFO", "message": "GET /api/v1/recipes — 200 (76ms)"}
+{"time": "2026-12-03 16:59:24", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (78ms)"}
+{"time": "2026-12-03 16:59:24", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (70ms)"}
+{"time": "2026-12-03 16:59:24", "level": "INFO", "message": "GET /api/v1/recipes — 200 (75ms)"}
+{"time": "2026-12-03 16:59:33", "level": "INFO", "message": "OPTIONS /api/v1/feedback/send — 200 (0ms)"}
+{"time": "2026-12-03 16:59:33", "level": "INFO", "message": "Acquired new Deploy Box bearer token (expires in 3599s)"}
+{"time": "2026-12-03 16:59:41", "level": "INFO", "message": "Feedback email sent successfully for kalebwbishop@gmail.com"}
+{"time": "2026-12-03 16:59:41", "level": "INFO", "message": "POST /api/v1/feedback/send — 200 (8665ms)"}
+{"time": "2026-12-03 17:00:48", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (0ms)"}
+{"time": "2026-12-03 17:00:48", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (0ms)"}
+{"time": "2026-12-03 17:00:48", "level": "INFO", "message": "GET /api/v1/recipes — 200 (247ms)"}
+{"time": "2026-12-03 17:00:48", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 17:00:49", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (234ms)"}
+{"time": "2026-12-03 17:00:49", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (75ms)"}
+{"time": "2026-12-03 17:00:49", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (347ms)"}
+{"time": "2026-12-03 17:00:49", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (118ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/recipes — 200 (96ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (98ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (98ms)"}
+{"time": "2026-12-03 17:01:00", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (114ms)"}
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (3ms)"}
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes — 401 (7ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (6ms)"}
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (3ms)"}
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (8ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes — 401 (9ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "OPTIONS /api/v1/auth/refresh — 200 (2ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (253ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (95ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (93ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes — 200 (185ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (93ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (99ms)"}
+{"time": "2026-12-03 17:01:46", "level": "INFO", "message": "GET /api/v1/recipes — 200 (124ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (193ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (97ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/recipes — 200 (97ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (97ms)"}
+{"time": "2026-12-03 17:02:34", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (102ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (70ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (77ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (67ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (76ms)"}
+{"time": "2026-12-03 17:03:16", "level": "INFO", "message": "GET /api/v1/recipes — 200 (97ms)"}
+{"time": "2026-12-03 17:03:17", "level": "INFO", "message": "GET /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (101ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (119ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (99ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (73ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/recipes — 200 (80ms)"}
+{"time": "2026-12-03 17:03:22", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (99ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (69ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/recipes — 200 (73ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (101ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (79ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (98ms)"}
+{"time": "2026-12-03 17:03:23", "level": "INFO", "message": "GET /api/v1/recipes — 200 (139ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/recipes — 200 (72ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (74ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (98ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/recipes — 200 (73ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (75ms)"}
+{"time": "2026-12-03 17:03:25", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (98ms)"}
+{"time": "2026-12-03 17:03:26", "level": "INFO", "message": "GET /api/v1/recipes/1d8dd415-256d-42c4-b601-b839b65efc3c — 200 (212ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/recipes — 200 (122ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (124ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (301ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (71ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/recipes — 200 (129ms)"}
+{"time": "2026-12-03 17:03:38", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (79ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (76ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (72ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (125ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (75ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (141ms)"}
+{"time": "2026-12-03 17:03:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (128ms)"}
+{"time": "2026-12-03 17:04:51", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (77ms)"}
+{"time": "2026-12-03 17:04:51", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (74ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (194ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/recipes — 200 (365ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (284ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (98ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 17:06:12", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (94ms)"}
+{"time": "2026-12-03 17:06:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (105ms)"}
+{"time": "2026-12-03 17:06:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (118ms)"}
+{"time": "2026-12-03 17:06:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (127ms)"}
+{"time": "2026-12-03 17:06:40", "level": "INFO", "message": "GET /api/v1/recipes — 200 (81ms)"}
+{"time": "2026-12-03 17:06:40", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (102ms)"}
+{"time": "2026-12-03 17:06:40", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (122ms)"}
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/recipes — 401 (3ms)"}
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (7ms)"}
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (3ms)"}
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/recipes — 401 (4ms)"}
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "ERROR", "message": "JWT verification failed"}
+Traceback (most recent call last):
+  File "C:\Users\KBishop\code\apps\cut-the-crap\backend\app\middleware\auth.py", line 48, in get_current_user
+    decoded = pyjwt.decode(
+              ^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 222, in decode
+    decoded = self.decode_complete(
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 167, in decode_complete
+    self._validate_claims(
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 262, in _validate_claims
+    self._validate_exp(payload, now, leeway)
+  File "C:\Users\KBishop\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py", line 363, in _validate_exp
+    raise ExpiredSignatureError("Signature has expired")
+jwt.exceptions.ExpiredSignatureError: Signature has expired
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/recipes/history — 401 (6ms)"}
+{"time": "2026-12-03 17:08:10", "level": "INFO", "message": "GET /api/v1/me/entitlements — 401 (6ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (198ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (127ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/recipes — 200 (91ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 17:08:11", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (123ms)"}
+{"time": "2026-12-03 17:08:13", "level": "INFO", "message": "GET /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (127ms)"}
+{"time": "2026-12-03 17:08:16", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (91ms)"}
+{"time": "2026-12-03 17:08:16", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 17:08:17", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (103ms)"}
+{"time": "2026-12-03 17:08:17", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 17:08:17", "level": "INFO", "message": "GET /api/v1/recipes — 200 (306ms)"}
+{"time": "2026-12-03 17:08:17", "level": "INFO", "message": "GET /api/v1/recipes — 200 (123ms)"}
+{"time": "2026-12-03 17:08:18", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (124ms)"}
+{"time": "2026-12-03 17:08:18", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (123ms)"}
+{"time": "2026-12-03 17:08:19", "level": "INFO", "message": "OPTIONS /api/v1/auth/logout — 200 (0ms)"}
+{"time": "2026-12-03 17:08:19", "level": "INFO", "message": "POST /api/v1/auth/logout — 200 (66ms)"}
+{"time": "2026-12-03 17:08:24", "level": "INFO", "message": "GET /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 401 (0ms)"}
+{"time": "2026-12-03 17:08:27", "level": "INFO", "message": "GET /api/v1/auth/login — 200 (1ms)"}
+{"time": "2026-12-03 17:08:33", "level": "INFO", "message": "OAuth callback received (state=present)"}
+{"time": "2026-12-03 17:08:33", "level": "INFO", "message": "Callback redirecting to the application"}
+{"time": "2026-12-03 17:08:33", "level": "INFO", "message": "GET /api/v1/auth/callback — 302 (2ms)"}
+{"time": "2026-12-03 17:08:34", "level": "INFO", "message": "OPTIONS /api/v1/auth/exchange — 200 (0ms)"}
+{"time": "2026-12-03 17:08:34", "level": "INFO", "message": "OAuth exchange successful for user: kalebwbishop@gmail.com"}
+{"time": "2026-12-03 17:08:34", "level": "INFO", "message": "POST /api/v1/auth/exchange — 200 (388ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (183ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (2ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "OPTIONS /api/v1/auth/me — 200 (1ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (101ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (103ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "OPTIONS /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (0ms)"}
+{"time": "2026-12-03 17:08:38", "level": "INFO", "message": "GET /api/v1/recipes/7dae1011-ac67-486d-a8ec-883f52b627fd — 200 (152ms)"}
+{"time": "2026-12-03 17:08:46", "level": "INFO", "message": "GET /api/v1/recipes — 200 (99ms)"}
+{"time": "2026-12-03 17:08:47", "level": "INFO", "message": "GET /api/v1/recipes — 200 (98ms)"}
+{"time": "2026-12-03 17:08:47", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (230ms)"}
+{"time": "2026-12-03 17:08:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (295ms)"}
+{"time": "2026-12-03 17:08:47", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (94ms)"}
+{"time": "2026-12-03 17:08:47", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (1ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (4ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "OPTIONS /api/v1/recipes — 200 (4ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "OPTIONS /api/v1/recipes/history — 200 (4ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (124ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/recipes — 200 (140ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (145ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/recipes — 200 (95ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (124ms)"}
+{"time": "2026-12-03 17:09:53", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (102ms)"}
+{"time": "2026-12-03 17:10:44", "level": "INFO", "message": "GET /api/v1/recipes — 200 (102ms)"}
+{"time": "2026-12-03 17:10:44", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 17:10:44", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (102ms)"}
+{"time": "2026-12-03 17:10:45", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (97ms)"}
+{"time": "2026-12-03 17:10:45", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (104ms)"}
+{"time": "2026-12-03 17:10:45", "level": "INFO", "message": "GET /api/v1/recipes — 200 (150ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (236ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (0ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "OPTIONS /api/v1/me/entitlements — 200 (1ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (205ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (101ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (99ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (169ms)"}
+{"time": "2026-12-03 17:11:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (72ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/recipes — 200 (70ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (97ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/recipes — 200 (71ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (97ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (199ms)"}
+{"time": "2026-12-03 17:11:41", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (100ms)"}
+{"time": "2026-12-03 17:14:37", "level": "INFO", "message": "OPTIONS /api/v1/auth/refresh — 200 (0ms)"}
+{"time": "2026-12-03 17:14:37", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:14:37", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (244ms)"}
+{"time": "2026-12-03 17:14:37", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (250ms)"}
+{"time": "2026-12-03 17:14:37", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (78ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (76ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (112ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (151ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/recipes — 200 (77ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (100ms)"}
+{"time": "2026-12-03 17:14:39", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (76ms)"}
+{"time": "2026-12-03 17:16:44", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (234ms)"}
+{"time": "2026-12-03 17:16:44", "level": "INFO", "message": "GET /api/v1/recipes — 200 (320ms)"}
+{"time": "2026-12-03 17:16:44", "level": "INFO", "message": "GET /api/v1/recipes — 200 (143ms)"}
+{"time": "2026-12-03 17:16:44", "level": "INFO", "message": "GET /api/v1/me/entitlements — 200 (147ms)"}
+{"time": "2026-12-03 17:16:45", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (497ms)"}
+{"time": "2026-12-03 17:16:45", "level": "INFO", "message": "GET /api/v1/recipes/history — 200 (102ms)"}
+{"time": "2026-12-03 17:17:50", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:17:50", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (209ms)"}
+{"time": "2026-12-03 17:17:50", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (155ms)"}
+{"time": "2026-12-03 17:17:50", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (104ms)"}
+{"time": "2026-12-03 17:17:54", "level": "INFO", "message": "Token refresh successful"}
+{"time": "2026-12-03 17:17:54", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (159ms)"}
+{"time": "2026-12-03 17:17:54", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (101ms)"}
+{"time": "2026-12-03 17:17:55", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (101ms)"}
