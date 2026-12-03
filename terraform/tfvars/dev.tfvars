@@ -13,6 +13,7 @@ enable_website_custom_domain = true
 application_environment      = "staging"
 function_max_instance_count  = 2
 mcp_enabled                  = true
+openai_apps_challenge_token  = "tZ4vkSdqlAZaseYFpnG3P_eGbnapNkBVHTdPXUtGako"
 mcp_issuer_url               = "https://utter-share-17-staging.authkit.app"
 log_retention_days           = 30
 dns_zone_name                = "deploy-box.com"
