@@ -184,13 +184,8 @@ jobs:
           APP_KEY_VAULT: ${{ fromJSON(needs.infrastructure.outputs.tf_outputs).key_vault_name }}
         run: |
           for plan in monthly yearly; do
-            if [ "${{ github.ref_name }}" = "main" ]; then
-              secret_name="ctc-prod-stripe-price-pro-$plan"
-            else
-              secret_name="ctc-stripe-price-pro-$plan"
-            fi
             value="$(az keyvault secret show --vault-name "$APP_KEY_VAULT" \
-              --name "$secret_name" --query value -o tsv)"
+              --name "ctc-stripe-price-pro-$plan" --query value -o tsv)"
             if [[ ! "$value" =~ ^price_[[:alnum:]]+$ ]]; then
               echo "Missing or invalid Stripe $plan price ID in $APP_KEY_VAULT." >&2
               exit 1
