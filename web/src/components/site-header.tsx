@@ -3,10 +3,23 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getFriendlyErrorMessage } from "@/lib/error-messages";
+import type { User } from "@/lib/types";
 import { useAuth } from "./auth-provider";
+import { RecipeSidebar } from "./recipe-sidebar";
 
 type Theme = "light" | "dark";
 const THEME_STORAGE_KEY = "cut-the-crap-theme";
+
+function UserMenu({ user }: { user: User }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return <>
+    <button className="menu-toggle" type="button" aria-label="Open recipe menu" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls={menuOpen ? "recipe-sidebar" : undefined} onClick={() => setMenuOpen(true)}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    {menuOpen && <RecipeSidebar user={user} onClose={() => setMenuOpen(false)} />}
+  </>;
+}
 
 export function SiteHeader() {
   const { user, ready, login, error } = useAuth();
@@ -58,7 +71,7 @@ export function SiteHeader() {
             <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
           </svg>
         </button>
-        {user ? <Link href="/account">My recipes</Link> : ready ? (
+        {user ? <UserMenu key={user.id} user={user} /> : ready ? (
           <button className="button button-small" onClick={() => { setDismissedNotice(null); setLoginError(""); void login().catch(() => setLoginError("Could not start sign in. Please try again.")); }}>Log in</button>
         ) : <span className="muted">Loading…</span>}
       </nav>

@@ -1,0 +1,6 @@
+interface:
+  display_name: Create a Recipe
+  short_description: Make a practical recipe or save one on request
+  default_prompt: Use $create-recipe to make a practical recipe from my request.
+policy:
+  allow_implicit_invocation: true
