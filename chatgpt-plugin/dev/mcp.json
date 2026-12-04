@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cut-the-crap": {
+      "type": "streamable-http",
+      "url": "https://func-cutthecrap-api-dev.azurewebsites.net/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "authorizationUrl": "https://utter-share-17-staging.authkit.app/oauth2/authorize",
+            "tokenUrl": "https://utter-share-17-staging.authkit.app/oauth2/token",
+            "baseScopes": ["openid"]
+          }
+        }
+      }
+    }
+  }
+}

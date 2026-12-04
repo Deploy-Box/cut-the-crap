@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Kaleb Bishop"
+  },
+  "description": "Recipe-focused assistance for extracting recipes from links or text, creating practical recipes, and keeping results concise.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": ["Read", "Write"],
+        "category": "Other",
+        "defaultPrompt": "Turn this pasted recipe into a concise list of ingredients and steps.",
+        "developerName": "Cut The Crap Dev",
+        "displayName": "Cut The Crap Dev",
+        "longDescription": "Turn pasted recipe text or links from authorized recipe sites into a concise recipe. Create recipes, read your saved recipes, and save recipes to your Cut The Crap account. URL extraction is limited to sites authorized by the service operator.",
+        "shortDescription": "Recipes, without the clutter",
+        "websiteURL": "https://ctc.deploy-box.com",
+        "supportURL": "https://ctc.deploy-box.com/feedback",
+        "privacyPolicyURL": "https://ctc.deploy-box.com/privacy",
+        "termsOfServiceURL": "https://ctc.deploy-box.com/terms",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  },
+  "name": "cut-the-crap-dev",
+  "version": "1.0.2"
+}

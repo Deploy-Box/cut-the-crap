@@ -96,6 +96,12 @@ locals {
       FRONTEND_URL                              = "https://${local.frontend_hostname}"
       CORS_ORIGIN                               = join(",", local.cors_origins)
       WORKOS_REDIRECT_URI                       = "https://${local.api_hostname}/api/v1/auth/callback"
+      MCP_ENABLED                               = tostring(var.mcp_enabled)
+      OPENAI_APPS_CHALLENGE_TOKEN               = var.openai_apps_challenge_token
+      MCP_RESOURCE_URL                          = "https://${local.api_hostname}/mcp"
+      MCP_ISSUER_URL                            = var.mcp_issuer_url
+      MCP_ALLOWED_RECIPE_HOSTS                  = var.mcp_allowed_recipe_hosts
+      MCP_ALLOWED_ORIGINS                       = var.mcp_allowed_origins
       AzureWebJobsStorage__accountName          = azurerm_storage_account.function.name
       AzureWebJobsStorage__credential           = "managedidentity"
       AzureWebJobsStorage__clientId             = azurerm_user_assigned_identity.function.client_id
@@ -116,6 +122,13 @@ resource "azapi_resource" "function" {
   location                  = var.location
   schema_validation_enabled = false
   ignore_casing             = true
+
+  lifecycle {
+    precondition {
+      condition     = !var.mcp_enabled || var.mcp_issuer_url != ""
+      error_message = "mcp_issuer_url must be set when mcp_enabled is true."
+    }
+  }
 
   body = {
     kind = "functionapp,linux"
