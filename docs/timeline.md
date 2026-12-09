@@ -55,7 +55,6 @@ Launch with 3 tiers.
 - Search across saved recipes
 - Remove ads/sponsor placements
 - Faster parsing priority queue
-- Meal-plan board
 - Shopping list export
 - Recipe notes and personal edits
 - Sync across devices
@@ -80,7 +79,6 @@ Launch with 3 tiers.
 
 - Shared household recipe library
 - Shared grocery lists
-- Meal planner for multiple people
 - 5 household members
 
 ---
@@ -152,14 +150,12 @@ This phase converts one-time use into repeat use. A parser alone is useful. A pe
 
 ---
 
-### Phase 3 — Become Part of Meal Planning
+### Phase 3 — Improve Recipe Discovery
 
 **September 1, 2026 – November 30, 2026**
 
 **Features:**
 
-- Drag-and-drop weekly meal planner
-- Auto-generated grocery list from chosen recipes
 - Servings scaler
 - Pantry substitution suggestions
 - "Cook time / prep time / total time" filters
@@ -168,9 +164,9 @@ This phase converts one-time use into repeat use. A parser alone is useful. A pe
 
 **Why this matters:**
 
-The current schema already stores a rich set of timing fields, servings, ingredients, steps, and notes. That makes meal planning a natural product extension.
+The current schema already stores timing, servings, ingredients, steps, and notes. This phase makes that recipe data more useful through discovery and cooking tools.
 
-> **CEO Milestone — December 1, 2026:** Meal planning launch
+> **CEO Milestone — December 1, 2026:** Recipe discovery release
 
 ---
 
@@ -202,8 +198,8 @@ The current schema already stores a rich set of timing fields, servings, ingredi
 | May 15, 2026 | Public v1 | Launch free + Pro |
 | Jul 1, 2026 | v1.1 | Folders, notes, search |
 | Sep 1, 2026 | v1.5 | Retention release |
-| Nov 1, 2026 | v2 beta | Meal planning + grocery list |
-| Dec 1, 2026 | v2 public | Stronger Pro value |
+| Nov 1, 2026 | v2 beta | Servings scaler + pantry suggestions |
+| Dec 1, 2026 | v2 public | Recipe discovery improvements |
 | Feb 1, 2027 | Family/shared beta | Household use cases |
 | Mar 19, 2027 | Year 1 review | Pricing, CAC, retention, expansion |
 
@@ -312,13 +308,13 @@ The current schema already stores a rich set of timing fields, servings, ingredi
 2. **Session/auth friction** — The frontend currently has no persistent auth storage, which means sessions do not survive restarts. That hurts retention and paid conversion.
 3. **Engineering maturity risk** — No tests, mixed error handling, destructive migrations. Acceptable in pre-launch, but not at scale.
 4. **Subscription value risk** — If Pro is only "save more recipes," churn will be high. Pro must become a workflow product: organize, search, plan, shop.
-5. **Competitive risk** — The core feature is easy to understand and somewhat easy to imitate. The moat will be: speed, clean UX, reliability across sites, personal recipe library, meal planning workflow, and household collaboration.
+5. **Competitive risk** — The core feature is easy to understand and somewhat easy to imitate. The moat will be: speed, clean UX, reliability across sites, personal recipe library, and household collaboration.
 
 ---
 
 ## Team Summary
 
-From March through May 2026, we launch a stable paid v1. From June through August, we build retention with folders, search, notes, and sharing. From September through December, we make Pro worth paying for with meal planning and grocery tools. By March 2027, we expand into shared household use. If we execute well, Cut The Crap can plausibly finish Year 1 somewhere between break-even and low six-figure annualized profitability, with the real asset being a highly retainable subscription consumer app.
+From March through May 2026, we launch a stable paid v1. From June through August, we build retention with folders, search, notes, and sharing. From September through December, we make Pro worth paying for with grocery tools and better recipe discovery. By March 2027, we expand into shared household use. If we execute well, Cut The Crap can plausibly finish Year 1 somewhere between break-even and low six-figure annualized profitability, with the real asset being a highly retainable subscription consumer app.
 
 ---
 
@@ -333,7 +329,6 @@ From March through May 2026, we launch a stable paid v1. From June through Augus
 - Unlimited saves
 - Search, folders, notes
 - Grocery lists
-- Meal planning
 - Priority parsing
 - No ads
 

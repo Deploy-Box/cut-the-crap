@@ -17,8 +17,15 @@ import SidebarDrawer from '@/components/SidebarDrawer';
 import { useRecipeStore } from '@/store/recipeStore';
 import { useAuthStore } from '@/store/authStore';
 import { selectionFeedback } from '@/utils/haptics';
-import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
+import { useThemeColors, useIsDarkMode, useThemePreference, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
+
+const HOME_LINKS = [
+  { label: 'Tools', path: '/tools' },
+  { label: 'Feedback', path: '/feedback' },
+  { label: 'Privacy', path: '/privacy' },
+  { label: 'Terms', path: '/terms' },
+] as const;
 
 /**
  * Main entry screen — hero title, URL input, submit button, status footer.
@@ -26,6 +33,8 @@ import type { ThemeColors } from '@/theme';
 export default function InputScreen() {
   const router = useRouter();
   const colors = useThemeColors();
+  const isDark = useIsDarkMode();
+  const { preference, setPreference } = useThemePreference();
   const s = useMemo(() => createStyles(colors), [colors]);
   const {
     url,
@@ -175,6 +184,32 @@ export default function InputScreen() {
           </View>
 
           <Text style={s.disclaimer}>Cut The Crap can make mistakes.</Text>
+          <View style={s.footerLinks}>
+            <TouchableOpacity
+              onPress={() => setPreference(isDark ? 'light' : 'dark')}
+              accessibilityRole="button"
+              accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              <Text style={s.footerLink}>{isDark ? 'Light mode' : 'Dark mode'}</Text>
+            </TouchableOpacity>
+            {preference !== 'system' && (
+              <TouchableOpacity
+                onPress={() => setPreference('system')}
+                accessibilityRole="button"
+              >
+                <Text style={s.footerLink}>Use system theme</Text>
+              </TouchableOpacity>
+            )}
+            {HOME_LINKS.map(({ label, path }) => (
+              <TouchableOpacity
+                key={path}
+                onPress={() => router.push(path)}
+                accessibilityRole="link"
+              >
+                <Text style={s.footerLink}>{label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
 
         {/* API status footer */}
@@ -300,6 +335,18 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: fontSizes.sm,
       color: colors.textLight,
       marginTop: 8,
+    },
+    footerLinks: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      flexWrap: 'wrap',
+      gap: spacing.md,
+      marginTop: spacing.md,
+    },
+    footerLink: {
+      color: colors.textMuted,
+      fontSize: fontSizes.xs,
+      textDecorationLine: 'underline',
     },
     statusFooter: {
       flexDirection: 'row',

@@ -1,8 +1,8 @@
 # Servings Scaler
 
-> **Phase:** 3 — Become Part of Meal Planning  
+> **Phase:** 3 — Improve Recipe Discovery
 > **Target release:** v2 beta (November 1, 2026)  
-> **Milestone:** Meal planning launch (December 1, 2026)  
+> **Milestone:** Recipe discovery release (December 1, 2026)
 > **Tier:** Pro  
 > **Priority:** Medium
 
@@ -46,7 +46,6 @@ Allow Pro users to scale recipe ingredient quantities up or down by adjusting th
 ### 4. Integration with grocery list
 
 - When a scaled recipe is added to a grocery list, use the scaled quantities, not the original.
-- When a scaled recipe is added to the meal plan, the scale factor should be preserved.
 
 ### 5. Data handling
 

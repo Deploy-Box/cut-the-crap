@@ -48,20 +48,3 @@ export interface SavedRecipeDetail extends SavedRecipe {
   steps: (string | RecipeStep)[];
   notes?: string[];
 }
-
-export interface MealPlan {
-  days: {
-    dayNumber: number;
-    meals: {
-      mealType: string;
-      title: string;
-      description: string;
-      prepTime: string | null;
-      cookTime: string | null;
-      source: string;
-      ingredients: string[];
-      steps: string[];
-    }[];
-  }[];
-  groceryList: { item: string; quantity: string; category: string }[];
-}
