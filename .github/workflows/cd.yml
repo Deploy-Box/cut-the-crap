@@ -58,7 +58,7 @@ jobs:
       - name: Verify static build
         env:
           STATIC_EXPORT: "true"
-          NEXT_PUBLIC_API_BASE: ${{ github.ref_name == 'main' && 'https://cutthecrap.deploy-box.com' || 'https://func-cutthecrap-api-dev.azurewebsites.net' }}
+          NEXT_PUBLIC_API_BASE: ${{ github.ref_name == 'main' && 'https://ctc.api.deploy-box.com' || 'https://dev.ctc.api.deploy-box.com' }}
           NEXT_PUBLIC_STRIPE_PRICE_MONTHLY: price_BUILDVALIDATION
           NEXT_PUBLIC_STRIPE_PRICE_YEARLY: price_BUILDVALIDATION
         run: npm run build

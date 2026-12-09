@@ -75,7 +75,7 @@ variable "api_domain_name" {
   }
 
   validation {
-    condition = !var.enable_custom_domains || (
+    condition = !coalesce(var.enable_api_custom_domain, var.enable_custom_domains) || (
       lower(var.api_domain_name) != lower(var.domain_name) &&
       (var.additional_website_domain == "" || lower(var.api_domain_name) != lower(var.additional_website_domain))
     )
@@ -84,9 +84,15 @@ variable "api_domain_name" {
 }
 
 variable "enable_custom_domains" {
-  description = "Whether to create custom-domain bindings and DNS records"
+  description = "Whether to create website DNS records and, by default, API custom-domain resources"
   type        = bool
   default     = true
+}
+
+variable "enable_api_custom_domain" {
+  description = "Whether to create API custom-domain resources; null inherits enable_custom_domains"
+  type        = bool
+  default     = null
 }
 
 variable "enable_website_custom_domain" {
