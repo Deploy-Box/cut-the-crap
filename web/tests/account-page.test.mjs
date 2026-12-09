@@ -29,18 +29,20 @@ vm.runInNewContext(compiled, {
   },
 });
 
-test("account page keeps account controls without recipe tabs or lists", () => {
+test("account page combines recipe lists with account controls", () => {
   const html = renderToStaticMarkup(React.createElement(exports.default));
   assert.match(html, /Log out/);
   assert.match(html, /Delete account/);
+  assert.match(html, />Saved<\/button>/);
+  assert.match(html, />History<\/button>/);
+  assert.match(html, /Loading recipes/);
   assert.equal((html.match(/<section\b/g) ?? []).length, 1);
   assert.doesNotMatch(html, /<h2>Delete account<\/h2>/);
-  assert.doesNotMatch(html, />Saved<\/button>|>History<\/button>|Loading recipes/);
 });
 
-test("signed-out account page asks users to sign in to their account", () => {
+test("signed-out account page explains recipes and settings require sign-in", () => {
   user = null;
   const html = renderToStaticMarkup(React.createElement(exports.default));
-  assert.match(html, /Sign in to your account/);
-  assert.doesNotMatch(html, /recent history live here/);
+  assert.match(html, /Sign in to see your recipes/);
+  assert.match(html, /recent history, and account settings/);
 });

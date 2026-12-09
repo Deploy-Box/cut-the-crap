@@ -69,19 +69,23 @@ resource "azurerm_role_assignment" "function_monitoring" {
 }
 
 locals {
-  function_secret_names = {
-    POSTGRES_CONNECTION_STRING = "ctc-postgres-connection-string"
-    WORKOS_API_KEY             = "ctc-workos-api-key"
-    WORKOS_CLIENT_ID           = "ctc-workos-client-id"
-    OPENAI_API_KEY             = "ctc-openai-api-key"
-    DEPLOY_BOX_CLIENT_ID       = "ctc-deploy-box-client-id"
-    DEPLOY_BOX_CLIENT_SECRET   = "ctc-deploy-box-client-secret"
-    CHATGPT_API_BASE           = "ctc-chatgpt-api-base"
-    STRIPE_SECRET_KEY          = "ctc-stripe-secret-key"
-    STRIPE_WEBHOOK_SECRET      = "ctc-stripe-webhook-secret"
-    STRIPE_PRICE_PRO_MONTHLY   = "ctc-stripe-price-pro-monthly"
-    STRIPE_PRICE_PRO_YEARLY    = "ctc-stripe-price-pro-yearly"
-  }
+  function_secret_names = merge(
+    {
+      POSTGRES_CONNECTION_STRING = "ctc-postgres-connection-string"
+      WORKOS_API_KEY             = "ctc-workos-api-key"
+      WORKOS_CLIENT_ID           = "ctc-workos-client-id"
+      OPENAI_API_KEY             = "ctc-openai-api-key"
+      DEPLOY_BOX_CLIENT_ID       = "ctc-deploy-box-client-id"
+      DEPLOY_BOX_CLIENT_SECRET   = "ctc-deploy-box-client-secret"
+      CHATGPT_API_BASE           = "ctc-chatgpt-api-base"
+    },
+    var.function_enable_stripe ? {
+      STRIPE_SECRET_KEY        = "ctc-stripe-secret-key"
+      STRIPE_WEBHOOK_SECRET    = "ctc-stripe-webhook-secret"
+      STRIPE_PRICE_PRO_MONTHLY = "ctc-stripe-price-pro-monthly"
+      STRIPE_PRICE_PRO_YEARLY  = "ctc-stripe-price-pro-yearly"
+    } : {}
+  )
   function_settings = merge(
     {
       ENVIRONMENT                               = var.application_environment
