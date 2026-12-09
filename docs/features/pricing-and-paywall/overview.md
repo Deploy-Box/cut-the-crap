@@ -28,7 +28,7 @@ Implement the in-app paywall experience and run initial pricing experiments duri
 
 - Show all three tiers side by side: Free, Pro Monthly ($4.99), and Pro Annual ($39.99).
 - Highlight the annual plan as "Best value" (~$3.33/month).
-- List key Pro features: unlimited saves, folders, search, grocery lists, meal planning, priority parsing, no ads.
+- List key Pro features: unlimited saves, folders, search, grocery lists, priority parsing, no ads.
 - Include a "Restore purchases" link for returning users.
 - Keep the design clean and consistent with the app's visual language.
 

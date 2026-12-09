@@ -1,8 +1,8 @@
 # Pantry Substitution Suggestions
 
-> **Phase:** 3 — Become Part of Meal Planning  
+> **Phase:** 3 — Improve Recipe Discovery
 > **Target release:** v2 beta (November 1, 2026)  
-> **Milestone:** Meal planning launch (December 1, 2026)  
+> **Milestone:** Recipe discovery release (December 1, 2026)
 > **Tier:** Pro  
 > **Priority:** Low
 

@@ -10,7 +10,7 @@
 
 ## Summary
 
-Enable household members to share and collaboratively edit grocery lists in real time. When the family meal plan is set for the week, generate a shared grocery list that everyone can view, check off items from, and add to.
+Enable household members to share and collaboratively edit grocery lists in real time. Everyone can view, check off items from, and add to shared shopping lists.
 
 ---
 
@@ -26,8 +26,7 @@ Enable household members to share and collaboratively edit grocery lists in real
 
 ### 1. Shared list creation
 
-- Generate a grocery list from the shared household meal plan (integrates with meal planner and grocery list features).
-- Household members can also create standalone shared grocery lists (not tied to a meal plan).
+- Household members can create standalone shared grocery lists.
 
 ### 2. Real-time collaboration
 
@@ -60,7 +59,6 @@ Enable household members to share and collaboratively edit grocery lists in real
 
 ## Acceptance Criteria
 
-- [ ] Family plan members can generate a shared grocery list from the household meal plan.
 - [ ] Members can create standalone shared grocery lists.
 - [ ] All household members can view, check off, add, remove, and edit items in real time.
 - [ ] Changes sync across all members' devices in real time.

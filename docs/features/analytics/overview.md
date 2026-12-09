@@ -56,7 +56,6 @@ Instrument the app and backend with analytics tracking so the team has visibilit
 - `search_performed` (Phase 2+)
 - `folder_created` (Phase 2+)
 - `grocery_list_generated` (Phase 2+)
-- `meal_plan_created` (Phase 3+)
 
 ### 3. Set up dashboards
 

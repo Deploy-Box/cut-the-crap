@@ -28,7 +28,7 @@ Build a public-facing landing page that clearly communicates the product value, 
 
 - **Hero section:** One-line value prop ("Paste a recipe URL, get just the recipe."), a URL input demo or screenshot, and a primary CTA to join the waitlist.
 - **How it works:** 3-step visual (paste URL → we clean it → you get the recipe).
-- **Features preview:** Highlight free tier (unlimited parsing, 5 saved recipes) and Pro tier (unlimited saves, folders, search, meal planning).
+- **Features preview:** Highlight free tier (unlimited parsing, 5 saved recipes) and Pro tier (unlimited saves, folders, search, and grocery lists).
 - **Social proof:** Placeholder for testimonials, beta user count, or press mentions as they come.
 - **Pricing teaser:** Show the 3-tier pricing structure.
 - **Footer:** Links to privacy policy, terms, support email, and social accounts.
