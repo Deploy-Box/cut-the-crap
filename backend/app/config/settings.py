@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     # WorkOS
     workos_api_key: str = ""
     workos_client_id: str = ""
-    workos_redirect_uri: str = "https://cutthecrap.deploy-box.com/api/v1/auth/callback"
+    workos_redirect_uri: str = "https://ctc.deploy-box.com/api/v1/auth/callback"
 
     # OpenAI and Deploy Box email service
     chatgpt_api_base: str = "https://deploy-box-apis-func-dev.azurewebsites.net"
