@@ -12,6 +12,7 @@ enable_custom_domains        = false
 enable_website_custom_domain = true
 application_environment      = "staging"
 function_max_instance_count  = 2
+function_enable_stripe       = false
 mcp_enabled                  = true
 openai_apps_challenge_token  = "tZ4vkSdqlAZaseYFpnG3P_eGbnapNkBVHTdPXUtGako"
 mcp_issuer_url               = "https://utter-share-17-staging.authkit.app"

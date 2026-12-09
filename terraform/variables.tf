@@ -103,6 +103,12 @@ variable "function_max_instance_count" {
   }
 }
 
+variable "function_enable_stripe" {
+  description = "Whether this environment receives Stripe configuration"
+  type        = bool
+  default     = true
+}
+
 variable "mcp_enabled" {
   description = "Enable the authenticated MCP endpoint on the Function App"
   type        = bool
