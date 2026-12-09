@@ -1,8 +1,8 @@
 # "What Can I Make Tonight?" Recommendations
 
-> **Phase:** 3 — Become Part of Meal Planning  
+> **Phase:** 3 — Improve Recipe Discovery
 > **Target release:** v2 public (December 1, 2026)  
-> **Milestone:** Meal planning launch (December 1, 2026)  
+> **Milestone:** Recipe discovery release (December 1, 2026)
 > **Tier:** Pro  
 > **Priority:** Medium
 
@@ -36,7 +36,7 @@ Surface smart recipe recommendations from the user's saved library based on cont
 - Show a "Tonight's picks" or "What to cook" section at the top of the saved recipes screen or on the home screen.
 - Display 3–5 recommended recipes with title, total time, and thumbnail.
 - "Refresh" button to get new suggestions.
-- Tap to view the recipe; long-press or swipe to add directly to tonight's meal plan slot.
+- Tap to view or save a recommended recipe.
 
 ### 3. Context inputs
 
@@ -65,7 +65,7 @@ Surface smart recipe recommendations from the user's saved library based on cont
 - [ ] Recommendations consider time of day and day of week (shorter on weeknights).
 - [ ] Favorited recipes receive a slight boost in recommendations.
 - [ ] "Refresh" button generates new suggestions.
-- [ ] Users can tap a recommendation to view it or add it to the meal plan.
+- [ ] Users can tap a recommendation to view or save it.
 - [ ] Recommendations require at least 10 saved recipes; below that, show a save-more prompt.
 - [ ] Recommendation taps vs ignores are tracked for future algorithm improvement.
 - [ ] Feature works on iOS, Android, and web.

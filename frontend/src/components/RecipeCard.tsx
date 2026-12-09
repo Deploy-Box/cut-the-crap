@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { View, Text, Switch, StyleSheet } from 'react-native';
+import React, { useEffect, useState, useMemo } from 'react';
+import { View, Text, Switch, StyleSheet, TouchableOpacity } from 'react-native';
 import * as Linking from 'expo-linking';
 import { Recipe } from '@/types/recipe';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
@@ -7,6 +7,9 @@ import type { ThemeColors } from '@/theme';
 import { formatDuration, splitInstructionByDuration } from '@/utils/duration';
 import { useTimerStore } from '@/store/timerStore';
 import { scheduleTimerNotification } from '@/utils/notifications';
+import { toggleCheckedIngredient } from '@/utils/ingredientChecklist';
+import { CheckboxCheckedIcon, CheckboxUncheckedIcon } from '@/components/Icons';
+import RecipeReportButton from './RecipeReportButton';
 
 interface RecipeCardProps {
   recipe: Recipe;
@@ -38,10 +41,21 @@ function MetaBadge({ icon, label, value, styles }: MetaBadgeProps) {
  */
 export default function RecipeCard({ recipe, url }: RecipeCardProps) {
   const [showStepIngredients, setShowStepIngredients] = useState(false);
+  const [checkedIngredients, setCheckedIngredients] = useState<Set<number>>(
+    () => new Set(),
+  );
   const colors = useThemeColors();
   const s = useMemo(() => createStyles(colors), [colors]);
   const startTimer = useTimerStore((state) => state.startTimer);
   const setNotificationId = useTimerStore((state) => state.setNotificationId);
+
+  useEffect(() => {
+    setCheckedIngredients(new Set());
+  }, [recipe]);
+
+  const toggleIngredient = (index: number) => {
+    setCheckedIngredients((current) => toggleCheckedIngredient(current, index));
+  };
 
   const handleStartTimer = async (
     durationSeconds: number,
@@ -121,6 +135,7 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
             {url}
           </Text>
         ) : null}
+        <RecipeReportButton recipe={recipe} sourceUrl={url} />
       </View>
 
       {/* Time & Servings Badges */}
@@ -163,12 +178,25 @@ export default function RecipeCard({ recipe, url }: RecipeCardProps) {
             <Text style={s.sectionIcon}>🥕</Text>
             <Text style={s.sectionHeading}>Ingredients</Text>
           </View>
-          {recipe.ingredients.map((item, i) => (
-            <View key={i} style={s.ingredientItem}>
-              <Text style={s.ingredientBullet}>•</Text>
-              <Text style={s.ingredientText}>{item}</Text>
-            </View>
-          ))}
+          {recipe.ingredients.map((item, i) => {
+            const checked = checkedIngredients.has(i);
+            return (
+              <TouchableOpacity
+                key={`${i}-${item}`}
+                style={s.ingredientItem}
+                onPress={() => toggleIngredient(i)}
+                activeOpacity={0.7}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked }}
+                accessibilityLabel={item}
+              >
+                {checked ? <CheckboxCheckedIcon /> : <CheckboxUncheckedIcon />}
+                <Text style={[s.ingredientText, checked && s.ingredientChecked]}>
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       )}
 
@@ -342,16 +370,15 @@ const createStyles = (colors: ThemeColors) =>
       paddingHorizontal: 12,
       borderRadius: radii.md,
     },
-    ingredientBullet: {
-      fontSize: fontSizes.lg,
-      color: colors.textLight,
-      lineHeight: 21,
-    },
     ingredientText: {
       fontSize: fontSizes.lg,
       color: colors.text,
       lineHeight: 21,
       flexShrink: 1,
+    },
+    ingredientChecked: {
+      color: colors.textLight,
+      textDecorationLine: 'line-through',
     },
 
     /* Steps */
