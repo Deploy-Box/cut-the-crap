@@ -95,7 +95,7 @@ locals {
       POSTGRES_POOL_MAX_SIZE                    = "5"
       FRONTEND_URL                              = "https://${local.frontend_hostname}"
       CORS_ORIGIN                               = join(",", local.cors_origins)
-      WORKOS_REDIRECT_URI                       = "${var.environment == "prod" ? "https://${local.function_app_name}.azurewebsites.net" : "https://${local.api_hostname}"}/api/v1/auth/callback"
+      WORKOS_REDIRECT_URI                       = "https://${local.function_app_name}.azurewebsites.net/api/v1/auth/callback"
       MCP_ENABLED                               = tostring(var.mcp_enabled)
       OPENAI_APPS_CHALLENGE_TOKEN               = var.openai_apps_challenge_token
       MCP_RESOURCE_URL                          = "https://${local.api_hostname}/mcp"
@@ -188,7 +188,7 @@ data "azapi_resource" "function_domain" {
 }
 
 resource "azurerm_dns_txt_record" "function_domain_verification" {
-  count               = var.enable_custom_domains ? 1 : 0
+  count               = local.api_custom_domain_enabled ? 1 : 0
   name                = "asuid.${trimsuffix(var.api_domain_name, ".${var.dns_zone_name}")}"
   zone_name           = var.dns_zone_name
   resource_group_name = var.dns_zone_resource_group_name
@@ -200,7 +200,7 @@ resource "azurerm_dns_txt_record" "function_domain_verification" {
 }
 
 resource "azurerm_app_service_custom_hostname_binding" "function" {
-  count               = var.enable_custom_domains ? 1 : 0
+  count               = local.api_custom_domain_enabled ? 1 : 0
   hostname            = var.api_domain_name
   app_service_name    = azapi_resource.function.name
   resource_group_name = var.resource_group_name
@@ -213,7 +213,7 @@ resource "azurerm_app_service_custom_hostname_binding" "function" {
 }
 
 resource "azapi_resource" "function_certificate" {
-  count     = var.enable_custom_domains ? 1 : 0
+  count     = local.api_custom_domain_enabled ? 1 : 0
   type      = "Microsoft.Web/sites/certificates@2024-11-01"
   name      = var.api_domain_name
   parent_id = azapi_resource.function.id
@@ -231,7 +231,7 @@ resource "azapi_resource" "function_certificate" {
 }
 
 resource "azapi_update_resource" "function_certificate_binding" {
-  count       = var.enable_custom_domains ? 1 : 0
+  count       = local.api_custom_domain_enabled ? 1 : 0
   type        = "Microsoft.Web/sites/hostNameBindings@2024-11-01"
   resource_id = azurerm_app_service_custom_hostname_binding.function[0].id
 

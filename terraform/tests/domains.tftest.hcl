@@ -20,7 +20,7 @@ run "distinct_production_domains" {
   }
 
   assert {
-    condition     = azurerm_dns_cname_record.api[0].name == "cutthecrap"
+    condition     = azurerm_dns_cname_record.api[0].name == "ctc.api" && local.api_hostname == "ctc.api.deploy-box.com"
     error_message = "The production API must use its dedicated DNS record."
   }
 }

@@ -73,8 +73,9 @@ locals {
   resource_group_id              = var.create_resource_group ? azurerm_resource_group.this[0].id : data.azurerm_resource_group.this[0].id
   function_app_name              = "func-cutthecrap-api-${var.environment}"
   frontend_custom_domain_enabled = var.enable_custom_domains || var.enable_website_custom_domain
+  api_custom_domain_enabled      = coalesce(var.enable_api_custom_domain, var.enable_custom_domains)
   frontend_hostname              = var.additional_website_domain != "" ? var.additional_website_domain : (local.frontend_custom_domain_enabled ? var.domain_name : azurerm_static_web_app.this.default_host_name)
-  api_hostname                   = var.enable_custom_domains ? var.api_domain_name : "${local.function_app_name}.azurewebsites.net"
+  api_hostname                   = local.api_custom_domain_enabled ? var.api_domain_name : "${local.function_app_name}.azurewebsites.net"
   cors_origins = distinct(concat([
     "https://${local.frontend_hostname}",
     "https://${local.api_hostname}",
