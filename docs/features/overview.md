@@ -42,20 +42,19 @@
 
 ---
 
-## Phase 3 — Become Part of Meal Planning
+## Phase 3 — Improve Recipe Discovery
 
 **September 1, 2026 – November 30, 2026**
 
 | Feature | Tier | Priority | Target Release |
 |---------|------|----------|----------------|
-| [Drag-and-Drop Weekly Meal Planner](meal-planner/overview.md) | Pro | High | v2 beta (Nov 1, 2026) |
 | [Servings Scaler](servings-scaler/overview.md) | Pro | Medium | v2 beta (Nov 1, 2026) |
 | [Pantry Substitution Suggestions](pantry-substitutions/overview.md) | Pro | Low | v2 beta (Nov 1, 2026) |
 | [Recipe Filters — Time, Prep, Cook](recipe-filters/overview.md) | Pro | Medium | v2 beta (Nov 1, 2026) |
 | [Recipe Recommendations](recipe-recommendations/overview.md) | Pro | Medium | v2 public (Dec 1, 2026) |
 | [Seasonal Recipe Collections](seasonal-collections/overview.md) | Free (browse) / Pro | Low | v2 public (Dec 1, 2026) |
 
-**Milestone:** Meal planning launch — December 1, 2026
+**Milestone:** Recipe discovery release — December 1, 2026
 
 ---
 

@@ -10,13 +10,13 @@
 
 ## Summary
 
-Launch the Family plan tier at $79.99/year, offering a shared household experience for up to 5 members. The Family plan bundles all Pro features with household-specific capabilities: shared library, shared meal planner, and collaborative grocery lists.
+Launch the Family plan tier at $79.99/year, offering a shared household experience for up to 5 members. The Family plan bundles all Pro features with household-specific capabilities: shared library and collaborative grocery lists.
 
 ---
 
 ## Value Proposition
 
-- **For users:** One subscription for the whole household. Everyone gets Pro features plus shared recipes, meal planning, and grocery lists. Simpler and cheaper than 2+ individual Pro subscriptions.
+- **For users:** One subscription for the whole household. Everyone gets Pro features plus shared recipes and grocery lists. Simpler and cheaper than 2+ individual Pro subscriptions.
 - **For the business:** Family plan increases ARPU ($79.99 vs $39.99 for individual Pro Annual). Households are the stickiest subscriber segment — multi-user dependencies make cancellation extremely unlikely. Family plans also bring in users who wouldn't subscribe individually.
 - **Price justification:** $79.99/year for 5 members = ~$16/person/year — significantly cheaper than individual Pro for each member.
 
@@ -28,7 +28,7 @@ Launch the Family plan tier at $79.99/year, offering a shared household experien
 
 - **Price:** $79.99/year.
 - **Members:** Up to 5 household members.
-- **Includes:** All Pro features + shared library + shared meal planner + collaborative grocery lists.
+- **Includes:** All Pro features + shared library + collaborative grocery lists.
 - Available as an upgrade from Pro Annual or as a direct purchase.
 
 ### 2. Subscription management
@@ -64,7 +64,7 @@ Launch the Family plan tier at $79.99/year, offering a shared household experien
 - [ ] Family plan is available for purchase at $79.99/year.
 - [ ] Up to 5 household members can be added by the plan admin.
 - [ ] All members receive full Pro features while the plan is active.
-- [ ] Shared library, shared meal planner, and collaborative grocery lists are accessible to all members.
+- [ ] Shared library and collaborative grocery lists are accessible to all members.
 - [ ] Upgrade path from Pro Annual to Family is available with prorated credit.
 - [ ] Downgrade from Family to Pro/Free retains personal data and removes shared access.
 - [ ] Only the admin is billed; members join without a separate payment.

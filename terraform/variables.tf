@@ -73,6 +73,14 @@ variable "api_domain_name" {
     condition     = endswith(var.api_domain_name, ".${var.dns_zone_name}") && var.api_domain_name != var.dns_zone_name
     error_message = "api_domain_name must be a subdomain of dns_zone_name."
   }
+
+  validation {
+    condition = !var.enable_custom_domains || (
+      lower(var.api_domain_name) != lower(var.domain_name) &&
+      (var.additional_website_domain == "" || lower(var.api_domain_name) != lower(var.additional_website_domain))
+    )
+    error_message = "api_domain_name must differ from the website domains when custom domains are enabled."
+  }
 }
 
 variable "enable_custom_domains" {

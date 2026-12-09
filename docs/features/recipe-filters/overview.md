@@ -1,8 +1,8 @@
 # Recipe Filters — Time, Prep, Cook
 
-> **Phase:** 3 — Become Part of Meal Planning  
+> **Phase:** 3 — Improve Recipe Discovery
 > **Target release:** v2 beta (November 1, 2026)  
-> **Milestone:** Meal planning launch (December 1, 2026)  
+> **Milestone:** Recipe discovery release (December 1, 2026)
 > **Tier:** Pro  
 > **Priority:** Medium
 
@@ -48,11 +48,6 @@ Allow Pro users to filter their saved recipe library by cook time, prep time, an
 - Recipes with missing time fields should be shown in a separate "Unknown time" group or excluded from time-filtered results with a note.
 - Allow users to manually set/override prep and cook times on recipes with missing data (ties into recipe editing feature).
 
-### 4. Meal planner integration
-
-- When adding a recipe to the meal planner, show the total time next to each recipe for quick reference.
-- Optionally filter recipes by time when browsing to add to a meal slot.
-
 ---
 
 ## Acceptance Criteria
@@ -64,6 +59,5 @@ Allow Pro users to filter their saved recipe library by cook time, prep time, an
 - [ ] Active filters display as removable chips.
 - [ ] Recipes with missing time data are handled gracefully (separate group or excluded with note).
 - [ ] Time data is shown on recipe cards in the saved recipes list.
-- [ ] Total time is visible when browsing recipes to add to the meal planner.
 - [ ] Filter works on iOS, Android, and web.
 - [ ] Free users see filters in a locked state with an upgrade prompt.

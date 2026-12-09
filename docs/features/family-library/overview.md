@@ -44,13 +44,7 @@ Allow household members to share a common recipe library. Recipes saved by any f
 - Only the recipe saver (or household admin) can edit or delete a shared recipe.
 - Household admin can remove members.
 
-### 4. Shared meal planner
-
-- Household meal planner is separate from personal meal planner.
-- All members can add/remove recipes from the shared weekly plan.
-- Changes sync in real time across all household members.
-
-### 5. Data model
+### 4. Data model
 
 - `households`: id, name, admin_user_id, created_at.
 - `household_members`: household_id, user_id, role (admin/member), joined_at.
@@ -67,7 +61,5 @@ Allow household members to share a common recipe library. Recipes saved by any f
 - [ ] Shared recipes show who added them.
 - [ ] Only the saver or admin can edit/delete shared recipes.
 - [ ] Household admin can remove members.
-- [ ] Shared meal planner is visible and editable by all household members.
-- [ ] Changes to shared library and meal plan sync in real time.
 - [ ] Household is limited to 5 members as defined by the Family plan.
 - [ ] Feature works on iOS, Android, and web.

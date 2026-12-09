@@ -4,7 +4,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Pressable,
   StyleSheet,
   Modal,
   BackHandler,
@@ -18,7 +17,6 @@ import NotRecipePage from '@/components/NotRecipePage';
 import { ArrowLeftIcon, BookmarkIcon, BookmarkFilledIcon } from '@/components/Icons';
 import { useRecipeStore } from '@/store/recipeStore';
 import { useAuthStore } from '@/store/authStore';
-import { useSubscriptionStore } from '@/store/subscriptionStore';
 import { recipeApi } from '@/api/recipeApi';
 import { successFeedback, errorFeedback } from '@/utils/haptics';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
@@ -43,15 +41,20 @@ export default function ResultScreen() {
   const { result, error, url, reset, savedRecipeId, openSavedRecipe, openHistoryRecipe } =
     useRecipeStore();
   const user = useAuthStore((s) => s.user);
-  const isPro = useSubscriptionStore((s) => s.isPro);
+  const login = useAuthStore((s) => s.login);
 
   const [saved, setSaved] = useState(!!savedRecipeId);
   const [saving, setSaving] = useState(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [isRehydrating, setIsRehydrating] = useState(false);
   const rehydrationAttempted = useRef(false);
 
   const FREE_RECIPE_LIMIT = 5;
+
+  useEffect(() => {
+    setSaveError('');
+  }, [result?.recipe]);
 
   // Rehydrate store from URL query params on web refresh
   useEffect(() => {
@@ -96,6 +99,7 @@ export default function ResultScreen() {
     const recipe = result?.recipe;
     if (!recipe || saving || saved) return;
     setSaving(true);
+    setSaveError('');
     try {
       await recipeApi.saveRecipe(recipe, url || undefined);
       setSaved(true);
@@ -107,6 +111,8 @@ export default function ResultScreen() {
         err.response?.data?.error?.code === 'RECIPE_LIMIT_REACHED'
       ) {
         setShowLimitModal(true);
+      } else {
+        setSaveError(err instanceof Error ? err.message : 'Could not save your recipe.');
       }
       errorFeedback();
     } finally {
@@ -173,7 +179,17 @@ export default function ResultScreen() {
                   {saved ? 'Saved' : saving ? 'Saving…' : 'Save'}
                 </Text>
               </TouchableOpacity>
-            ) : null}
+            ) : (
+              <TouchableOpacity
+                style={s.saveButton}
+                onPress={() => void login()}
+                activeOpacity={0.7}
+                accessibilityLabel="Log in to save this recipe"
+                accessibilityRole="button"
+              >
+                <Text style={s.saveButtonText}>Log in to save</Text>
+              </TouchableOpacity>
+            )}
           </View>
         ) : null}
       </View>
@@ -184,6 +200,7 @@ export default function ResultScreen() {
         contentContainerStyle={s.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
+        {saveError ? <Text style={s.saveError} accessibilityRole="alert">{saveError}</Text> : null}
         {isRehydrating ? (
           <View style={s.rehydratingContainer}>
             <ActivityIndicator size="large" color={colors.bgButton} />
@@ -224,6 +241,40 @@ export default function ResultScreen() {
         ) : null}
       </ScrollView>
 
+      <Modal
+        visible={showLimitModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowLimitModal(false)}
+      >
+        <View style={s.modalOverlay}>
+          <View style={s.modalCard}>
+            <Text style={s.modalTitle}>Free recipe limit reached</Text>
+            <Text style={s.modalBody}>
+              Free accounts can save up to {FREE_RECIPE_LIMIT} recipes. Upgrade to Pro for unlimited saves.
+            </Text>
+            <View style={s.modalActions}>
+              <TouchableOpacity
+                style={s.modalSecondaryBtn}
+                onPress={() => setShowLimitModal(false)}
+                accessibilityRole="button"
+              >
+                <Text style={s.modalSecondaryText}>Not now</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={s.modalPrimaryBtn}
+                onPress={() => {
+                  setShowLimitModal(false);
+                  router.push('/upgrade');
+                }}
+                accessibilityRole="button"
+              >
+                <Text style={s.modalPrimaryText}>Upgrade to Pro</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
     </SafeAreaView>
   );
@@ -272,6 +323,12 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: fontSizes.sm,
       fontWeight: '600',
       color: colors.text,
+    },
+    saveError: {
+      marginBottom: spacing.md,
+      color: colors.error,
+      fontSize: fontSizes.sm,
+      textAlign: 'center',
     },
     headerCenter: {
       flex: 1,
