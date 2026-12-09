@@ -91,7 +91,7 @@ locals {
       POSTGRES_POOL_MAX_SIZE                    = "5"
       FRONTEND_URL                              = "https://${local.frontend_hostname}"
       CORS_ORIGIN                               = join(",", local.cors_origins)
-      WORKOS_REDIRECT_URI                       = "https://${local.api_hostname}/api/v1/auth/callback"
+      WORKOS_REDIRECT_URI                       = "${var.environment == "prod" ? "https://${local.function_app_name}.azurewebsites.net" : "https://${local.api_hostname}"}/api/v1/auth/callback"
       MCP_ENABLED                               = tostring(var.mcp_enabled)
       OPENAI_APPS_CHALLENGE_TOKEN               = var.openai_apps_challenge_token
       MCP_RESOURCE_URL                          = "https://${local.api_hostname}/mcp"

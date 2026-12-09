@@ -5667,3 +5667,6 @@ jwt.exceptions.ExpiredSignatureError: Signature has expired
 {"time": "2026-12-03 17:17:54", "level": "INFO", "message": "POST /api/v1/auth/refresh — 200 (159ms)"}
 {"time": "2026-12-03 17:17:54", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (101ms)"}
 {"time": "2026-12-03 17:17:55", "level": "INFO", "message": "GET /api/v1/auth/me — 200 (101ms)"}
+{"time": "2026-12-03 17:18:52", "level": "INFO", "message": "OPTIONS /api/v1/feedback/send — 200 (0ms)"}
+{"time": "2026-12-03 17:19:00", "level": "INFO", "message": "Feedback email sent successfully for kalebwbishop@gmail.com"}
+{"time": "2026-12-03 17:19:00", "level": "INFO", "message": "POST /api/v1/feedback/send — 200 (7675ms)"}
