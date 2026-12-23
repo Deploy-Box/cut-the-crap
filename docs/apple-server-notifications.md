@@ -24,6 +24,31 @@ and their event IDs are retained for reconciliation. Once a purchase is linked,
 the same notification may be replayed from Apple's notification history.
 Logs contain event type, subtype, environment, UUID, and outcome.
 
+## Database permissions and delivery diagnosis
+
+The API role requires SELECT, INSERT and UPDATE on `billing_webhook_events`
+for atomic event deduplication and unknown-transaction reconciliation.
+The production role is `cutthecrap_prod_user` on `cutthecrap_prod`.
+If the role already has INSERT but lacks SELECT or UPDATE, an authorized
+PostgreSQL administrator can repair those two grants without modifying data:
+
+```sql
+GRANT SELECT, UPDATE ON TABLE public.billing_webhook_events
+TO cutthecrap_prod_user;
+```
+
+If Apple's test reports `UNSUCCESSFUL_HTTP_RESPONSE_CODE`, check the
+application's `logs/combined.log` for the notification processing result and
+exception class. An `InsufficientPrivilegeError` on the event table causes
+HTTP 500 and prevents the event transaction from committing.
+
+For `TIMED_OUT`, verify the public HTTPS URL independently, check the app's
+configured server URL, and look for inbound connections on TCP 443 from
+[Apple's published network](https://developer.apple.com/documentation/AppStoreServerNotifications/enabling-app-store-server-notifications)
+(`17.0.0.0/8`). A successful local replay of Apple's signed TEST payload
+verifies signature and handler behavior; Apple's `SUCCESS` delivery status
+confirms the server-to-server path. A second replay should return `duplicate`
+and HTTP 200.
 ## Credentials and Apple test flow
 
 The App Store Server API's authenticated calls (including Get Transaction Info,
