@@ -42,7 +42,8 @@ class Settings(BaseSettings):
     stripe_price_pro_yearly: str = ""
 
     # Apple App Store billing
-    apple_bundle_id: str = ""
+    apple_bundle_id: str = "com.cutthecrap.app"
+    apple_app_id: int = 6761305478
     apple_shared_secret: str = ""
     apple_issuer_id: str = ""
     apple_key_id: str = ""

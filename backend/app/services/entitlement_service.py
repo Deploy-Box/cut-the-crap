@@ -28,12 +28,16 @@ async def get_user_entitlement(user_id: str, entitlement_key: str) -> dict | Non
         pool = await get_pool()
         row = await pool.fetchrow(
             """
-            SELECT id, user_id, entitlement_key, source, status,
+            SELECT id, user_id, entitlement_key, source,
+                   CASE WHEN source = 'app_store' AND status = 'active'
+                             AND expires_at <= CURRENT_TIMESTAMP THEN 'expired'
+                        ELSE status END AS status,
                    external_ref, expires_at, metadata, updated_at
             FROM user_entitlements
             WHERE user_id = $1::uuid AND entitlement_key = $2
             ORDER BY
-                CASE WHEN status = 'active' THEN 0 ELSE 1 END,
+                CASE WHEN status = 'active' AND (source <> 'app_store' OR
+                           expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) THEN 0 ELSE 1 END,
                 updated_at DESC
             LIMIT 1
             """,
@@ -73,11 +77,16 @@ async def get_all_entitlements(user_id: str) -> dict:
         rows = await pool.fetch(
             """
             SELECT DISTINCT ON (entitlement_key)
-                   entitlement_key, source, status, expires_at, updated_at
+                   entitlement_key, source,
+                   CASE WHEN source = 'app_store' AND status = 'active'
+                             AND expires_at <= CURRENT_TIMESTAMP THEN 'expired'
+                        ELSE status END AS status,
+                   expires_at, updated_at
             FROM user_entitlements
             WHERE user_id = $1::uuid
             ORDER BY entitlement_key,
-                     CASE WHEN status = 'active' THEN 0 ELSE 1 END,
+                     CASE WHEN status = 'active' AND (source <> 'app_store' OR
+                                expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) THEN 0 ELSE 1 END,
                      updated_at DESC
             """,
             user_id,
