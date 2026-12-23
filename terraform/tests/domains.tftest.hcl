@@ -12,15 +12,37 @@ mock_provider "azurerm" {
 }
 mock_provider "azapi" {}
 
+override_resource {
+  target          = azurerm_key_vault.app
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock/providers/Microsoft.KeyVault/vaults/mock"
+  }
+}
+
+
+override_resource {
+  target          = azurerm_dns_a_record.api
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock/providers/Microsoft.Network/dnszones/deploy-box.com/A/mock"
+  }
+}
+
+override_resource {
+  target          = azurerm_role_assignment.pi_vault
+  override_during = plan
+  values = {
+    id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mock/providers/Microsoft.KeyVault/vaults/mock/providers/Microsoft.Authorization/roleAssignments/00000000-0000-0000-0000-000000000000"
+  }
+}
+
+
 run "distinct_production_domains" {
   command = plan
 
-  plan_options {
-    target = [azurerm_dns_cname_record.api]
-  }
-
   assert {
-    condition     = azurerm_dns_cname_record.api[0].name == "cutthecrap"
+    condition     = azurerm_dns_a_record.api.name == "ctc.api" && local.api_hostname == "ctc.api.deploy-box.com"
     error_message = "The production API must use its dedicated DNS record."
   }
 }
@@ -45,15 +67,15 @@ run "reject_additional_website_domain" {
   expect_failures = [var.api_domain_name]
 }
 
-run "allow_shared_name_when_api_domain_disabled" {
+run "api_domain_is_required_when_website_dns_is_disabled" {
   command = plan
-
-  plan_options {
-    target = [azurerm_dns_cname_record.api]
-  }
 
   variables {
     enable_custom_domains = false
-    api_domain_name       = "ctc.deploy-box.com"
+  }
+
+  assert {
+    condition     = azurerm_dns_a_record.api.records == toset(["74.215.28.39"])
+    error_message = "Production API DNS must always point to the Raspberry Pi."
   }
 }

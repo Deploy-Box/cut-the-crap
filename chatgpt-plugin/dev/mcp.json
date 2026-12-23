@@ -3,7 +3,7 @@
   "mcpServers": {
     "cut-the-crap": {
       "type": "streamable-http",
-      "url": "https://func-cutthecrap-api-dev.azurewebsites.net/mcp",
+      "url": "https://dev.ctc.api.deploy-box.com/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
