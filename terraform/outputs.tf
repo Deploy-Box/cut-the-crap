@@ -12,11 +12,6 @@ output "api_url" {
   value       = "https://${local.api_hostname}"
 }
 
-output "function_default_hostname" {
-  description = "Default Azure hostname for the Function App"
-  value       = data.azapi_resource.function_domain.output.properties.defaultHostName
-}
-
 output "key_vault_name" {
   description = "Name of the Key Vault"
   value       = azurerm_key_vault.app.name
