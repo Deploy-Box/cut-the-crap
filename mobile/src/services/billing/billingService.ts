@@ -141,6 +141,8 @@ export const billingService: BillingService = {
 export async function purchaseProduct(productId: string): Promise<BillingCustomerInfo> {
   const token = await getAccessToken();
   if (!token) throw new Error('Authentication required');
+  const { useAuthStore } = await import('@/store/authStore');
+  const appAccountToken = useAuthStore.getState().user?.id;
 
   const purchase = await new Promise<RNIap.Purchase>((resolve, reject) => {
     const updatedSubscription = RNIap.purchaseUpdatedListener((updatedPurchase) => {
@@ -157,7 +159,7 @@ export async function purchaseProduct(productId: string): Promise<BillingCustome
     });
 
     const request = Platform.OS === 'ios'
-      ? { apple: { sku: productId } }
+      ? { apple: { sku: productId, appAccountToken } }
       : { google: { skus: [productId] } };
 
     RNIap.requestPurchase({ type: 'subs', request }).catch((error: unknown) => {
@@ -185,6 +187,7 @@ async function syncPurchaseToBackend(
       transactionDate: purchase.transactionDate?.toString(),
       ...(Platform.OS === 'ios' && {
         originalTransactionIdentifierIOS: (purchase as RNIap.PurchaseIOS).originalTransactionIdentifierIOS,
+        purchaseToken: purchase.purchaseToken,
       }),
       ...(Platform.OS === 'android' && {
         purchaseToken: (purchase as RNIap.PurchaseAndroid).purchaseToken,
