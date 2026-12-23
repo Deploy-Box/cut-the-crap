@@ -5,10 +5,10 @@ Paste a recipe URL, get just the recipe — no life stories, no ads, no pop-ups.
 ## Project Structure
 
 ```
-frontend/      – Expo mobile app and current web deployment
-web/           – standalone Next.js website (prepared alongside the current deployment)
-backend/       – FastAPI application
-database/      – PostgreSQL migrations and scripts
+mobile/     – Expo iOS and Android app
+web/        – standalone Next.js website
+backend/    – FastAPI application
+database/   – PostgreSQL migrations and scripts
 ```
 
 For the standalone website, see [`web/README.md`](./web/README.md).
@@ -23,11 +23,11 @@ For the standalone website, see [`web/README.md`](./web/README.md).
 ### Getting started
 
 ```bash
-cd frontend
+cd mobile
 npm install
 ```
 
-Copy `frontend/.env.example` to `frontend/.env` and set the backend URL:
+Copy `mobile/.env.example` to `mobile/.env` and set the backend URL:
 
 ```
 EXPO_PUBLIC_API_BASE=http://localhost:8000
@@ -41,7 +41,6 @@ EXPO_PUBLIC_API_BASE=http://localhost:8000
 npx expo start          # starts the Expo dev server
 npx expo start --ios    # iOS simulator
 npx expo start --android # Android emulator
-npx expo start --web    # legacy Expo web build during migration
 ```
 
 Use an Expo development build for native modules such as in-app purchases.
