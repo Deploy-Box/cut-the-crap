@@ -25,9 +25,8 @@ export default function Home() {
       <div className="home-inner">
         <h1>Just the recipe.<br /><em>None of the crap.</em></h1>
         <form onSubmit={submit} className="url-form">
-          <label htmlFor="recipe-url">Recipe URL</label>
           <div className="url-field">
-            <input id="recipe-url" type="url" required placeholder="https://example.com/your-favorite-recipe" value={url} onChange={(e) => { setUrl(e.target.value); setError(""); }} />
+            <input id="recipe-url" aria-label="Recipe URL" type="url" required placeholder="https://example.com/your-favorite-recipe" value={url} onChange={(e) => { setUrl(e.target.value); setError(""); }} />
             <button type="submit" className="button">Get recipe <span aria-hidden="true">↗</span></button>
           </div>
           {error && <p className="error" role="alert">{getFriendlyErrorMessage(error)}</p>}

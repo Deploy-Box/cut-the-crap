@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const FRONTEND = path.join(ROOT, 'frontend');
+const FRONTEND = path.join(ROOT, 'mobile');
 const BACKEND = path.join(ROOT, 'backend');
 
 // ── helpers ─────────────────────────────────────────────────────────
@@ -102,8 +102,8 @@ function manual(category, name, detail) {
 const CAT_BUILD = 'App Build';
 
 (() => {
-  const appJson = readJson('frontend/app.json');
-  if (!appJson) { fail(CAT_BUILD, 'app.json exists', 'frontend/app.json not found'); return; }
+  const appJson = readJson('mobile/app.json');
+  if (!appJson) { fail(CAT_BUILD, 'app.json exists', 'mobile/app.json not found'); return; }
   const expo = appJson.expo || {};
 
   // Bundle ID
@@ -136,24 +136,24 @@ const CAT_BUILD = 'App Build';
   }
 
   // eas.json
-  if (fileExists('frontend/eas.json')) {
-    pass(CAT_BUILD, 'eas.json exists', 'frontend/eas.json found');
+  if (fileExists('mobile/eas.json')) {
+    pass(CAT_BUILD, 'eas.json exists', 'mobile/eas.json found');
   } else {
-    fail(CAT_BUILD, 'eas.json exists', 'frontend/eas.json not found — required for EAS Build');
+    fail(CAT_BUILD, 'eas.json exists', 'mobile/eas.json not found — required for EAS Build');
   }
 
   // App icon
-  if (fileExists('frontend/assets/icon.png')) {
-    pass(CAT_BUILD, 'App icon exists', 'frontend/assets/icon.png found');
+  if (fileExists('mobile/assets/icon.png')) {
+    pass(CAT_BUILD, 'App icon exists', 'mobile/assets/icon.png found');
   } else {
-    fail(CAT_BUILD, 'App icon exists', 'frontend/assets/icon.png not found');
+    fail(CAT_BUILD, 'App icon exists', 'mobile/assets/icon.png not found');
   }
 
   // Splash screen
-  if (fileExists('frontend/assets/splash.png')) {
-    pass(CAT_BUILD, 'Splash screen exists', 'frontend/assets/splash.png found');
+  if (fileExists('mobile/assets/splash.png')) {
+    pass(CAT_BUILD, 'Splash screen exists', 'mobile/assets/splash.png found');
   } else {
-    fail(CAT_BUILD, 'Splash screen exists', 'frontend/assets/splash.png not found');
+    fail(CAT_BUILD, 'Splash screen exists', 'mobile/assets/splash.png not found');
   }
 
   // Deep link scheme
@@ -326,7 +326,7 @@ const CAT_FUNC = 'Functional Completeness';
 const CAT_PRIVACY = 'Privacy & Permissions';
 
 (() => {
-  const appJson = readJson('frontend/app.json');
+  const appJson = readJson('mobile/app.json');
   const expo = appJson?.expo || {};
 
   // Check for unnecessary permission plugins/configs
@@ -352,15 +352,15 @@ const CAT_PRIVACY = 'Privacy & Permissions';
   }
 
   // Privacy screen exists
-  if (fileExists('frontend/src/screens/PrivacyScreen.tsx')) {
-    pass(CAT_PRIVACY, 'Privacy policy screen exists', 'frontend/src/screens/PrivacyScreen.tsx');
+  if (fileExists('mobile/src/screens/PrivacyScreen.tsx')) {
+    pass(CAT_PRIVACY, 'Privacy policy screen exists', 'mobile/src/screens/PrivacyScreen.tsx');
   } else {
     fail(CAT_PRIVACY, 'Privacy policy screen exists', 'PrivacyScreen.tsx not found');
   }
 
   // Terms screen exists
-  if (fileExists('frontend/src/screens/TermsScreen.tsx')) {
-    pass(CAT_PRIVACY, 'Terms of service screen exists', 'frontend/src/screens/TermsScreen.tsx');
+  if (fileExists('mobile/src/screens/TermsScreen.tsx')) {
+    pass(CAT_PRIVACY, 'Terms of service screen exists', 'mobile/src/screens/TermsScreen.tsx');
   } else {
     fail(CAT_PRIVACY, 'Terms of service screen exists', 'TermsScreen.tsx not found');
   }
@@ -385,7 +385,7 @@ const CAT_PAYMENTS = 'Payments & Subscriptions';
   const srcDir = path.join(FRONTEND, 'src');
 
   // Billing service configuration
-  const constantsFile = readFile('frontend/src/services/billing/constants.ts');
+  const constantsFile = readFile('mobile/src/services/billing/constants.ts');
   if (constantsFile) {
     const hasTestKeys = /['"]test_[A-Za-z0-9]+['"]/.test(constantsFile);
 
@@ -396,7 +396,7 @@ const CAT_PAYMENTS = 'Payments & Subscriptions';
       pass(CAT_PAYMENTS, 'Billing service configuration', 'No test/sandbox keys detected');
     }
   } else {
-    fail(CAT_PAYMENTS, 'Billing constants exist', 'frontend/src/services/billing/constants.ts not found');
+    fail(CAT_PAYMENTS, 'Billing constants exist', 'mobile/src/services/billing/constants.ts not found');
   }
 
   // Restore purchases — native
@@ -408,14 +408,14 @@ const CAT_PAYMENTS = 'Payments & Subscriptions';
   }
 
   // Paywall screen — native
-  if (fileExists('frontend/src/screens/PaywallScreen.tsx')) {
+  if (fileExists('mobile/src/screens/PaywallScreen.tsx')) {
     pass(CAT_PAYMENTS, 'Paywall screen exists (native)', 'PaywallScreen.tsx found');
   } else {
     fail(CAT_PAYMENTS, 'Paywall screen exists (native)', 'PaywallScreen.tsx not found');
   }
 
   // Paywall screen — web
-  if (fileExists('frontend/src/screens/PaywallScreen.web.tsx')) {
+  if (fileExists('mobile/src/screens/PaywallScreen.web.tsx')) {
     pass(CAT_PAYMENTS, 'Paywall screen exists (web)', 'PaywallScreen.web.tsx found');
   } else {
     warn(CAT_PAYMENTS, 'Paywall screen exists (web)', 'PaywallScreen.web.tsx not found — web paywall may be missing');
@@ -449,7 +449,7 @@ const CAT_PAYMENTS = 'Payments & Subscriptions';
   }
 
   // Customer center screen exists
-  if (fileExists('frontend/src/screens/CustomerCenterScreen.tsx')) {
+  if (fileExists('mobile/src/screens/CustomerCenterScreen.tsx')) {
     pass(CAT_PAYMENTS, 'Customer center screen exists', 'CustomerCenterScreen.tsx found');
   } else {
     warn(CAT_PAYMENTS, 'Customer center screen exists', 'CustomerCenterScreen.tsx not found');
