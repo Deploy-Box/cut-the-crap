@@ -66,7 +66,7 @@ variable "additional_website_domain" {
 }
 
 variable "api_domain_name" {
-  description = "Subdomain to bind to the Function App"
+  description = "Subdomain for the Raspberry Pi API"
   type        = string
 
   validation {
@@ -75,94 +75,41 @@ variable "api_domain_name" {
   }
 
   validation {
-    condition = !var.enable_custom_domains || (
+    condition = (
       lower(var.api_domain_name) != lower(var.domain_name) &&
       (var.additional_website_domain == "" || lower(var.api_domain_name) != lower(var.additional_website_domain))
     )
-    error_message = "api_domain_name must differ from the website domains when custom domains are enabled."
+    error_message = "api_domain_name must differ from the website domains."
   }
 }
 
 variable "enable_custom_domains" {
-  description = "Whether to create custom-domain bindings and DNS records"
+  description = "Whether to create website DNS records"
   type        = bool
   default     = true
 }
 
 variable "enable_website_custom_domain" {
-  description = "Bind the website domain using externally managed DNS without enabling the API domain"
+  description = "Bind the website domain using externally managed DNS"
   type        = bool
   default     = false
 }
 
-variable "application_environment" {
-  description = "Environment label exposed to the API"
+variable "raspberry_pi_public_ip" {
+  description = "Public IPv4 address of the existing Raspberry Pi reverse proxy"
+  type        = string
+  default     = "74.215.28.39"
+}
+
+variable "pi_service_principal_object_id" {
+  description = "Object ID of the environment-specific Entra service principal on the Pi"
   type        = string
 }
 
-variable "function_max_instance_count" {
-  description = "Maximum number of Flex Consumption instances"
-  type        = number
-  default     = 40
-
-  validation {
-    condition     = var.function_max_instance_count >= 1
-    error_message = "function_max_instance_count must be at least 1."
-  }
-}
-
-variable "function_enable_stripe" {
-  description = "Whether this environment receives Stripe configuration"
-  type        = bool
-  default     = true
-}
-
-variable "mcp_enabled" {
-  description = "Enable the authenticated MCP endpoint on the Function App"
-  type        = bool
-  default     = false
-}
-
-variable "openai_apps_challenge_token" {
-  description = "Public OpenAI Apps domain verification challenge response; empty disables the endpoint"
+variable "pi_vault_role_assignment_id" {
+  description = "GUID of the existing environment Key Vault Secrets User assignment"
   type        = string
-  default     = ""
 }
-
-variable "mcp_issuer_url" {
-  description = "Exact WorkOS Connect OAuth issuer URL for the MCP server"
-  type        = string
-  default     = ""
-
-  validation {
-    condition     = var.mcp_issuer_url == "" || can(regex("^https://[^/?#]+/?$", var.mcp_issuer_url))
-    error_message = "mcp_issuer_url must be an HTTPS issuer URL without a path, query, or fragment."
-  }
-}
-
-variable "mcp_allowed_recipe_hosts" {
-  description = "Comma-separated recipe site hostnames explicitly authorized for MCP extraction"
-  type        = string
-  default     = ""
-}
-
-variable "mcp_allowed_origins" {
-  description = "Comma-separated exact browser origins permitted to access MCP"
-  type        = string
-  default     = ""
-}
-
-variable "log_retention_days" {
-  description = "Log Analytics retention for this environment"
-  type        = number
-  default     = 30
-
-  validation {
-    condition     = var.log_retention_days >= 30 && var.log_retention_days <= 730
-    error_message = "log_retention_days must be between 30 and 730."
-  }
-}
-
 variable "dns_zone_name" {
   description = "Existing Azure DNS zone"
   type        = string
