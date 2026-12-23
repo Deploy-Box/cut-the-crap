@@ -111,6 +111,7 @@ export const billingService: BillingService = {
                 transactionDate: purchase.transactionDate?.toString(),
                 ...(Platform.OS === 'ios' && {
                   originalTransactionIdentifierIOS: (purchase as any).originalTransactionIdentifierIOS,
+                  purchaseToken: (purchase as any).purchaseToken,
                 }),
                 ...(Platform.OS === 'android' && {
                   purchaseToken: (purchase as any).purchaseToken,
@@ -154,6 +155,7 @@ export async function purchaseProduct(productId: string): Promise<BillingCustome
       transactionDate: purchase.transactionDate?.toString(),
       ...(Platform.OS === 'ios' && {
         originalTransactionIdentifierIOS: (purchase as any).originalTransactionIdentifierIOS,
+        purchaseToken: (purchase as any).purchaseToken,
       }),
       ...(Platform.OS === 'android' && {
         purchaseToken: (purchase as any).purchaseToken,

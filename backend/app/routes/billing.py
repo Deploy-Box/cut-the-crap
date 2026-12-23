@@ -123,6 +123,8 @@ class IosSyncPayload(BaseModel):
     purchaseDate: str | None = None
     expirationDate: str | None = None
     environment: str | None = None
+    signedTransactionInfo: str | None = None
+    purchaseToken: str | None = None
 
     class Config:
         extra = "allow"
@@ -142,8 +144,8 @@ async def ios_sync(
         return result
     except ValueError as e:
         return JSONResponse(status_code=400, content={"error": str(e)})
-    except Exception:
-        logger.error("iOS sync failed", exc_info=True)
+    except Exception as exc:
+        logger.error("iOS sync failed: %s", type(exc).__name__)
         return JSONResponse(status_code=500, content={"error": "iOS purchase sync failed"})
 
 
@@ -159,8 +161,8 @@ async def apple_notifications(payload: AppleNotificationPayload):
         return result
     except ValueError as e:
         return JSONResponse(status_code=400, content={"error": str(e)})
-    except Exception:
-        logger.error("Apple notification processing failed", exc_info=True)
+    except Exception as exc:
+        logger.error("Apple notification processing failed: %s", type(exc).__name__)
         return JSONResponse(status_code=500, content={"error": "Notification processing failed"})
 
 

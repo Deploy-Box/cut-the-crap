@@ -3,7 +3,7 @@
 import os
 from pathlib import Path
 
-from azure.core.exceptions import AzureError
+from azure.core.exceptions import AzureError, ResourceNotFoundError
 from azure.identity import CertificateCredential
 from azure.keyvault.secrets import SecretClient
 import uvicorn
@@ -17,14 +17,15 @@ SECRET_NAMES = (
     "deploy-box-client-secret",
     "chatgpt-api-base",
     "openai-api-key",
-)
-
-STRIPE_SECRET_NAMES = (
     "stripe-secret-key",
     "stripe-webhook-secret",
     "stripe-price-pro-monthly",
     "stripe-price-pro-yearly",
 )
+
+# Notification verification needs only the bundled public root certificate.
+# These optional secrets are needed for authenticated App Store Server API calls.
+APPLE_SECRET_NAMES = ("apple-issuer-id", "apple-key-id", "apple-private-key", "apple-shared-secret")
 
 
 def main() -> None:
@@ -41,10 +42,7 @@ def main() -> None:
         with SecretClient(
             vault_url=f"https://{vault_name}.vault.azure.net", credential=credential
         ) as client:
-            names = SECRET_NAMES
-            if os.environ.get("PI_ENABLE_STRIPE", "true").lower() == "true":
-                names += STRIPE_SECRET_NAMES
-            for name in names:
+            for name in SECRET_NAMES:
                 setting = name.upper().replace("-", "_")
                 if setting == "CHATGPT_API_BASE" and setting in os.environ:
                     continue
@@ -57,6 +55,13 @@ def main() -> None:
                 if not value:
                     raise RuntimeError(f"Missing value for {name} in {vault_name}")
                 os.environ[setting] = value
+            for name in APPLE_SECRET_NAMES:
+                try:
+                    value = client.get_secret(f"ctc-{name}").value
+                except ResourceNotFoundError:
+                    continue
+                if value:
+                    os.environ[name.upper().replace("-", "_")] = value
 
     uvicorn.run(
         "app.main:app",
