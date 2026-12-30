@@ -20,6 +20,7 @@ import { useAuthStore } from '@/store/authStore';
 import { recipeApi } from '@/api/recipeApi';
 import { successFeedback, errorFeedback } from '@/utils/haptics';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 import type { ThemeColors } from '@/theme';
 
 /**
@@ -106,6 +107,7 @@ export default function ResultScreen() {
       successFeedback();
     } catch (err) {
       if (
+        PREMIUM_FEATURES_ENABLED &&
         isAxiosError(err) &&
         err.response?.status === 403 &&
         err.response?.data?.error?.code === 'RECIPE_LIMIT_REACHED'

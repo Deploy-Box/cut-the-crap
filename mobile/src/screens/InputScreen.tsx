@@ -7,7 +7,6 @@ import {
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
-  Animated,
   Keyboard,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -17,24 +16,15 @@ import SidebarDrawer from '@/components/SidebarDrawer';
 import { useRecipeStore } from '@/store/recipeStore';
 import { useAuthStore } from '@/store/authStore';
 import { selectionFeedback } from '@/utils/haptics';
-import { useThemeColors, useIsDarkMode, useThemePreference, fontSizes, spacing, radii } from '@/theme';
+import { useThemeColors, fontSizes, spacing } from '@/theme';
 import type { ThemeColors } from '@/theme';
 
-const HOME_LINKS = [
-  { label: 'Tools', path: '/tools' },
-  { label: 'Feedback', path: '/feedback' },
-  { label: 'Privacy', path: '/privacy' },
-  { label: 'Terms', path: '/terms' },
-] as const;
-
 /**
- * Main entry screen — hero title, URL input, submit button, status footer.
+ * Main entry screen — hero title and URL input.
  */
 export default function InputScreen() {
   const router = useRouter();
   const colors = useThemeColors();
-  const isDark = useIsDarkMode();
-  const { preference, setPreference } = useThemePreference();
   const s = useMemo(() => createStyles(colors), [colors]);
   const {
     url,
@@ -51,34 +41,10 @@ export default function InputScreen() {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const pulseAnim = React.useRef(new Animated.Value(1)).current;
-
   // Check API health on mount
   useEffect(() => {
     checkHealth();
   }, [checkHealth]);
-
-  // Animate the "checking" pulse
-  useEffect(() => {
-    if (apiStatus === 'checking') {
-      const anim = Animated.loop(
-        Animated.sequence([
-          Animated.timing(pulseAnim, {
-            toValue: 0.4,
-            duration: 700,
-            useNativeDriver: true,
-          }),
-          Animated.timing(pulseAnim, {
-            toValue: 1,
-            duration: 700,
-            useNativeDriver: true,
-          }),
-        ]),
-      );
-      anim.start();
-      return () => anim.stop();
-    }
-  }, [apiStatus, pulseAnim]);
 
   const handleSubmit = async () => {
     Keyboard.dismiss();
@@ -92,21 +58,6 @@ export default function InputScreen() {
       router.push('/loading');
     }
   }, [isLoading, router]);
-
-  // Status dot
-  const statusDotColor =
-    apiStatus === 'checking'
-      ? colors.statusChecking
-      : apiStatus === 'healthy'
-        ? colors.statusHealthy
-        : colors.statusUnreachable;
-
-  const statusLabel =
-    apiStatus === 'checking'
-      ? 'Connecting to extraction API…'
-      : apiStatus === 'healthy'
-        ? 'Extraction API connected'
-        : 'Extraction API unreachable - make sure chatgpt_api is running';
 
   const canSubmit = url.trim() && !isLoading && apiStatus === 'healthy';
 
@@ -177,45 +128,30 @@ export default function InputScreen() {
           </View>
 
           <Text style={s.disclaimer}>Cut The Crap can make mistakes. Check ingredients and instructions before cooking.</Text>
-          <View style={s.footerLinks}>
-            <TouchableOpacity
-              onPress={() => setPreference(isDark ? 'light' : 'dark')}
-              accessibilityRole="button"
-              accessibilityLabel={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              <Text style={s.footerLink}>{isDark ? 'Light mode' : 'Dark mode'}</Text>
-            </TouchableOpacity>
-            {preference !== 'system' && (
-              <TouchableOpacity
-                onPress={() => setPreference('system')}
-                accessibilityRole="button"
-              >
-                <Text style={s.footerLink}>Use system theme</Text>
-              </TouchableOpacity>
-            )}
-            {HOME_LINKS.map(({ label, path }) => (
-              <TouchableOpacity
-                key={path}
-                onPress={() => router.push(path)}
-                accessibilityRole="link"
-              >
-                <Text style={s.footerLink}>{label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
         </View>
 
-        {/* API status footer */}
-        <View style={s.statusFooter}>
-          <Animated.View
-            style={[
-              s.statusDot,
-              { backgroundColor: statusDotColor },
-              apiStatus === 'checking' && { opacity: pulseAnim },
-            ]}
-          />
-          <Text style={s.statusText}>{statusLabel}</Text>
-        </View>
+        {!user ? (
+          <View style={s.legalFooter}>
+            <TouchableOpacity
+              style={s.legalButton}
+              onPress={() => router.push('/privacy')}
+              activeOpacity={0.7}
+              accessibilityRole="link"
+              accessibilityLabel="Privacy Policy"
+            >
+              <Text style={s.legalButtonText}>Privacy</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={s.legalButton}
+              onPress={() => router.push('/terms')}
+              activeOpacity={0.7}
+              accessibilityRole="link"
+              accessibilityLabel="Terms of Service"
+            >
+              <Text style={s.legalButtonText}>Terms</Text>
+            </TouchableOpacity>
+          </View>
+        ) : null}
       </KeyboardAvoidingView>
 
       <SidebarDrawer visible={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -285,6 +221,7 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.text,
       letterSpacing: -2,
       lineHeight: 50,
+      marginBottom: spacing.xl,
     },
     heroAccent: {
       color: colors.accent,
@@ -351,34 +288,25 @@ const createStyles = (colors: ThemeColors) =>
       color: colors.textLight,
       marginTop: 8,
     },
-    footerLinks: {
+    legalFooter: {
       flexDirection: 'row',
       justifyContent: 'center',
-      flexWrap: 'wrap',
-      gap: spacing.md,
-      marginTop: spacing.md,
+      gap: spacing.sm,
+      paddingHorizontal: spacing.lg,
+      paddingTop: spacing.xs,
+      paddingBottom: spacing.sm,
     },
-    footerLink: {
+    legalButton: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.xs,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: colors.borderInput,
+      backgroundColor: colors.surface,
+    },
+    legalButtonText: {
       color: colors.textMuted,
       fontSize: fontSizes.xs,
-      textDecorationLine: 'underline',
-    },
-    statusFooter: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 8,
-      paddingVertical: 8,
-      paddingHorizontal: 16,
-      borderTopWidth: 0,
-    },
-    statusDot: {
-      width: 8,
-      height: 8,
-      borderRadius: 4,
-    },
-    statusText: {
-      fontSize: fontSizes.sm,
-      color: colors.textLight,
+      fontWeight: '600',
     },
   });

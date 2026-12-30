@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import { useTimerStore } from '@/store/timerStore';
 import { formatDuration } from '@/utils/duration';
 import {
@@ -16,6 +16,7 @@ interface TimersPanelProps {
 
 export default function TimersPanel({ embedded = false }: TimersPanelProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const colors = useThemeColors();
   const s = useMemo(() => createStyles(colors), [colors]);
   const timers = useTimerStore((state) => state.timers);
@@ -161,10 +162,11 @@ export default function TimersPanel({ embedded = false }: TimersPanelProps) {
       (next, timer) => !next || timer.remainingSeconds < next.remainingSeconds ? timer : next,
       null
     );
+  const showFloatingButton = pathname !== '/cooking-mode';
 
   return (
     <>
-      <TouchableOpacity
+      {showFloatingButton ? <TouchableOpacity
         style={s.floatingButton}
         onPress={() => setVisible(true)}
         activeOpacity={0.8}
@@ -177,7 +179,7 @@ export default function TimersPanel({ embedded = false }: TimersPanelProps) {
         <Text style={s.floatingText}>
           {nextTimer ? `Timers · ${formatDuration(nextTimer.remainingSeconds)}` : 'Timers'}
         </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> : null}
       <Modal
         visible={visible}
         transparent

@@ -1,4 +1,7 @@
 import UIKit
+#if DEBUG
+import EXDevLauncher
+#endif
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
   var window: UIWindow?
@@ -18,7 +21,11 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     let window = UIWindow(windowScene: windowScene)
     self.window = window
+    appDelegate.window = window
     factory.startReactNative(withModuleName: "main", in: window, launchOptions: nil)
+#if DEBUG
+    EXDevLauncherController.sharedInstance().autoSetupStart(window)
+#endif
     window.makeKeyAndVisible()
   }
 }

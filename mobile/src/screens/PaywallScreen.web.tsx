@@ -16,6 +16,7 @@ import { purchaseWebPackage } from '@/services/billing/billingService';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
 import type { BillingPackage } from '@/services/billing';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 
 
 const FEATURES = [
@@ -62,6 +63,11 @@ export default function PaywallScreen() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!PREMIUM_FEATURES_ENABLED) {
+      router.replace('/');
+      return;
+    }
+
     (async () => {
       try {
         const offering = await billingService.getOfferings();
@@ -77,7 +83,7 @@ export default function PaywallScreen() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [router]);
 
   const handlePurchase = useCallback(async () => {
     if (!selectedId || purchasing) return;

@@ -45,6 +45,16 @@ npx expo start --android # Android emulator
 
 Use an Expo development build for native modules such as in-app purchases.
 
+### Premium feature rollout
+
+Premium features are disabled by default. EAS build profiles set
+`EXPO_PUBLIC_PREMIUM_FEATURES_ENABLED=false`, and the backend setting
+`PREMIUM_FEATURES_ENABLED` also defaults to `false`. To launch premium features,
+enable both settings for the same release: set the Expo variable to `true` in
+the intended EAS profile and set the backend variable to `true` in the API
+deployment environment. This keeps subscription UI and server-side save limits
+in sync.
+
 ## Legal & Compliance
 
 Cut The Crap operates in a defensible legal position. A full analysis is available in [`LEGAL_FINDINGS.md`](./LEGAL_FINDINGS.md). Key points:

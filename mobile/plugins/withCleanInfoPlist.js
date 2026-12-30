@@ -4,7 +4,7 @@ const { withInfoPlist } = require("expo/config-plugins");
  * Expo config plugin that cleans up Info.plist for production builds:
  * - Removes LSMinimumSystemVersion (macOS key, not iOS)
  * - Strips exp+ URL schemes (Expo dev artifact) in production builds
- * - Sets NSAllowsLocalNetworking to false
+ * - Allows local networking for development builds and disables it in production
  */
 const withCleanInfoPlist = (config) => {
   return withInfoPlist(config, (config) => {
@@ -31,9 +31,11 @@ const withCleanInfoPlist = (config) => {
         );
     }
 
-    // Set NSAllowsLocalNetworking to false without clobbering other ATS settings
+    // Expo's development client loads the JS bundle from Metro over local HTTP.
+    // Keep that available in dev builds while disabling it for production.
     if (plist.NSAppTransportSecurity) {
-      plist.NSAppTransportSecurity.NSAllowsLocalNetworking = false;
+      plist.NSAppTransportSecurity.NSAllowsLocalNetworking =
+        process.env.EAS_BUILD_PROFILE !== "production";
     }
 
     return config;
