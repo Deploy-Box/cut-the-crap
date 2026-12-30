@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { ArrowLeftIcon } from '@/components/Icons';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 import { billingService } from '@/services/billing';
 import { useThemeColors, fontSizes, spacing, radii } from '@/theme';
 import type { ThemeColors } from '@/theme';
@@ -21,6 +22,12 @@ export default function CustomerCenterScreen() {
   const isPro = useSubscriptionStore((st) => st.isPro);
   const source = useSubscriptionStore((st) => st.source);
   const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (!isPro && !PREMIUM_FEATURES_ENABLED) router.replace('/account');
+  }, [isPro, router]);
+
+  if (!isPro && !PREMIUM_FEATURES_ENABLED) return null;
 
   const handleManage = async () => {
     try {

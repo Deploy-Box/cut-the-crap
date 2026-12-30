@@ -25,6 +25,7 @@ import {
 import { useAuthStore } from '@/store/authStore';
 import { useRecipeStore } from '@/store/recipeStore';
 import { useSubscriptionStore } from '@/store/subscriptionStore';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 import { recipeApi } from '@/api/recipeApi';
 import { folderApi } from '@/api/folderApi';
 import { useRouter } from 'expo-router';
@@ -45,14 +46,13 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
 
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
-  const deleteAccount = useAuthStore((s) => s.deleteAccount);
   const openSavedRecipe = useRecipeStore((s) => s.openSavedRecipe);
   const openHistoryRecipe = useRecipeStore((s) => s.openHistoryRecipe);
   const isPro = useSubscriptionStore((s) => s.isPro);
 
   const slideAnim = useRef(new Animated.Value(DRAWER_WIDTH)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const [modalVisible, setModalVisible] = useState(visible);
 
   const [activeTab, setActiveTab] = useState<'saved' | 'history'>('saved');
   const [savedRecipes, setSavedRecipes] = useState<SavedRecipeSummary[]>([]);
@@ -61,8 +61,6 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set());
   const [recipesLoading, setRecipesLoading] = useState(false);
   const [hoveredRecipeId, setHoveredRecipeId] = useState<string | null>(null);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   // Folder management modals
   const [showFolderModal, setShowFolderModal] = useState(false);
@@ -100,6 +98,7 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
   // Animate open/close and fetch recipes when opening
   useEffect(() => {
     if (visible) {
+      setModalVisible(true);
       fetchRecipes();
       Animated.parallel([
         Animated.timing(slideAnim, {
@@ -125,7 +124,9 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
           duration: 200,
           useNativeDriver: true,
         }),
-      ]).start();
+      ]).start(({ finished }) => {
+        if (finished) setModalVisible(false);
+      });
     }
   }, [visible, slideAnim, fadeAnim, fetchRecipes]);
 
@@ -145,31 +146,6 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
       setSavedRecipes((prev) => prev.filter((r) => r.id !== id));
     } else {
       setHistoryRecipes((prev) => prev.filter((r) => r.id !== id));
-    }
-  };
-
-  const handleLogout = async () => {
-    onClose();
-    await logout();
-  };
-
-  const handleDeleteAccount = async () => {
-    setIsDeleting(true);
-    try {
-      await deleteAccount();
-      setShowDeleteModal(false);
-      onClose();
-    } catch {
-      setIsDeleting(false);
-    }
-  };
-
-  const handleUpgrade = () => {
-    onClose();
-    if (isPro) {
-      router.push('/customer-center');
-    } else {
-      router.push('/upgrade');
     }
   };
 
@@ -339,6 +315,13 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
   if (!user) return null;
 
   return (
+    <Modal
+      visible={modalVisible}
+      transparent
+      animationType="none"
+      presentationStyle="overFullScreen"
+      onRequestClose={onClose}
+    >
     <View style={[s.root, !visible && s.rootHidden]} pointerEvents={visible ? 'auto' : 'none'}>
       {/* Overlay */}
       <Animated.View style={[s.overlay, { opacity: fadeAnim }]}>
@@ -349,10 +332,7 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
       <Animated.View style={[s.drawer, { transform: [{ translateX: slideAnim }] }]}>
         {/* Header */}
         <View style={s.header}>
-          <View style={s.headerInfo}>
-            <Text style={s.userName} numberOfLines={1}>{user.name || user.email}</Text>
-            <Text style={s.userEmail} numberOfLines={1}>{user.email}</Text>
-          </View>
+          <Text style={s.headerTitle}>Recipes.</Text>
           <TouchableOpacity onPress={onClose} hitSlop={8} activeOpacity={0.7} accessibilityLabel="Close sidebar" accessibilityRole="button">
             <CloseIcon size={22} color={colors.textMuted} />
           </TouchableOpacity>
@@ -415,17 +395,28 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
             <Text style={s.toolsLinkText}>More ways to use Cut The Crap</Text>
             <Text style={s.toolsLinkArrow} accessibilityElementsHidden>→</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={isPro ? s.manageButton : s.upgradeButton} onPress={handleUpgrade} activeOpacity={0.7}>
-            <Text style={isPro ? s.manageText : s.upgradeText}>
-              {isPro ? 'Manage Subscription' : 'Upgrade'}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={s.logoutButton} onPress={handleLogout} activeOpacity={0.7}>
-            <Text style={s.logoutText}>Log out</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={s.deleteAccountButton} onPress={() => setShowDeleteModal(true)} activeOpacity={0.7} accessibilityLabel="Delete account" accessibilityRole="button">
-            <TrashIcon size={16} color={colors.error} />
-            <Text style={s.deleteAccountText}>Delete Account</Text>
+          <TouchableOpacity
+            style={s.accountButton}
+            onPress={() => { onClose(); router.push('/account'); }}
+            activeOpacity={0.75}
+            accessibilityRole="link"
+            accessibilityLabel={`Account for ${user.name || user.email}${isPro && PREMIUM_FEATURES_ENABLED ? ', Pro subscriber' : ''}`}
+          >
+            <View style={s.accountAvatar} accessibilityElementsHidden>
+              <Text style={s.accountAvatarText}>
+                {(user.name || user.email).trim().charAt(0).toUpperCase()}
+              </Text>
+            </View>
+            <View style={s.accountNameWrap}>
+              <Text style={s.accountName} numberOfLines={1}>{user.name || user.email}</Text>
+              {isPro && PREMIUM_FEATURES_ENABLED ? (
+                <View style={s.proBadge}>
+                  <Text style={s.proCrown} accessibilityElementsHidden>♛</Text>
+                  <Text style={s.proText}>Pro</Text>
+                </View>
+              ) : null}
+            </View>
+            <ChevronRightIcon size={18} color={colors.textMuted} />
           </TouchableOpacity>
           <TouchableOpacity
             style={s.feedbackButton}
@@ -449,41 +440,8 @@ export default function SidebarDrawer({ visible, onClose }: SidebarDrawerProps) 
         </View>
       </Animated.View>
 
-      {/* Delete account confirmation modal */}
-      <Modal visible={showDeleteModal} transparent animationType="fade" onRequestClose={() => setShowDeleteModal(false)}>
-        <View style={s.modalOverlay}>
-          <View style={s.modalContent}>
-            <Text style={s.modalTitle}>Delete Account?</Text>
-            <Text style={s.modalBody}>
-              This will permanently delete your account and all saved recipes. This action cannot be undone.
-            </Text>
-            <View style={s.modalActions}>
-              <TouchableOpacity
-                style={s.modalCancelButton}
-                onPress={() => setShowDeleteModal(false)}
-                disabled={isDeleting}
-                activeOpacity={0.7}
-                accessibilityLabel="Cancel"
-                accessibilityRole="button"
-              >
-                <Text style={s.modalCancelText}>Cancel</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[s.modalDeleteButton, isDeleting && { opacity: 0.6 }]}
-                onPress={handleDeleteAccount}
-                disabled={isDeleting}
-                activeOpacity={0.7}
-                accessibilityLabel="Confirm delete account"
-                accessibilityRole="button"
-              >
-                <Text style={s.modalDeleteText}>{isDeleting ? 'Deleting…' : 'Delete'}</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
-
     </View>
+    </Modal>
   );
 }
 
@@ -517,24 +475,17 @@ const createStyles = (colors: ThemeColors) =>
     },
     header: {
       flexDirection: 'row',
-      alignItems: 'flex-start',
+      alignItems: 'center',
       justifyContent: 'space-between',
       paddingHorizontal: spacing.lg,
       paddingBottom: spacing.md,
     },
-    headerInfo: {
-      flex: 1,
-      marginRight: spacing.sm,
-    },
-    userName: {
-      fontSize: fontSizes['2xl'],
-      fontWeight: '700',
-      color: colors.text,
-    },
-    userEmail: {
-      fontSize: fontSizes.sm,
-      color: colors.textMuted,
-      marginTop: 2,
+    headerTitle: {
+      color: colors.textDark,
+      fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+      fontSize: 32,
+      fontWeight: '400',
+      letterSpacing: -1.3,
     },
     divider: {
       height: 1,
@@ -738,60 +689,62 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: fontSizes.lg,
       color: colors.textMuted,
     },
-    upgradeButton: {
+    accountButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: spacing.md,
       marginHorizontal: spacing.lg,
       marginTop: spacing.sm,
-      paddingVertical: 10,
-      borderRadius: radii.md,
-      backgroundColor: colors.bgButton,
-      alignItems: 'center',
-    },
-    upgradeText: {
-      fontSize: fontSizes.base,
-      fontWeight: '600',
-      color: '#FFFFFF',
-    },
-    manageButton: {
-      marginHorizontal: spacing.lg,
-      marginTop: spacing.md,
-      paddingVertical: 10,
+      padding: spacing.md,
       borderRadius: radii.md,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: colors.borderInput,
+      backgroundColor: colors.sidebarBg,
+    },
+    accountAvatar: {
+      width: 38,
+      height: 38,
+      borderRadius: radii.full,
       alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: colors.bgSubtle,
     },
-    manageText: {
-      fontSize: fontSizes.base,
-      fontWeight: '600',
-      color: colors.text,
+    accountAvatarText: {
+      color: colors.accent,
+      fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+      fontSize: 19,
     },
-    logoutButton: {
-      marginHorizontal: spacing.lg,
-      marginTop: spacing.sm,
-      paddingVertical: 10,
-      borderRadius: radii.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      alignItems: 'center',
-    },
-    logoutText: {
-      fontSize: fontSizes.base,
-      fontWeight: '600',
-      color: colors.text,
-    },
-    deleteAccountButton: {
+    accountNameWrap: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      marginHorizontal: spacing.lg,
-      marginTop: spacing.sm,
-      paddingVertical: 10,
+      flex: 1,
+      minWidth: 0,
       gap: spacing.sm,
     },
-    deleteAccountText: {
+    accountName: {
+      flexShrink: 1,
       fontSize: fontSizes.sm,
-      fontWeight: '600',
-      color: colors.error,
+      fontWeight: '700',
+      color: colors.text,
+    },
+    proBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      paddingHorizontal: spacing.xs,
+      paddingVertical: 2,
+      borderRadius: radii.sm,
+      backgroundColor: colors.bgSubtle,
+    },
+    proCrown: {
+      color: colors.accent,
+      fontSize: fontSizes.sm,
+    },
+    proText: {
+      color: colors.accent,
+      fontSize: fontSizes.xs,
+      fontWeight: '700',
     },
     feedbackButton: {
       flexDirection: 'row',
@@ -830,60 +783,5 @@ const createStyles = (colors: ThemeColors) =>
       fontSize: fontSizes.base,
       fontWeight: '500',
       color: colors.text,
-    },
-    modalOverlay: {
-      flex: 1,
-      backgroundColor: 'rgba(0,0,0,0.5)',
-      justifyContent: 'center',
-      alignItems: 'center',
-      padding: spacing.lg,
-    },
-    modalContent: {
-      backgroundColor: colors.background,
-      borderRadius: radii.lg,
-      padding: spacing.xl,
-      width: '100%',
-      maxWidth: 340,
-    },
-    modalTitle: {
-      fontSize: fontSizes.xl,
-      fontWeight: '700',
-      color: colors.text,
-      marginBottom: spacing.sm,
-    },
-    modalBody: {
-      fontSize: fontSizes.base,
-      color: colors.textMuted,
-      lineHeight: 22,
-      marginBottom: spacing.lg,
-    },
-    modalActions: {
-      flexDirection: 'row',
-      gap: spacing.sm,
-    },
-    modalCancelButton: {
-      flex: 1,
-      paddingVertical: 10,
-      borderRadius: radii.md,
-      borderWidth: 1,
-      borderColor: colors.border,
-      alignItems: 'center',
-    },
-    modalCancelText: {
-      fontSize: fontSizes.base,
-      fontWeight: '600',
-      color: colors.text,
-    },
-    modalDeleteButton: {
-      flex: 1,
-      paddingVertical: 10,
-      borderRadius: radii.md,
-      backgroundColor: colors.error,
-      alignItems: 'center',
-    },
-    modalDeleteText: {
-      fontSize: fontSizes.base,
-      fontWeight: '600',
-      color: '#FFFFFF',
     },
   });

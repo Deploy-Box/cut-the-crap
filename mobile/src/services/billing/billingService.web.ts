@@ -1,6 +1,7 @@
 import apiClient from '@/api/client';
 import type { BillingService, BillingCustomerInfo, BillingOffering } from './types';
 import { PRO_ENTITLEMENT } from './constants';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 
 let _configured = false;
 let _userId: string | null = null;
@@ -53,6 +54,8 @@ export const billingService: BillingService = {
   },
 
   async getOfferings(): Promise<BillingOffering | null> {
+    if (!PREMIUM_FEATURES_ENABLED) return null;
+
     // Web pricing is handled via Stripe price IDs configured on the backend.
     // We return static plan metadata here; actual prices come from Stripe Checkout.
     return {
@@ -111,6 +114,8 @@ export async function purchaseWebPackage(
   priceId: string,
   _options?: { customerEmail?: string },
 ): Promise<BillingCustomerInfo> {
+  if (!PREMIUM_FEATURES_ENABLED) throw new Error('Premium features are not available yet.');
+
   const token = (await import('@/store/authStore')).useAuthStore.getState().accessToken;
   if (!token) throw new Error('Authentication required');
 

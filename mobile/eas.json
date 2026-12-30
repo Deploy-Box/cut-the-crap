@@ -8,14 +8,33 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_BASE": "https://dev.ctc.api.deploy-box.com"
+        "EXPO_PUBLIC_API_BASE": "https://dev.ctc.api.deploy-box.com",
+        "EXPO_PUBLIC_PREMIUM_FEATURES_ENABLED": "false"
+      }
+    },
+    "development-simulator": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "EXPO_PUBLIC_API_BASE": "https://dev.ctc.api.deploy-box.com",
+        "EXPO_PUBLIC_PREMIUM_FEATURES_ENABLED": "false"
       }
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_PREMIUM_FEATURES_ENABLED": "false"
+      }
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_BASE": "https://ctc.api.deploy-box.com",
+        "EXPO_PUBLIC_PREMIUM_FEATURES_ENABLED": "false"
+      }
     }
   },
   "submit": {

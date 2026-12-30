@@ -3,6 +3,7 @@ import * as RNIap from 'react-native-iap';
 import apiClient from '@/api/client';
 import type { BillingService, BillingCustomerInfo, BillingOffering } from './types';
 import { PRO_ENTITLEMENT } from './constants';
+import { PREMIUM_FEATURES_ENABLED } from '@/config/features';
 
 let configured = false;
 let _accessToken: string | null = null;
@@ -73,6 +74,8 @@ export const billingService: BillingService = {
   },
 
   async getOfferings(): Promise<BillingOffering | null> {
+    if (!PREMIUM_FEATURES_ENABLED) return null;
+
     if (!configured) return null;
 
     try {
@@ -139,6 +142,8 @@ export const billingService: BillingService = {
  * Returns the purchase object from react-native-iap after syncing to the backend.
  */
 export async function purchaseProduct(productId: string): Promise<BillingCustomerInfo> {
+  if (!PREMIUM_FEATURES_ENABLED) throw new Error('Premium features are not available yet.');
+
   const token = await getAccessToken();
   if (!token) throw new Error('Authentication required');
   const { useAuthStore } = await import('@/store/authStore');
