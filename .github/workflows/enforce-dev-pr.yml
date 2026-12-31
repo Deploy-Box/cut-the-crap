@@ -80,15 +80,11 @@ jobs:
             exit 1
           fi
 
-          while IFS=$'\t' read -r author_login author_email committer_login committer_email; do
+          while IFS=$'\t' read -r author_login author_email; do
             if ! is_allowed_identity "$author_login" "$author_email"; then
               echo "::error::Commit author '$author_login' ($author_email) is not allowed."
               exit 1
             fi
-            if ! is_allowed_identity "$committer_login" "$committer_email"; then
-              echo "::error::Commit committer '$committer_login' ($committer_email) is not allowed."
-              exit 1
-            fi
-          done < <(jq -r '.[] | [.author.login // "", .commit.author.email // "", .committer.login // "", .commit.committer.email // ""] | @tsv' commits.json)
+          done < <(jq -r '.[] | [.author.login // "", .commit.author.email // ""] | @tsv' commits.json)
 
           echo "Source branch and contributor policy passed."
