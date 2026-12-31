@@ -49,6 +49,7 @@ configured server URL, and look for inbound connections on TCP 443 from
 verifies signature and handler behavior; Apple's `SUCCESS` delivery status
 confirms the server-to-server path. A second replay should return `duplicate`
 and HTTP 200.
+
 ## Credentials and Apple test flow
 
 The App Store Server API's authenticated calls (including Get Transaction Info,

@@ -293,7 +293,7 @@ The following recommendations from the original analysis have been implemented:
 [^7]: [Transformative Fair Use Explained — Lawyer Monthly](https://www.lawyer-monthly.com/2025/08/transformative-fair-use-us-copyright-law/); *Campbell v. Acuff-Rose Music, Inc.*, 510 U.S. 569 (1994).
 [^8]: [BYU Copyright — The Meaning of the Four Fair Use Factors](https://copyright.byu.edu/the-meaning-of-the-four-fair-use-factors)
 [^9]: [Copyright Protection in Recipes — CopyrightLaws.com](https://www.copyrightlaws.com/copyright-protection-recipes/)
-[^10]: `frontend/src/components/RecipeCard.tsx:60-68` — Source URL displayed as a tappable link; `database/schemas/public_schema.sql:52` — `source_url` stored in the `saved_recipes` table.
+[^10]: `mobile/src/components/RecipeCard.tsx:60-68` — Source URL displayed as a tappable link; `database/schemas/public_schema.sql:52` — `source_url` stored in the `saved_recipes` table.
 [^12]: [hiQ vs LinkedIn: CFAA Ruling and Web Scraping Law — LegalClarity](https://legalclarity.org/hiq-vs-linkedin-the-final-ruling-on-public-data-scraping/)
 [^13]: *Van Buren v. United States*, 593 U.S. 374 (2021).
 [^14]: `backend/app/services/robots_service.py` — Full robots.txt compliance service using `urllib.robotparser.RobotFileParser`; `backend/app/services/recipe_service.py:342-350` — robots.txt check integrated into `fetch_and_extract()`.
@@ -306,9 +306,9 @@ The following recommendations from the original analysis have been implemented:
 [^19]: Ibid. — hiQ agreed to pay $500,000, delete all scraped data, and cease scraping.
 [^20]: [OpenAI Usage Policies](https://openai.com/policies/usage-policies/)
 [^21]: [Paprika Recipe Manager](https://www.paprikaapp.com/) — No public lawsuit records found. [HowToGeek — Paprika review](https://www.howtogeek.com/finally-paid-for-the-paprika-app-regret-not-doing-it-sooner/) discusses the tool positively with no legal concerns noted.
-[^22]: `frontend/src/screens/TermsScreen.tsx:34` — Section 6: Intellectual Property.
-[^23]: `frontend/src/screens/TermsScreen.tsx:30` — Section 5: Acceptable Use.
-[^24]: `frontend/src/screens/PrivacyScreen.tsx:14` — Section 1: Information We Collect.
+[^22]: `mobile/src/screens/TermsScreen.tsx:34` — Section 6: Intellectual Property.
+[^23]: `mobile/src/screens/TermsScreen.tsx:30` — Section 5: Acceptable Use.
+[^24]: `mobile/src/screens/PrivacyScreen.tsx:14` — Section 1: Information We Collect.
 [^25]: `backend/app/routes/chatgpt.py:54,75` — `@limiter.limit("10/minute")` on both endpoints.
 [^26]: `backend/app/services/recipe_service.py:259-289` — SSRF protection blocking private/reserved IPs.
 [^27]: The app does not currently include a clipboard copy/share feature that outputs recipe text.

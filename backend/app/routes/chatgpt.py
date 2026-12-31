@@ -15,6 +15,7 @@ from slowapi import Limiter
 from slowapi.util import get_remote_address
 
 from app.middleware.auth import CurrentUser, get_current_user
+from app.config.settings import get_settings
 from app.services import recipe_service as svc
 from app.services.entitlement_service import FREE_RECIPE_LIMIT, is_entitled
 from app.services.recipe_service import (
@@ -222,7 +223,7 @@ async def save_generated_recipe(
                 },
             )
 
-        if not await is_entitled(user.id, "pro"):
+        if get_settings().premium_features_enabled and not await is_entitled(user.id, "pro"):
             count = await svc.count_saved_recipes(user.id)
             if count >= FREE_RECIPE_LIMIT:
                 return JSONResponse(

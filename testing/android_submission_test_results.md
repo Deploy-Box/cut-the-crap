@@ -10,7 +10,7 @@ These must be fixed before submitting to Google Play.
 ### Debug Code — No console.log/error/warn in frontend src
 
 Found 1 console statement(s):
-  frontend/src/store/authStore.ts:101 → console.error('Token exchange failed:', detail);
+  mobile/src/store/authStore.ts:101 → console.error('Token exchange failed:', detail);
 
 ## ⚠️ Warnings
 
@@ -26,10 +26,10 @@ Wildcard "*" appended only in development mode — ensure ENVIRONMENT!=developme
 - **App Build** — Version number is set: version = "1.0.0"
 - **App Build** — Version code is set: android.versionCode = 1
 - **App Build** — EAS project ID is set: eas.projectId = "6986e615-2c88-4596-8c5a-f308436657b4"
-- **App Build** — eas.json exists: frontend/eas.json found
-- **App Build** — Adaptive icon exists: frontend/assets/adaptive-icon.png found
-- **App Build** — App icon exists: frontend/assets/icon.png found
-- **App Build** — Splash screen exists: frontend/assets/splash.png found
+- **App Build** — eas.json exists: mobile/eas.json found
+- **App Build** — Adaptive icon exists: mobile/assets/adaptive-icon.png found
+- **App Build** — App icon exists: mobile/assets/icon.png found
+- **App Build** — Splash screen exists: mobile/assets/splash.png found
 - **App Build** — Deep link scheme configured: scheme = "cutthecrap"
 - **App Build** — Adaptive icon background color set: backgroundColor = "#e8a87c"
 - **Debug Code** — No localhost references in frontend src: Clean
@@ -48,8 +48,8 @@ Wildcard "*" appended only in development mode — ensure ENVIRONMENT!=developme
 - **Functional Completeness** — Health endpoint (backend): Found in 6 file(s)
 - **Privacy & Permissions** — No unnecessary permission plugins: Only expo-font and expo-web-browser found — appropriate
 - **Privacy & Permissions** — No unnecessary Android permissions: No sensitive permissions declared
-- **Privacy & Permissions** — Privacy policy screen exists: frontend/src/screens/PrivacyScreen.tsx
-- **Privacy & Permissions** — Terms of service screen exists: frontend/src/screens/TermsScreen.tsx
+- **Privacy & Permissions** — Privacy policy screen exists: mobile/src/screens/PrivacyScreen.tsx
+- **Privacy & Permissions** — Terms of service screen exists: mobile/src/screens/TermsScreen.tsx
 - **Privacy & Permissions** — No advertising/tracking SDKs: Clean — no advertising ID or tracking code found
 - **Payments & Subscriptions** — Billing service configuration: No test/sandbox keys detected
 - **Payments & Subscriptions** — Restore Purchases implemented: Found in 16 file(s)
