@@ -1,10 +1,10 @@
-name: Enforce dev-only pull requests
+name: Enforce branch source policy
 
 on:
   push:
     branches: [dev]
   pull_request:
-    branches: [main]
+    branches: [main, dev]
 
 permissions:
   contents: read
@@ -14,18 +14,42 @@ jobs:
     name: Validate dev source
     runs-on: ubuntu-latest
     steps:
-      - name: Require dev as the pull request source
+      - name: Validate the pull request source branch
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
           BASE_REPOSITORY: ${{ github.repository }}
         run: |
-          if [[ "$EVENT_NAME" == "pull_request" ]]; then
-            if [[ "$HEAD_REF" != "dev" || "$HEAD_REPOSITORY" != "$BASE_REPOSITORY" ]]; then
-              echo "::error::Pull requests into main must come from the dev branch in this repository."
-              exit 1
-            fi
+          if [[ "$EVENT_NAME" != "pull_request" ]]; then
+            echo "Source branch policy passed."
+            exit 0
           fi
+
+          if [[ "$HEAD_REPOSITORY" != "$BASE_REPOSITORY" ]]; then
+            echo "::error::Pull requests must come from a branch in this repository."
+            exit 1
+          fi
+
+          case "$BASE_REF" in
+            main)
+              if [[ "$HEAD_REF" != "dev" ]]; then
+                echo "::error::Pull requests into main must come from dev."
+                exit 1
+              fi
+              ;;
+            dev)
+              if [[ ! "$HEAD_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "::error::Pull requests into dev must come from a vN.N.N.N branch."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::This branch policy does not permit pull requests into $BASE_REF."
+              exit 1
+              ;;
+          esac
+
           echo "Source branch policy passed."
