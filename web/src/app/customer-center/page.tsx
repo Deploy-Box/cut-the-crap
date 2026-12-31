@@ -10,23 +10,27 @@ export default function CustomerCenter() {
   const { user, ready, login } = useAuth();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [source, setSource] = useState<string | null>(null);
+  const [subscription, setSubscription] = useState<{ userId: string; source: string | null } | null>(null);
+  const userId = user?.id;
+  const source = userId && subscription?.userId === userId ? subscription.source : null;
 
   useEffect(() => {
-    if (!user) {
-      setSource(null);
-      return;
-    }
+    if (!userId) return;
     let active = true;
     api<{ entitlements: Record<string, { status: string; source?: string }> }>("/api/v1/me/entitlements")
       .then(({ entitlements }) => {
-        if (active) setSource(entitlements.pro?.status === "active" ? entitlements.pro.source ?? null : null);
+        if (active) {
+          setSubscription({
+            userId,
+            source: entitlements.pro?.status === "active" ? entitlements.pro.source ?? null : null,
+          });
+        }
       })
       .catch((e: unknown) => {
         if (active) setError(e instanceof Error ? e.message : "Could not load subscription status.");
       });
     return () => { active = false; };
-  }, [user]);
+  }, [userId]);
 
   async function openPortal() {
     if (!user) { await login().catch(() => setError("Could not start sign in.")); return; }
