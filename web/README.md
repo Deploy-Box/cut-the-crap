@@ -1,6 +1,6 @@
 # Cut The Crap web
 
-Standalone Next.js website. The Expo app in `frontend/` and its current deployment remain unchanged until the website is ready to replace it.
+Standalone Next.js website. The Expo app in `mobile/` and its current deployment remain unchanged until the website is ready to replace it.
 
 ## Local development
 

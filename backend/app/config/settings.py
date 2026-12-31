@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     functions_preview_mode: bool = False
     platform_managed_cors: bool = False
     mcp_enabled: bool = False
+    premium_features_enabled: bool = False
     openai_apps_challenge_token: str = ""
 
     # Database

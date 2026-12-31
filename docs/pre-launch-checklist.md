@@ -8,13 +8,13 @@ Comprehensive audit of frontend, backend, and database for production readiness.
 
 These must be resolved before going live.
 
-- [ ] **Audit & rotate committed secrets** — Real secrets exist in `backend/.env` and `frontend/.env` (WorkOS API key, DB password, OpenAI key, ChatGPT API key). Verify `.env` is not committed to git history. If it is, rotate ALL credentials.
+- [ ] **Audit & rotate committed secrets** — Real secrets exist in `backend/.env` and `mobile/.env` (WorkOS API key, DB password, OpenAI key, ChatGPT API key). Verify `.env` is not committed to git history. If it is, rotate ALL credentials.
 - [ ] **Add rate limiting** — No rate limiting exists anywhere. Install `slowapi` or similar. At minimum, rate-limit `/chatgpt/parse` and `/chatgpt/parse-url` to prevent OpenAI cost abuse. Consider per-IP and per-user limits.
 - [ ] **Protect ChatGPT parse endpoints** — `POST /chatgpt/parse` and `/chatgpt/parse-url` are completely unauthenticated. Anyone can call them and run up OpenAI costs. Add auth requirement or at minimum an API key check.
 - [ ] **Add SSRF protection on parse-url** — `parse-url` accepts any URL including `file://`, `javascript:`, and internal IPs. Validate URL scheme (http/https only) and block private IP ranges in `recipe_service.py`.
 - [ ] **Add persistent auth token storage** — Tokens only live in Zustand in-memory state. Users must re-login on every app restart. Add `expo-secure-store` for native and secure storage for web.
 - [ ] **Create EAS build configuration** — No `eas.json` exists. `app.json` projectId is an empty string. Create `eas.json` with development/preview/production profiles and set the EAS projectId.
-- [ ] **Verify billing service configuration** — `frontend/src/services/billing/constants.ts` — Ensure product IDs match App Store Connect. Move any environment-specific config to env vars.
+- [ ] **Verify billing service configuration** — `mobile/src/services/billing/constants.ts` — Ensure product IDs match App Store Connect. Move any environment-specific config to env vars.
 
 ---
 
@@ -32,7 +32,7 @@ These must be resolved before going live.
 
 ## 🟠 P2 — Medium Priority
 
-- [ ] **Replace placeholder splash screen** — `frontend/splash.png` is a generic placeholder (blue circle with layers icon). Replace with branded Cut The Crap splash screen.
+- [ ] **Replace placeholder splash screen** — `mobile/splash.png` is a generic placeholder (blue circle with layers icon). Replace with branded Cut The Crap splash screen.
 - [ ] **Fix or remove broken seed data** — `database/seeds/dev_data.sql` references non-existent columns. Fix or delete. Add guard so seeds cannot run in production.
 - [ ] **Guard destructive migration command** — `npm run migrate:reset` drops all tables. Add `NODE_ENV !== 'production'` check or remove the command to prevent accidental production data loss.
 - [ ] **Enable JWT audience validation** — `backend/app/middleware/auth.py` has `verify_aud: False`. A valid WorkOS JWT from a different app could be accepted. Enable audience verification.
