@@ -8,13 +8,14 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   validate-source:
     name: Validate dev source
     runs-on: ubuntu-latest
     steps:
-      - name: Validate the pull request source branch
+      - name: Validate the pull request source branch and contributors
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -22,6 +23,9 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
           HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
           BASE_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [[ "$EVENT_NAME" != "pull_request" ]]; then
             echo "Source branch policy passed."
@@ -52,4 +56,35 @@ jobs:
               ;;
           esac
 
-          echo "Source branch policy passed."
+          is_allowed_login() {
+            case "${1,,}" in
+              kalebwbishop|wernkejd|copilot|github-copilot[bot]|github-copilot-cli) return 0 ;;
+              *) return 1 ;;
+            esac
+          }
+
+          is_allowed_identity() {
+            local login="$1"
+            local email="$2"
+            is_allowed_login "$login" || [[ "$email" == "223556219+Copilot@users.noreply.github.com" ]]
+          }
+
+          if ! is_allowed_login "$PR_AUTHOR"; then
+            echo "::error::Only Kaleb, Jacob, or Copilot may open pull requests into protected branches."
+            exit 1
+          fi
+
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/commits" | jq -s 'add' > commits.json
+          if [[ "$(jq 'length' commits.json)" -eq 0 ]]; then
+            echo "::error::Could not verify pull request commits."
+            exit 1
+          fi
+
+          while IFS=$'\t' read -r author_login author_email; do
+            if ! is_allowed_identity "$author_login" "$author_email"; then
+              echo "::error::Commit author '$author_login' ($author_email) is not allowed."
+              exit 1
+            fi
+          done < <(jq -r '.[] | [.author.login // "", .commit.author.email // ""] | @tsv' commits.json)
+
+          echo "Source branch and contributor policy passed."
